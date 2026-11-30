@@ -110,7 +110,7 @@ export default function RequestAppointmentPage() {
                   {enableClickToCall && phoneNumberE164 ? (
                     <a
                       href={`tel:${phoneNumberE164}`}
-                      data-event="phone_click"
+                      data-event="click_to_call"
                       style={{
                         fontFamily: 'var(--font-serif)',
                         fontSize: 'var(--fs-h2)',

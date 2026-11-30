@@ -64,6 +64,12 @@ phone-only sticky CTA. Brief: new office, come check us out, experienced
 providers, appointments available. Insurance is not a selling point on the page
 and is answered once, plainly, in the FAQ.
 
+The practice phone number appears in the landing header, under the form
+("Prefer to call?"), and in the landing footer. All three are `tel:` links that
+emit `click_to_call`, and all three follow `showPhoneNumber` in `practice.ts`.
+Calls from this page are not counted as a Google Ads conversion; the tap is
+recorded in GA4 only. See `docs/ANALYTICS-PLAN.md` §1b.
+
 ## 3. Anti-spam
 
 Three layers, none of which inconvenience a real visitor:

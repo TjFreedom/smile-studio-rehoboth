@@ -4,7 +4,7 @@ import { CookieSettingsButton } from '@/components/ConsentBanner'
 import { FaqList } from '@/components/Blocks'
 import { Logo } from '@/components/Logo'
 import { Button, SectionHead } from '@/components/Ui'
-import { BuildingIcon, CheckIcon, PinIcon, UsersIcon } from '@/components/Icons'
+import { BuildingIcon, CheckIcon, PhoneIcon, PinIcon, UsersIcon } from '@/components/Icons'
 import { legalNav } from '@/content/navigation'
 import { pageMetadata } from '@/lib/seo'
 import {
@@ -16,7 +16,10 @@ import {
   mailtoUrl,
   parentOrganization,
   parentOrganizationUrl,
+  phoneNumber,
+  phoneNumberE164,
   practiceName,
+  showPhoneNumber,
 } from '@/config/practice'
 import type { Faq } from '@/content/faqs'
 
@@ -82,13 +85,34 @@ const faqs: Faq[] = [
 export default function VisitLandingPage() {
   const year = new Date().getFullYear()
 
+  // The form stays the primary action. The number is offered beside it for
+  // visitors who would rather call, and it follows the same config switch as
+  // the site header, so it disappears everywhere at once if that is turned off.
+  const phone =
+    showPhoneNumber && phoneNumber && phoneNumberE164
+      ? { display: phoneNumber, href: `tel:${phoneNumberE164}` }
+      : null
+
   return (
     <>
-      {/* Minimal header: identity only, no navigation. */}
+      {/* Minimal header: identity and the phone number, no navigation. */}
       <header className="lp-header">
         <div className="container">
           <Logo variant="horizontal" width={220} priority />
-          <span className="lp-header__tag">{affiliationLabel}</span>
+          <div className="lp-header__aside">
+            <span className="lp-header__tag">{affiliationLabel}</span>
+            {phone ? (
+              <a
+                href={phone.href}
+                className="lp-header__phone"
+                data-event="click_to_call"
+                aria-label={`Call ${phone.display}`}
+              >
+                <PhoneIcon size={16} aria-hidden="true" />
+                <span>{phone.display}</span>
+              </a>
+            ) : null}
+          </div>
         </div>
       </header>
 
@@ -153,6 +177,14 @@ export default function VisitLandingPage() {
                 Takes about a minute. Our new patient concierge will text or call to find a time.
               </p>
               <AppointmentRequestForm />
+              {phone ? (
+                <p className="lp-form-call">
+                  Prefer to call?{' '}
+                  <a href={phone.href} data-event="click_to_call">
+                    {phone.display}
+                  </a>
+                </p>
+              ) : null}
             </div>
           </div>
         </div>
@@ -265,6 +297,14 @@ export default function VisitLandingPage() {
             <br />
             {addressLines.join(', ')} · {address.complex}
             <br />
+            {phone ? (
+              <>
+                <a href={phone.href} data-event="click_to_call">
+                  {phone.display}
+                </a>
+                {' · '}
+              </>
+            ) : null}
             <a href={mailtoUrl} data-event="email_click">
               {email}
             </a>

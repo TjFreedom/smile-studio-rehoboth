@@ -67,7 +67,9 @@ export function MobileActionBar() {
             ? 'email_click'
             : action.icon === 'pin'
               ? 'directions_click'
-              : undefined
+              : action.href.startsWith('tel:')
+                ? 'click_to_call'
+                : undefined
 
         const content = (
           <>

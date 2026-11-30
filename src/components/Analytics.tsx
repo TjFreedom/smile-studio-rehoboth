@@ -16,8 +16,11 @@ import { CONSENT_STORAGE_KEY, ConsentBanner, GRANTED } from '@/components/Consen
  * and a stored choice is restored in the first inline script below, before
  * any tag loads. `docs/ANALYTICS-PLAN.md` documents the event schema.
  *
- * Nothing here fires `click_to_call`. That event is registered only when
- * `enableClickToCall` is true, which requires a real phone number.
+ * `click_to_call` fires from every `tel:` link on the site (header, footer,
+ * mobile bar, /request-appointment, and the /visit landing page). It is
+ * dropped while `enableClickToCall` is false, which is the state the site was
+ * in before it had a real phone number. It is an analytics event only: it is
+ * not reported to Google Ads as a conversion.
  *
  * Opinly's pixel loads alongside the Google tags when a key is configured. See
  * the note on OPINLY_PIXEL_KEY for how it differs from them on consent.

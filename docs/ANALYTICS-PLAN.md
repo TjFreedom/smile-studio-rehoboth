@@ -76,6 +76,13 @@ full page load, not the client router, because URL-based conversions only count
 real page loads. The lead's `gclid` and `utm_*` values also reach the CRM, so
 offline conversion matching is possible later.
 
+**Phone calls (`click_to_call`, added 2026-11-30).** `/visit` shows the practice
+number in its header, under the form, and in its footer. Each is a `tel:` link
+that emits `click_to_call`, which reaches GA4 with `link_text` and `link_url`.
+It measures a tap on the number, not a completed call. By decision (2026-11-30)
+it is an analytics event only and is not a Google Ads conversion; the form's
+thank-you page remains the only conversion the campaign counts.
+
 ## 2. Event implementation
 
 A single delegated `click` listener reads `data-event="…"` from any element.
@@ -102,21 +109,19 @@ Form events fire from the submission hook: `*_form_start` on first interaction,
 | `planned_service_click` | Service card or related-service link | Home §6, `/services`, service sidebars |
 | `construction_update_view` | Construction updates link | Home §7, `/our-new-office` |
 | `freedom_dental_health_click` | Outbound link to the parent organisation | Home §9, footer, about |
+| `click_to_call` | Tap on any phone link | Header, footer, mobile bar, `/request-appointment`, `/visit` |
 
-**`click_to_call` is deliberately not registered.** The handler contains an
-explicit guard: if `enableClickToCall` is false the event is dropped even if
-something tries to fire it. There is no phone number, so a call event could only
-ever be noise.
+`click_to_call` has been live since the phone number was published. The handler
+keeps an explicit guard: if `enableClickToCall` is false the event is dropped
+even if something tries to fire it.
 
 ## 4. Post-opening events (prepared, dormant)
 
 Register these in GTM at the opening transition, not before:
 
-`appointment_form_start`, `appointment_form_submit`, `click_to_call`,
-`click_schedule`, `click_patient_forms`, `click_pay_online`, `click_insurance`,
+`appointment_form_start`, `appointment_form_submit`, `click_schedule`,
+`click_patient_forms`, `click_pay_online`, `click_insurance`,
 `click_provider_profile`, `emergency_call_click`.
-
-`click_to_call` activates automatically once `enableClickToCall` is true.
 
 ## 5. GA4 conversion configuration
 
