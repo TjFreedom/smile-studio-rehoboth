@@ -37,12 +37,18 @@ const opinlyHost = opinlyPixelEnabled ? ' https://static.opinly.ai' : ''
  * google.com, googleadservices.com, and googleads.g.doubleclick.net). Without
  * these in connect-src and img-src the tag loads, looks installed in Google
  * Ads, and every conversion ping is silently blocked.
+ *
+ * ad.doubleclick.net is only contacted once a visitor has accepted cookies
+ * (see components/ConsentBanner.tsx): with ad_storage granted the tag also
+ * reports the click id to ad.doubleclick.net/ccm/s/collect. It was not needed
+ * while consent could never be granted, and was found blocked the first time
+ * the banner was tested.
  */
 const adsScriptHosts = adsEnabled
   ? ' https://www.googleadservices.com https://pagead2.googlesyndication.com'
   : ''
 const adsBeaconHosts = adsEnabled
-  ? ' https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net'
+  ? ' https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net'
   : ''
 const adsFrameHosts = adsEnabled ? ' https://td.doubleclick.net https://bid.g.doubleclick.net' : ''
 

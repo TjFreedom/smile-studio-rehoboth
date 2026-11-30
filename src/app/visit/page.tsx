@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { AppointmentRequestForm } from '@/components/AppointmentRequestForm'
+import { CookieSettingsButton } from '@/components/ConsentBanner'
 import { FaqList } from '@/components/Blocks'
 import { Logo } from '@/components/Logo'
 import { Button, SectionHead } from '@/components/Ui'
@@ -278,6 +279,9 @@ export default function VisitLandingPage() {
                 <a href={l.href}>{l.label}</a>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton />
+            </li>
           </ul>
           <p>
             &copy; {year} {practiceName}. All rights reserved.{' '}

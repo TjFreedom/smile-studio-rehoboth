@@ -3,6 +3,7 @@ import { Logo } from './Logo'
 import { WaveRule } from './Ui'
 import { actionIcons, MailIcon, PinIcon, ClockIcon } from './Icons'
 import { footerNav, legalNav } from '@/content/navigation'
+import { CookieSettingsButton } from './ConsentBanner'
 import {
   address,
   addressLines,
@@ -202,6 +203,9 @@ export function Footer() {
                   <Link href={l.href}>{l.label}</Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsButton />
+              </li>
             </ul>
           </nav>
         </div>

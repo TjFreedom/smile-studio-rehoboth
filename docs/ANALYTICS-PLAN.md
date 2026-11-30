@@ -26,14 +26,39 @@ gtag('set', 'ads_data_redaction', true);
 gtag('set', 'url_passthrough', true);
 ```
 
-**No advertising or analytics storage is written until a consent platform calls
-`gtag('consent','update', …)`.** Until a CMP is installed, the site collects
-cookieless pings only. That is the safe default and it satisfies the brief's
-requirement not to fire advertising or analytics scripts before consent.
+**No advertising or analytics storage is written until the visitor accepts.**
+A visitor who declines, or who never answers, is measured with cookieless pings
+only, exactly as before.
 
-No CMP banner UI is built. Whether one is legally required is a decision for
-counsel (see the launch checklist). Any standard CMP can be dropped in without
-touching application code.
+**Consent banner (added 2026-11-30).** `src/components/ConsentBanner.tsx` asks
+once, at the bottom of the page, with Accept and Decline. It was added because
+the denied default with no way to change it meant Google Ads could not tie an
+appointment request to the ad click behind it: the Rehoboth campaign recorded
+540 clicks and one conversion in its first 40 days. With url_passthrough the
+click id reached the thank-you URL, but ads_data_redaction strips it from the
+ping while ad storage is denied, and the account is too small for Google to
+model the gap.
+
+- **Accept** grants `ad_storage`, `ad_user_data` and `analytics_storage`.
+- **Decline** leaves everything denied.
+- `ad_personalization` is never granted. The site runs no remarketing.
+- The choice is stored in localStorage under `ssr-consent` and restored in the
+  first inline script in `Analytics.tsx`, before any Google tag loads.
+- "Cookie Settings" in both footers reopens the banner. Switching from Accept
+  to Decline also removes Google's first-party cookies.
+- A browser sending Global Privacy Control is treated as a decline and is not
+  shown the banner.
+- The banner renders only when a tag governed by Consent Mode is configured, so
+  previews without the analytics env vars never show it.
+
+The Privacy Policy already states that Google analytics and advertising storage
+"are only enabled with your consent", so the banner implements the approved
+wording. Whether a banner is legally *required* is still counsel's question
+(see the launch checklist); this one exists for measurement, not because of a
+ruling either way.
+
+Expect Google Ads to count conversions only for visitors who accept. The CRM
+and Netlify Forms remain the true lead count.
 
 ## 1b. Paid-traffic landing page events
 
@@ -117,10 +142,10 @@ disagree, something is wrong with the event layer.
 | Google Analytics 4 | **Live** | `G-BMGTYZL0KJ`, set as `NEXT_PUBLIC_GA4_ID` on the production context only (2026-09-17). Loaded directly via gtag.js. |
 | Google Tag Manager | Prepared | Set `NEXT_PUBLIC_GTM_ID`. If added later, GTM replaces the direct GA4 loader and GA4 should be configured inside the container. |
 | Google Search Console | **Required at launch** | Verify the `www` property, submit the sitemap. |
-| Google Ads | Not yet | No campaigns should run before there is something to convert on. |
+| Google Ads | **Live** | `AW-18529325871`, production only (2026-10-22). See 1b. Conversions are only attributed for visitors who accept cookies. |
 | Meta Pixel | Not yet | Requires approval, and a consent decision. |
 | Microsoft Clarity | **Live** | Project `ypyhcnujep`, set as `NEXT_PUBLIC_CLARITY_ID` on the production context only (2026-09-29). Enable "Google Consent Mode" in the Clarity project settings so it honours the denied default. |
-| Consent Mode v2 | **Implemented** | Denied by default. |
+| Consent Mode v2 | **Implemented** | Denied by default. Granted by the visitor through the consent banner (2026-11-30). |
 
 ## 7. UTM conventions
 

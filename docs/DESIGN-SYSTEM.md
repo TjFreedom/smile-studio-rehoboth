@@ -113,6 +113,7 @@ instead. This also removed an entire font file from the critical path.
 | `OpeningListForm`, `InquiryForm` | `components/Forms.tsx` | Client. Imports only from `lib/form-options` so zod never reaches the browser. |
 | `ProsePage` | `components/ProsePage.tsx` | Typed block list → consistent heading order and measure across editorial pages. |
 | `Analytics` | `components/Analytics.tsx` | Client. Consent Mode v2 denied by default; delegated `data-event` click tracking. |
+| `ConsentBanner` | `components/ConsentBanner.tsx` | Client. Accept or Decline for Google analytics and ad storage; `CookieSettingsButton` in both footers reopens it. |
 | Icons | `components/Icons.tsx` | 24 hand-drawn icons, 1.6px stroke, rounded terminals, per §6. Decorative by default. |
 
 ## 6. States

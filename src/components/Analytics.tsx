@@ -3,6 +3,7 @@
 import Script from 'next/script'
 import { useEffect } from 'react'
 import { enableClickToCall } from '@/config/practice'
+import { CONSENT_STORAGE_KEY, ConsentBanner, GRANTED } from '@/components/ConsentBanner'
 
 /**
  * ANALYTICS
@@ -11,8 +12,9 @@ import { enableClickToCall } from '@/config/practice'
  *
  * Consent: Google Consent Mode v2 is initialised in *denied* state before GTM
  * loads, so no advertising or analytics storage is written until the visitor
- * grants it. `docs/ANALYTICS-PLAN.md` documents the event schema and the
- * consent update call the CMP must make.
+ * grants it. The visitor grants or declines it through `ConsentBanner.tsx`,
+ * and a stored choice is restored in the first inline script below, before
+ * any tag loads. `docs/ANALYTICS-PLAN.md` documents the event schema.
  *
  * Nothing here fires `click_to_call`. That event is registered only when
  * `enableClickToCall` is true, which requires a real phone number.
@@ -156,6 +158,11 @@ gtag('consent','default',{
 });
 gtag('set','ads_data_redaction', true);
 gtag('set','url_passthrough', true);
+try{
+  if(localStorage.getItem('${CONSENT_STORAGE_KEY}')==='granted'){
+    gtag('consent','update',${JSON.stringify(GRANTED)});
+  }
+}catch(e){}
         `}
       </Script>
 
@@ -231,6 +238,10 @@ ${ADS_ID ? `gtag('config', '${ADS_ID}');` : ''}
           data-key={OPINLY_PIXEL_KEY}
         />
       ) : null}
+
+      {/* Asks once, then stays out of the way. Renders nothing unless a tag
+          governed by Consent Mode is configured. */}
+      <ConsentBanner />
     </>
   )
 }
