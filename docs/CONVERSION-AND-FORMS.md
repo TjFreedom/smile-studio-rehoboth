@@ -67,8 +67,10 @@ and is answered once, plainly, in the FAQ.
 The practice phone number appears in the landing header, under the form
 ("Prefer to call?"), and in the landing footer. All three are `tel:` links that
 emit `click_to_call`, and all three follow `showPhoneNumber` in `practice.ts`.
-Calls from this page are not counted as a Google Ads conversion; the tap is
-recorded in GA4 only. See `docs/ANALYTICS-PLAN.md` §1b.
+A tap on any of them is counted in Google Ads as **Website phone tap
+(click_to_call)**, imported from the GA4 key event of the same name (set up
+2026-11-30). It measures the tap, not a completed call. See
+`docs/ANALYTICS-PLAN.md` §1b.
 
 ## 3. Anti-spam
 

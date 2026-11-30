@@ -79,9 +79,30 @@ offline conversion matching is possible later.
 **Phone calls (`click_to_call`, added 2026-11-30).** `/visit` shows the practice
 number in its header, under the form, and in its footer. Each is a `tel:` link
 that emits `click_to_call`, which reaches GA4 with `link_text` and `link_url`.
-It measures a tap on the number, not a completed call. By decision (2026-11-30)
-it is an analytics event only and is not a Google Ads conversion; the form's
-thank-you page remains the only conversion the campaign counts.
+It measures a tap on the number, not a completed call.
+
+It started the day as an analytics event only. Later on 2026-11-30 TJ Hammer
+chose to count it in Google Ads, because about 80% of the campaign's clicks are
+on phones and calls would otherwise be invisible there. Nothing changed in the
+site code. The setup lives in Google's tools:
+
+- GA4 property 554701744 (Rehoboth Smiles): `click_to_call` is registered as a
+  key event, counted once per session, no default value.
+- Google Ads account 130-819-0739: conversion action **Website phone tap
+  (click_to_call)** (ID 7924322833), imported from that GA4 key event, category
+  Phone call lead, primary, counted once per click, no value.
+
+So the campaign now counts two website actions: the form's thank-you page and a
+tap on the phone number. Like the form conversion, a tap is only attributed for
+visitors who accept cookies. Do not rename the `click_to_call` event without
+updating the GA4 key event and the Google Ads import, or the conversion goes
+quiet. To stop counting taps, set the Google Ads action to secondary; no deploy
+is needed.
+
+**Keyword tagging (added 2026-11-30).** The campaign has a Final URL suffix:
+`utm_source=google&utm_medium=cpc&utm_campaign=rehoboth_search_new_patients&utm_term={keyword}&utm_content={creative}`.
+The landing form already passes `utm_*` through, so each Google Ads request now
+records the keyword that produced it, whatever the visitor chose on the banner.
 
 ## 2. Event implementation
 
