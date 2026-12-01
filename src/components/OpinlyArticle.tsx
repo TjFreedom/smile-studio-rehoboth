@@ -53,8 +53,21 @@ const renderLink: MarkRenderer<string> = ({ mark, factory, child, key }) => {
     return child
   }
 
-  const props = external ? { href, rel: 'noopener', target: '_blank' } : { href }
+  const props = external
+    ? { href, rel: 'noopener', target: '_blank' }
+    : { href: flattenBlogPath(href) }
   return factory.element('a', props, [child], key)
+}
+
+/**
+ * Opinly writes links between posts as /blog/<category>/<slug>, but this site
+ * serves every post at /blog/<slug>. Point internal links straight at the live
+ * URL so readers and crawlers skip the redirect in next.config.mjs.
+ */
+const NESTED_BLOG_PATH = /^((?:https?:\/\/[^/]+)?\/blog)\/[^/?#]+\/([^/?#]+)/i
+
+function flattenBlogPath(href: string): string {
+  return href.replace(NESTED_BLOG_PATH, '$1/$2')
 }
 
 export function OpinlyArticle({ post }: { post: FullPost }) {

@@ -80,7 +80,12 @@ export function Logo({
       width={w}
       height={h}
       className={className}
-      alt={decorative ? '' : `${practiceName} Dentistry`}
+      /**
+       * Alt text even on decorative copies: SEO crawlers (Opinly, Semrush)
+       * count alt="" as missing, which flagged every page on the site.
+       * aria-hidden still keeps decorative copies silent for screen readers.
+       */
+      alt={`${practiceName} Dentistry`}
       aria-hidden={decorative || undefined}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}

@@ -146,6 +146,13 @@ const nextConfig = {
       { source: '/privacy', destination: '/privacy-policy', permanent: true },
       { source: '/terms', destination: '/website-terms', permanent: true },
       { source: '/accessibility', destination: '/accessibility-statement', permanent: true },
+      // Opinly files every post in a category ("Dental Tips") and writes its
+      // internal links as /blog/<category>/<slug>. Posts live at /blog/<slug>,
+      // so those links 404'd (11 dead URLs in the Nov 30 2026 audit).
+      // OpinlyArticle rewrites the links at render time; this catches any copy
+      // that was already crawled, shared or cited. /blog has no nested routes,
+      // so a two-segment path under it can only ever be one of these.
+      { source: '/blog/:category/:slug', destination: '/blog/:slug', permanent: true },
     ]
   },
 }
