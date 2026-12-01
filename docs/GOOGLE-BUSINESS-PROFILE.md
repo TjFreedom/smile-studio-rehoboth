@@ -153,10 +153,31 @@ website exactly:
 - When are you opening?
 - Where exactly are you located?
 - Are you accepting new patients?
-- What insurance do you accept?
+- What insurance do you accept? *(answer: in network with MetLife Dental,
+  Principal Dental and Benecare Dental; courtesy billing for other plans. Keep
+  this answer identical to the insurance page, and update it in both places or
+  neither.)*
 - Do you see children?
 - Do you handle dental emergencies?
 - Is there parking?
+
+### Insurances accepted
+
+Google Business Profile has a structured field for this, and it feeds the
+"accepts insurance" filters in Maps. Populate it with exactly the three
+contracts in force, no more:
+
+```
+MetLife Dental
+Principal Dental
+Benecare Dental
+```
+
+Do not add an insurer the practice is not contracted with, and do not list one
+whose contract has lapsed. This field is one of the few things on a profile a
+patient treats as a promise, and Google surfaces it in results where there is
+no room for the "courtesy billing for other plans" nuance. That nuance belongs
+in the description and the Q&A, not here.
 
 ## 10. Reviews
 

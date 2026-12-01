@@ -195,8 +195,9 @@ export default function HomePage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: 'var(--sp-4)', fontSize: 'var(--fs-caption)', color: 'var(--mist)' }}>
-                  Providers, confirmed services, insurance participation, and a public phone number
-                  will be published here as each is confirmed.
+                  The confirmed opening date is the last thing still to come. Everything else, our
+                  dentist, our services, the plans we are in network with and our phone number, is
+                  published and current.
                 </p>
               </div>
             </aside>

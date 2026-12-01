@@ -61,7 +61,7 @@ export const posts: BlogPost[] = [
       { type: 'h2', text: 'What we are still working out' },
       {
         type: 'p',
-        text: 'Updated October 2026: most of what this section originally listed has since been settled, and it is reproduced here with the answers rather than left to mislead anyone who finds this post later. Dr. Jonathon Cottone, DDS has been announced as the practice’s dentist. The service list is confirmed. The office phone number is (302) 715-0020, and we are scheduling appointments now. Still genuinely open: in-network insurance participation, which is being evaluated, and the exact opening date.',
+        text: 'Updated October 2026: most of what this section originally listed has since been settled, and it is reproduced here with the answers rather than left to mislead anyone who finds this post later. Dr. Jonathon Cottone, DDS has been announced as the practice’s dentist. The service list is confirmed. The office phone number is (302) 715-0020, and we are scheduling appointments now. We are in network with MetLife Dental, Principal Dental and Benecare Dental, and offer courtesy billing for other plans. The exact opening date is the one thing still genuinely open.',
       },
       {
         type: 'p',

@@ -48,7 +48,7 @@ export const openingFaqs: Faq[] = [
   {
     question: 'Will you accept my insurance?',
     answer:
-      'We are not in network with any dental plan. Payment is collected in full on the day of your visit, and we file your insurance claim for you as a courtesy. Your benefit is assigned to you rather than to us, so your insurer reimburses you directly. Out of network does not mean not covered, but it usually means covered differently, and how differently depends on your plan. In-network options are being evaluated, and we will not name a plan until a contract is signed.',
+      'We are in network with MetLife Dental, Principal Dental and Benecare Dental. If you are covered by one of those, you pay only your share on the day, at the contracted fee, and we bill your insurer directly. For any other plan we are out of network and offer courtesy billing: you pay in full on the day, we file the claim for you, and your insurer reimburses you rather than us. Out of network does not mean not covered, but it usually means covered differently. Check the network name on your card as well as the insurer, and bring it with you.',
   },
   {
     question: 'Who are the providers?',

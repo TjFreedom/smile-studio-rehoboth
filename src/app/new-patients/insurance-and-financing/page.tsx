@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { ProsePage, type Block } from '@/components/ProsePage'
 import { pageMetadata } from '@/lib/seo'
+import { inNetworkPlans } from '@/config/practice'
 
 const TITLE = 'Insurance and Financing'
 const DESCRIPTION =
-  'Smile Studio of Rehoboth in Rehoboth Beach, DE offers courtesy insurance billing. We are out of network while in-network options are evaluated, and we submit your claim for you.'
+  'Smile Studio of Rehoboth in Rehoboth Beach, DE is in network with MetLife, Principal and Benecare Dental. For other plans we offer courtesy billing and submit your claim for you.'
 const PATH = '/new-patients/insurance-and-financing'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -15,53 +16,53 @@ const blocks: Block[] = [
     text: 'Dental costs are one of the main reasons people postpone care, and dental insurance is one of the more confusing products a person is expected to understand. Here is exactly where we stand, in plain terms.',
   },
 
-  { type: 'h2', text: 'What courtesy billing means' },
-  {
-    type: 'p',
-    text: 'Two phrases get used almost interchangeably and they are not the same thing. "We take your insurance" usually means a practice is in network, having signed a contract with your insurer that sets discounted fees. "We bill your insurance" means the practice submits the paperwork on your behalf. We do the second, not the first.',
-  },
-  {
-    type: 'p',
-    text: 'In practice: you do not have to file your own claim. We prepare it and send it to your insurer. Because we are out of network, your plan may reimburse at a different rate than it would for a practice it holds a contract with, and the difference is your responsibility. Out of network does not mean not covered. It usually means covered differently, and how differently depends entirely on your plan.',
-  },
-  {
-    type: 'p',
-    text: 'We would rather you hear that from us now than discover it from an explanation of benefits later.',
-  },
-
-  { type: 'h2', text: 'Why we are starting here' },
-  {
-    type: 'p',
-    text: 'Joining a network is a contract, and the terms differ considerably between insurers. We are evaluating those options rather than signing whatever is quickest in order to advertise a longer list of plan names before opening. If and when we join a network, it will be named on this page, and not a day before the contract is executed.',
-  },
-
-  { type: 'h2', text: 'How payment actually works here' },
-  {
-    type: 'p',
-    text: 'This is the part worth reading twice, because it is different from what many people are used to and it decides what happens to your money.',
-  },
+  { type: 'h2', text: 'Plans we are in network with' },
   {
     type: 'ul',
-    items: [
-      'You pay for your visit in full on the day, rather than being billed later for a balance.',
-      'We prepare your insurance claim and submit it for you. You do not file anything yourself.',
-      'Your benefit is assigned to you, not to us. That means your insurer sends the reimbursement directly to you rather than to the practice.',
-    ],
+    items: [...inNetworkPlans],
   },
   {
     type: 'p',
-    text: 'The practical effect is that you are out of pocket between your visit and your insurer paying you back, and how long that takes is up to them rather than us. In exchange you are never waiting on a claim to find out what you owe, and you will not get an invoice months later for a balance an insurer declined. You know the number on the day.',
+    text: 'Being in network means we hold a contract with that insurer setting the fees we charge their members. If you are covered by one of the plans above, you pay only your share on the day, at the contracted rate, and we bill your insurer directly for the rest.',
   },
   {
     type: 'p',
-    text: 'We will give you everything your insurer needs. If a claim is slow or questioned, tell us and we will help you chase it, even though the payment is going to you rather than to us.',
+    text: 'Check the network name printed on your insurance card as well as the insurer. Large insurers run more than one network, and the card is what decides how your claim is priced. If you are not sure, bring the card and our team will check it before any treatment is agreed.',
+  },
+
+  { type: 'h2', text: 'If your plan is not on that list' },
+  {
+    type: 'p',
+    text: 'We are out of network with it, and we offer courtesy billing instead. Two phrases get used almost interchangeably and they are not the same thing. "We take your insurance" means a practice is in network, having signed a contract that sets discounted fees. "We bill your insurance" means the practice submits the paperwork on your behalf. For plans outside the list above, we do the second.',
+  },
+  {
+    type: 'p',
+    text: 'In practice: you do not file your own claim, we prepare it and send it. But because we are out of network with that plan, it may reimburse at a different rate than it would for a contracted practice, and the difference is yours. Out of network does not mean not covered. It usually means covered differently, and how differently depends entirely on your plan.',
+  },
+
+  { type: 'h2', text: 'What you pay on the day' },
+  {
+    type: 'p',
+    text: 'This is the part worth reading twice, because the answer is different depending on which of the two groups above you are in, and it decides what happens to your money.',
+  },
+  {
+    type: 'p',
+    text: 'If you are covered by one of our in-network plans: you pay your estimated share at the visit, which is the copay, coinsurance or remaining deductible calculated at the contracted fee. We bill your insurer for the rest and they pay us directly. You do not wait for a reimbursement.',
+  },
+  {
+    type: 'p',
+    text: 'If your plan is not one of those: you pay in full on the day, we file the claim for you, and your insurer reimburses YOU rather than us. The practical effect is that you are out of pocket between the visit and your insurer paying you back, and how long that takes is up to them. In exchange you are never waiting on a claim to find out what you owe, and you will not get an invoice months later for a balance an insurer declined.',
+  },
+  {
+    type: 'p',
+    text: 'Either way, you will know the number before treatment is agreed, not after. If a claim is slow or questioned we will help you chase it, including when the payment is going to you rather than to us.',
   },
 
   { type: 'h2', text: 'What is not settled yet' },
   {
     type: 'ul',
     items: [
-      'Which networks, if any, the practice will join',
+      'Whether the practice will join further networks beyond the three above',
       'Whether an in-house membership plan will be offered for patients without insurance',
       'Which third-party financing options will be available',
       'The fee schedule, and accepted payment methods',

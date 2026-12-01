@@ -69,7 +69,7 @@ const faqs: Faq[] = [
   {
     question: 'Do you accept my insurance?',
     answer:
-      'We are not in network with insurance plans. You pay in full on the day, we file your claim for you, and your insurer reimburses you directly. Out of network does not mean not covered. We will explain costs clearly before any treatment, and we are happy to talk it through on the call.',
+      'We are in network with MetLife Dental, Principal Dental and Benecare Dental. With those you pay only your share on the day and we bill your insurer directly. With any other plan we offer courtesy billing: you pay in full and your insurer reimburses you. Out of network does not mean not covered. We will explain costs clearly before any treatment, and we are happy to talk it through on the call.',
   },
   {
     question: 'What does a first visit include?',

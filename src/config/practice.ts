@@ -253,44 +253,67 @@ export const features = {
  * BILLING AND INSURANCE
  * ------------------------------------------------------------------ */
 
-export type InsurancePosture = 'unconfirmed' | 'courtesy-billing' | 'in-network'
-
 /**
- * Confirmed by the practice 2026-10-21: "we are going to do courtesy dental
- * billing as we continue to evaluate in network options."
+ * BILLING. There are now TWO paths, and conflating them is the one mistake
+ * this section exists to prevent.
  *
- * 'courtesy-billing' means the practice is OUT of network with every plan and
- * submits claims on the patient's behalf as a convenience. That distinction is
- * the whole point of stating it carefully: "we bill your insurance" and "we
- * take your insurance" sound alike to a patient and mean very different things
- * for what they owe. Copy derived from this flag must never blur the two.
+ *   IN NETWORK (MetLife, Principal, Benecare). The practice has a contract, so
+ *     the patient pays only their estimated share at the contracted fee, the
+ *     practice bills the insurer directly, and benefits are assigned to the
+ *     practice. The practice confirmed these terms for MetLife; the same
+ *     process is assumed for Principal and Benecare, because this is the
+ *     practice's billing workflow rather than a per-insurer arrangement. If
+ *     any one of them differs, it needs its own entry here.
  *
- * Flip to 'in-network' only once a contract is executed, and name a plan only
- * then. Delaware Board of Dentistry advertising rules apply.
+ *   EVERYONE ELSE. Out of network with courtesy billing: the patient pays in
+ *     full on the day, the practice files the claim for them as a convenience,
+ *     and the insurer reimburses the PATIENT.
+ *
+ * Those are opposite answers to "what do I pay today and who gets the cheque".
+ * Any copy derived from this must say which path it is describing. A blanket
+ * sentence like "we are not in network with any plan" or "you pay in full at
+ * the visit" is now false for a MetLife patient, and those sentences were on
+ * four pages until 2026-12-01.
  */
-export const insurancePosture: InsurancePosture = 'courtesy-billing'
+
+/** Executed contracts only, named exactly as a patient would read it on their
+ *  card. Never pre-populate, and never add a plan before it is in force.
+ *  All three confirmed in force 2026-12-01.
+ *
+ *  [TO CONFIRM] the exact network name on each contract. MetLife runs several
+ *  (PDP, PDP Plus) and Principal has more than one network too. A patient
+ *  checks the network printed on their card rather than the insurer's name, so
+ *  if a contract is with a specific network, name it here. Listing the insurer
+ *  when the practice is only in one of its networks is the commonest way a
+ *  patient arrives expecting in-network pricing and does not get it. */
+export const inNetworkPlans: readonly string[] = [
+  'MetLife Dental',
+  'Principal Dental',
+  'Benecare Dental',
+]
+
+export const isInNetworkWithAnyPlan: boolean = inNetworkPlans.length > 0
+
+/** How an IN-NETWORK patient pays. Standard contracted arrangement. */
+export const inNetworkBilling = {
+  /** Estimated patient share at the visit, not the full fee. */
+  paymentDueAtService: 'estimated-share',
+  /** The practice bills the insurer and is paid by them. */
+  assignmentOfBenefits: 'practice',
+} as const
+
+/** How everyone else pays. Unchanged, confirmed 2026-10-21. */
+export const outOfNetworkBilling = {
+  paymentDueAtService: 'in-full',
+  /** The insurer reimburses the patient, not the practice. */
+  assignmentOfBenefits: 'patient',
+} as const
 
 /**
- * Confirmed by the practice 2026-10-21:
- *   · Payment is collected IN FULL at the time of service.
- *   · Assignment of benefits is turned over to the PATIENT, so the insurer
- *     reimburses them directly rather than paying the practice.
- *
- * Together with courtesy billing that is a complete and unusually clear
- * arrangement, and it is the single most important thing for a patient to
- * understand before their first visit: they pay us, we file the claim for
- * them, and their insurer pays them back. Copy must never leave someone
- * expecting the practice to bill their insurance and wait.
- *
  * [TO CONFIRM] still: accepted payment methods, any third-party financing, and
  * whether an in-house membership plan will exist for uninsured patients.
  */
 export const insuranceDetailsConfirmed = true
-export const paymentDueInFullAtService = true
-export const assignmentOfBenefits: 'practice' | 'patient' = 'patient'
-
-/** Named plans. Stays empty until a contract is signed. Never pre-populate. */
-export const inNetworkPlans: readonly string[] = []
 
 /* ------------------------------------------------------------------ *
  * HOURS
