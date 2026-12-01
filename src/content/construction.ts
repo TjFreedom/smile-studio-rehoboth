@@ -26,11 +26,12 @@ export interface Milestone {
  * [TO CONFIRM] Milestone statuses with the construction manager.
  *
  * Statuses through Interior Build-Out are set from the site photography in this
- * file and nothing else. The October photographs show finished drywall, data
- * cable pulled to the communications closet, mechanical and electrical rough-in
- * overhead, and floor tile being laid, so the concrete is self-evidently down
- * and build-out is underway. Equipment and the opening date remain unverified
- * because no photograph or statement supports them yet.
+ * file and nothing else. The December photographs show cabinetry and quartz
+ * installed, treatment room doors being hung, flooring down throughout and the
+ * reception desk being built, so build-out is in its final stage rather than
+ * its middle. Equipment and the opening date remain unverified because no
+ * photograph or statement supports them yet: a sink is plumbing, not a dental
+ * chair.
  *
  * Provider Announcements and Early Scheduling are complete as a matter of
  * record rather than inference: Dr. Cottone is published on /team, and the
@@ -65,12 +66,13 @@ export const milestones: Milestone[] = [
     title: 'Interior Build-Out',
     status: 'current',
     description:
-      'Underway. Interior walls are up and finished, mechanical, electrical and data are roughed in overhead, and floor tile is being laid. Cabinetry and the operatories come next.',
+      'Nearly there. Flooring is down, walls are painted, cabinetry and quartz are installed in the sterilization area and the treatment rooms, the sliding doors are being hung, and the reception desk is being built. Ceilings and final fit-out are what is left.',
   },
   {
     title: 'Equipment and Technology',
     status: 'upcoming',
-    description: 'Dental equipment installed, commissioned, and tested.',
+    description:
+      'Next. Dental chairs, imaging including the i-CAT CBCT, and the chairside systems installed, commissioned and tested once the rooms that hold them are finished.',
   },
   {
     title: 'Provider Announcements',
@@ -376,6 +378,72 @@ export const storyChapters: StoryChapter[] = [
         slug: '19-floor-tile',
         alt: 'Large-format grey floor tiles laid in a room, with yellow and red leveling clips standing at every joint while the adhesive cures, and a white pipe stub rising at the far wall.',
         caption: 'Leveling clips holding each tile flush until the adhesive sets.',
+        ...PL,
+      },
+    ],
+  },
+  {
+    id: 'cabinetry',
+    stage: 'After the concrete',
+    label: 'Cabinetry',
+    title: 'Surfaces You Will Put Your Hand On',
+    date: null,
+    intro:
+      'Cabinetry and countertops are in. This is the point where a building site starts behaving like a dental office rather than looking like one.',
+    body: [
+      'The long run in the first photograph is the sterilization area. Instruments come in dirty at one end, are cleaned, packaged and sterilized along the way, and come out the other end ready to use. That one-direction flow is a standard, and it is the reason this room is laid out as a straight line rather than a convenient U: nothing clean ever has to travel back past something dirty.',
+      'The quartz is chosen for the same unglamorous reason the tile was. It takes repeated disinfection without hazing, staining or breaking down at the seams, which rules out most of what looks good in a kitchen showroom.',
+      'The second photograph is a treatment room sink. The faucet is on a long lever rather than a knob, so it can be worked with a wrist or a forearm when hands are gloved or freshly washed.',
+    ],
+    whyItMatters:
+      'The sterilization room is the part of a dental office patients never see and should most want to be well built.',
+    photos: [
+      {
+        slug: '22-sterilization-cabinetry',
+        alt: 'Sterilization area with a long white quartz countertop running the length of the wall, white shaker base drawers below and wall cabinets above, on new wood-look flooring.',
+        caption: 'The sterilization run, laid out so instruments travel one way only.',
+        ...PL,
+      },
+      {
+        slug: '23-operatory-sink',
+        alt: 'Treatment room cabinet with a white quartz top, stainless steel sink and a matte black lever faucet, beside a window looking out to the parking lot.',
+        caption: 'A treatment room sink, with a lever faucet that can be worked without clean hands touching it.',
+        ...PL,
+      },
+    ],
+  },
+  {
+    id: 'doors-and-front-desk',
+    stage: 'After the concrete',
+    label: 'Doors and reception',
+    title: 'Sliding Doors, and the First Thing You Will See',
+    date: null,
+    intro:
+      'The treatment room doors are sliding barn doors on exposed black track, and the front desk is going in.',
+    body: [
+      'Sliding doors were not chosen because they photograph well. A hinged door needs a clear arc to swing through, and in a treatment room that arc is exactly where a chair, a cabinet or a person tends to be. A door that slides along the wall gives that floor back to the room, and it cannot be caught by a draught and slammed.',
+      'The front desk is the one piece of joinery in the building that every single patient will meet. It is being built in place rather than delivered flat-packed, which is why it looks like a stack of white boards in the photograph and will not in a few weeks.',
+      'The ceiling above it is still open. Reception is usually the last area finished, because it is the easiest place for trades to keep working out of while the rooms behind it are being closed up.',
+    ],
+    whyItMatters:
+      'You will walk past these doors to a room, and stand at that desk before anything else happens.',
+    photos: [
+      {
+        slug: '24-barn-door-fitting',
+        alt: 'Corridor with a wood barn door hung on black overhead track beside an open treatment room doorway, and a carpenter fitting the hardware to a second door further along.',
+        caption: 'Hanging the treatment room doors.',
+        ...PL,
+      },
+      {
+        slug: '25-barn-doors-corridor',
+        alt: 'Two doorways side by side with a wood sliding door on a long black track between them, finished ceiling tiles and an illuminated exit sign overhead.',
+        caption: 'One track, two rooms, and no door swing taking up floor.',
+        ...PL,
+      },
+      {
+        slug: '26-reception-desk',
+        alt: 'Reception desk under construction, its front clad in white horizontal boards, with the ceiling grid still open above and finished flooring laid in front.',
+        caption: 'The front desk going in. The ceiling above it comes last.',
         ...PL,
       },
     ],
