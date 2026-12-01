@@ -11,7 +11,7 @@ copy to use.
 Google requires a business to be **open, or opening within 90 days**, to create
 a profile, and staffed and able to receive customers at the address.
 
-Anticipated opening is late November or early December 2026. **Do not create the
+Anticipated opening is late December 2026. **Do not create the
 profile before roughly late August or early September 2026**, and only once the
 opening window is firm enough to survive verification. Verification typically
 involves postcard, phone, video, or email, and a postcard needs someone able to
@@ -29,16 +29,25 @@ directories, and any future scheduling platform.
 
 > ### The address is settled: use it exactly as written below
 >
-> **`19411 Plantations Road`, plural**, confirmed by the practice 2026-10-21.
+> **`19411 Plantation Road`, SINGULAR**, corrected by the practice 2026-12-01.
 >
-> The FINAL postcard already in circulation prints "Plantation Road", singular.
-> That is a misprint on the card, not an alternate spelling. Do not work from
-> the postcard when filling in any directory listing, and correct it on the
-> next print run.
+> This reversed an earlier answer. On 2026-10-21 the plural was confirmed and
+> the postcard was recorded here as a misprint; on 2026-12-01 the practice
+> corrected that, and the postcard turns out to have been right. The site and
+> every document have been changed back to the singular.
+>
+> **Watch the asymmetry.** The STREET is singular and the PARK is plural:
+> `19411 Plantation Road, Plantations Professional Park`. It looks like a typo
+> and it is not. Expect a well-meaning reviewer to "fix" one of them.
+>
+> **If any listing was already submitted with the plural**, correct it now
+> rather than later. An address that disagrees across Google, Apple, Bing and
+> the aggregators is slow to unwind, and the aggregators propagate whichever
+> version they saw first to hundreds of downstream directories.
 
 ```
 Name:     Smile Studio of Rehoboth
-Street:   19411 Plantations Road, Suite 1
+Street:   19411 Plantation Road, Suite 1
 City:     Rehoboth Beach
 State:    DE
 ZIP:      19971
@@ -84,7 +93,7 @@ rules both prohibit implying specialty status that is not held.
 **Use verbatim once opening is within 90 days.** 712 characters:
 
 > Smile Studio of Rehoboth is a new dental practice in Rehoboth Beach, Delaware,
-> at 19411 Plantations Road in Plantations Professional Park. We provide
+> at 19411 Plantation Road in Plantations Professional Park. We provide
 > comprehensive, patient-centered dentistry for families, year-round residents,
 > and visitors to the Delaware beaches, serving Rehoboth Beach, Lewes, Dewey
 > Beach, Milton, Harbeson, Long Neck, and Millsboro. Our approach is
@@ -165,7 +174,7 @@ Communications.
 
 - [ ] Opening is within Google's eligibility window and the date is firm
 - [x] Public phone number assigned — **(302) 715-0020**. Still confirm it is active and answered during the hours the profile advertises, before the profile goes live.
-- [x] **Street name verified**: "Plantations Road", plural. Note the postcard misprint.
+- [x] **Street name verified**: "Plantation Road", plural. Note the postcard misprint.
 - [ ] **Name on the exterior signage reconciled** with the name being submitted
 - [ ] Suite number confirmed
 - [ ] Someone can receive verification at the address

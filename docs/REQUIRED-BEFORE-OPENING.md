@@ -78,26 +78,32 @@ beyond the services page.
 
 ## Local listings — the address is settled
 
-**CONFIRMED 2026-10-21: `19411 Plantations Road` (plural), Suite 1.**
+**CONFIRMED 2026-10-21: `19411 Plantation Road` (plural), Suite 1.**
 
 Submit this string character for character to Google Business Profile, Apple
 Business Connect, Bing Places, and the data aggregators:
 
 ```
 Smile Studio of Rehoboth
-19411 Plantations Road, Suite 1
+19411 Plantation Road, Suite 1
 Rehoboth Beach, DE 19971
 (302) 715-0020
 https://www.rehobothsmiles.com
 ```
 
-> **The FINAL postcard has a typo.** It prints "19411 Plantation Road",
-> singular. That is a misprint in the printed piece, not an alternate spelling,
-> and the postcard is already in circulation. Two actions: correct it on the
-> next print run, and make sure nobody submitting directory listings works from
-> the card rather than from this document. An address that disagrees across
-> Google, Apple, Bing and the aggregators is slow and expensive to unwind, and
-> the whole point of fixing it here is that it never gets syndicated.
+> **The street name flipped once. It is now SINGULAR.** The site was built with
+> "Plantations Road" from the project brief. The practice's postcard printed the
+> singular, which was queried on 2026-10-21 and confirmed at the time as plural.
+> On 2026-12-01 the practice corrected that: singular is right, and the postcard
+> was correct all along. The printed material needs no change.
+>
+> **The street is singular, the park is plural.** `19411 Plantation Road,
+> Plantations Professional Park`. That asymmetry is correct and is the single
+> easiest thing on this page to "helpfully" break.
+>
+> **If any directory listing already went out with the plural, fix it now.** The
+> aggregators propagate whichever spelling they saw first across hundreds of
+> downstream sites, and a disagreement between them is slow to unwind.
 
 Still outstanding before submission: the exterior directory reads **"Freedom
 Dental"** against Suite 1 while every patient-facing piece says Smile Studio of

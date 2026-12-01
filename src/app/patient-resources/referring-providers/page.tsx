@@ -15,7 +15,7 @@ const blocks: Block[] = [
   { type: 'p', text: 'Greetings, and thank you for looking.' },
   {
     type: 'note',
-    text: `${practiceName} is under construction and is not yet accepting referrals. We anticipate opening in late November or early December 2026. This page sets out what we intend to offer colleagues, and it will be completed with providers, credentials, and a referral process before we open.`,
+    text: `${practiceName} is under construction and is not yet accepting referrals. We anticipate opening in late December 2026. This page sets out what we intend to offer colleagues, and it will be completed with providers, credentials, and a referral process before we open.`,
     variant: 'info',
   },
 

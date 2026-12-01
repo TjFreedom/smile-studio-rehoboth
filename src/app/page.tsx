@@ -33,7 +33,7 @@ import {
 
 const TITLE = 'New Dentist Coming to Rehoboth Beach, DE | Smile Studio of Rehoboth'
 const DESCRIPTION =
-  'A new dental practice under construction at 19411 Plantations Road, Rehoboth Beach, DE. Anticipated opening late November or early December 2026.'
+  'A new dental practice under construction at 19411 Plantation Road, Rehoboth Beach, DE. Anticipated opening late December 2026.'
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/' }),
@@ -472,7 +472,7 @@ export default function HomePage() {
           <div className="card card--soft" style={{ marginTop: 'var(--sp-7)' }}>
             <h3>Convenient for coastal Sussex County</h3>
             <p style={{ marginTop: 'var(--sp-3)', fontSize: 'var(--fs-small)' }}>
-              The Plantations Road location is a practical drive from Rehoboth Beach, Lewes, Dewey
+              The Plantation Road location is a practical drive from Rehoboth Beach, Lewes, Dewey
               Beach, Henlopen Acres, Milton, Harbeson, Long Neck, and Millsboro, without routing you
               through the busiest stretch of downtown in season.
             </p>

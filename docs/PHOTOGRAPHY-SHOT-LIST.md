@@ -65,7 +65,7 @@ retrofitted. Every person needs a signed release before the shutter (§10).
 
 ### A4 — Context and community
 22. Rehoboth Beach architectural details, restrained and non-touristy
-23. Route 1 and Plantations Road context
+23. Route 1 and Plantation Road context
 24. Seasonal coastal imagery, off-season as well as summer
 
 ### A5 — Renderings

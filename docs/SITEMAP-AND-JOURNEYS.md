@@ -82,7 +82,7 @@ API routes:      /api/opening-list  /api/inquiry   (POST only, noindex, disallow
 
 ### J1 — "Is a new dentist opening near me?" (primary, highest volume)
 
-> Local resident sees construction on Plantations Road, or searches "new dentist Rehoboth Beach".
+> Local resident sees construction on Plantation Road, or searches "new dentist Rehoboth Beach".
 
 1. Lands on `/` from search or a Google Business Profile pre-opening listing.
 2. Announcement bar answers the question in the first line, above the fold.

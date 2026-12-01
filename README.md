@@ -1,7 +1,7 @@
 # Smile Studio of Rehoboth — Website
 
 Production website for **Smile Studio of Rehoboth Dentistry**, a dental practice
-under construction at 19411 Plantations Road, Rehoboth Beach, Delaware.
+under construction at 19411 Plantation Road, Rehoboth Beach, Delaware.
 A Freedom Dental Health Practice.
 
 The site runs in **pre-opening mode**. The physical office is under

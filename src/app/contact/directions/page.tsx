@@ -13,7 +13,7 @@ import {
 
 const TITLE = 'Directions and Parking'
 const DESCRIPTION =
-  'Directions to Smile Studio of Rehoboth at 19411 Plantations Road, Rehoboth Beach, DE 19971, in Plantations Professional Park, with access from Route 1 and Route 24.'
+  'Directions to Smile Studio of Rehoboth at 19411 Plantation Road, Rehoboth Beach, DE 19971, in Plantations Professional Park, with access from Route 1 and Route 24.'
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -30,19 +30,19 @@ export const metadata: Metadata = pageMetadata({
 const routes = [
   {
     from: 'From Rehoboth Beach and Dewey Beach',
-    body: 'Head inland from the beach toward the Route 1 corridor, then follow Plantations Road. The professional park is on Plantations Road, which lets you avoid the downtown grid in season.',
+    body: 'Head inland from the beach toward the Route 1 corridor, then follow Plantation Road. The professional park is on Plantation Road, which lets you avoid the downtown grid in season.',
   },
   {
     from: 'From Lewes and Henlopen Acres',
-    body: 'Take Route 1 south toward Rehoboth Beach, then follow signs for Plantations Road. The office sits just off the corridor rather than on it.',
+    body: 'Take Route 1 south toward Rehoboth Beach, then follow signs for Plantation Road. The office sits just off the corridor rather than on it.',
   },
   {
     from: 'From Milton and Harbeson',
-    body: 'Route 5 and Route 9 connect to the Route 1 corridor north of Rehoboth Beach. From there, continue to Plantations Road.',
+    body: 'Route 5 and Route 9 connect to the Route 1 corridor north of Rehoboth Beach. From there, continue to Plantation Road.',
   },
   {
     from: 'From Long Neck and Millsboro',
-    body: 'Route 24 runs east toward the coast and meets the Route 1 corridor near Rehoboth Beach. Plantations Road is accessible from that junction.',
+    body: 'Route 24 runs east toward the coast and meets the Route 1 corridor near Rehoboth Beach. Plantation Road is accessible from that junction.',
   },
 ]
 
@@ -91,7 +91,7 @@ export default function DirectionsPage() {
           <SectionHead
             eyebrow="Getting here"
             title="Routes from Around Coastal Sussex County"
-            lede="Plantations Road is reachable from the main corridors without routing through downtown Rehoboth Beach, which matters most between Memorial Day and Labor Day."
+            lede="Plantation Road is reachable from the main corridors without routing through downtown Rehoboth Beach, which matters most between Memorial Day and Labor Day."
           />
 
           <div className="grid grid-2">

@@ -67,7 +67,7 @@ export default function ServicesPage() {
             {[
               {
                 h: 'Confirmed at Rehoboth',
-                p: 'Performed at the Plantations Road office by Dr. Cottone. These are the services you can book directly, and every category above carries this label.',
+                p: 'Performed at the Plantation Road office by Dr. Cottone. These are the services you can book directly, and every category above carries this label.',
               },
               {
                 h: 'Next door',

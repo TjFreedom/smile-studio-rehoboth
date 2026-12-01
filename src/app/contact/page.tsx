@@ -15,7 +15,7 @@ import {
 
 const TITLE = 'Contact Us'
 const DESCRIPTION =
-  'Contact Smile Studio of Rehoboth by email at info@rehobothsmiles.com. Our new Rehoboth Beach, DE dental office is under construction at 19411 Plantations Road.'
+  'Contact Smile Studio of Rehoboth by email at info@rehobothsmiles.com. Our new Rehoboth Beach, DE dental office is under construction at 19411 Plantation Road.'
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,

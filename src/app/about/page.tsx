@@ -90,7 +90,7 @@ export default function AboutPage() {
                 has to work for the residents first.
               </p>
               <p>
-                That shapes practical things. It is why the office is on Plantations Road, just off
+                That shapes practical things. It is why the office is on Plantation Road, just off
                 the Route 1 corridor rather than in the middle of the downtown grid, so that a
                 cleaning in July does not require a traffic strategy. It is why the planned hours
                 are Monday through Friday rather than built around visitor weekends. And it is why

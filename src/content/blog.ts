@@ -33,26 +33,26 @@ export const posts: BlogPost[] = [
     slug: 'a-new-dental-office-is-coming-to-rehoboth-beach',
     title: 'A New Dental Office Is Coming to Rehoboth Beach',
     description:
-      'Smile Studio of Rehoboth is under construction at 19411 Plantations Road, with an anticipated opening in late November or early December 2026.',
+      'Smile Studio of Rehoboth is under construction at 19411 Plantation Road, with an anticipated opening in late December 2026.',
     date: '2026-08-19',
     updated: '2026-10-21',
     category: 'Practice News',
     readingTime: '3 min read',
     excerpt:
-      'Construction is underway on a new dental practice at 19411 Plantations Road. Here is what we can tell you so far, and what we are not going to guess at.',
+      'Construction is underway on a new dental practice at 19411 Plantation Road. Here is what we can tell you so far, and what we are not going to guess at.',
     body: [
       {
         type: 'p',
-        text: 'Smile Studio of Rehoboth is being built at 19411 Plantations Road, in Plantations Professional Park. We anticipate opening in late November or early December 2026.',
+        text: 'Smile Studio of Rehoboth is being built at 19411 Plantation Road, in Plantations Professional Park. We anticipate opening in late December 2026.',
       },
       {
         type: 'p',
         text: 'That is an anticipated window rather than a date, and the distinction is deliberate. Construction schedules move. Publishing a specific day this far out would mean either getting lucky or walking it back later, and neither is a good way to start a relationship with a community.',
       },
-      { type: 'h2', text: 'Why Plantations Road' },
+      { type: 'h2', text: 'Why Plantation Road' },
       {
         type: 'p',
-        text: 'Anyone who has spent a July afternoon on Rehoboth Avenue understands the appeal of not being on Rehoboth Avenue. The Plantations Road location sits just off the Coastal Highway and Route 1 corridor and is reachable from the Route 24 and Route 9 corridors, which puts it within a practical drive of Lewes, Dewey Beach, Harbeson, Milton, Long Neck, and Millsboro.',
+        text: 'Anyone who has spent a July afternoon on Rehoboth Avenue understands the appeal of not being on Rehoboth Avenue. The Plantation Road location sits just off the Coastal Highway and Route 1 corridor and is reachable from the Route 24 and Route 9 corridors, which puts it within a practical drive of Lewes, Dewey Beach, Harbeson, Milton, Long Neck, and Millsboro.',
       },
       {
         type: 'p',
@@ -79,7 +79,7 @@ export const posts: BlogPost[] = [
 
   {
     slug: 'why-we-chose-the-plantations-road-location',
-    title: 'Why We Chose the Plantations Road Location',
+    title: 'Why We Chose the Plantation Road Location',
     description:
       'How access, parking, and year-round convenience shaped the decision to build Smile Studio of Rehoboth in Plantations Professional Park.',
     date: '2026-08-19',

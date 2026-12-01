@@ -28,14 +28,14 @@ competition for "new dentist" phrasing in this market.
 
 | Page | Primary keyword | Supporting terms | Title (chars) | Intent |
 |---|---|---|---|---|
-| `/` | new dentist coming to Rehoboth Beach | new dental office Rehoboth Beach, dentist opening Rehoboth Beach DE, Rehoboth Smiles, dentist Plantations Road | New Dentist Coming to Rehoboth Beach, DE \| Smile Studio of Rehoboth (67) | Informational → conversion |
+| `/` | new dentist coming to Rehoboth Beach | new dental office Rehoboth Beach, dentist opening Rehoboth Beach DE, Rehoboth Smiles, dentist Plantation Road | New Dentist Coming to Rehoboth Beach, DE \| Smile Studio of Rehoboth (67) | Informational → conversion |
 | `/opening-list` | Rehoboth Beach dentist opening list | new dentist notify me Rehoboth, Smile Studio of Rehoboth opening | Join the Opening List (47) | Conversion |
-| `/our-new-office` | new dental office Rehoboth Beach | dental office Plantations Road, Plantations Professional Park dentist | Our New Rehoboth Beach Office (57) | Informational |
+| `/our-new-office` | new dental office Rehoboth Beach | dental office Plantation Road, Plantations Professional Park dentist | Our New Rehoboth Beach Office (57) | Informational |
 | `/our-new-office/construction-updates` | Smile Studio of Rehoboth construction | new dentist Rehoboth progress | Construction Updates (48) | Informational, returning visitors |
 | `/our-new-office/opening-faq` | when does Smile Studio of Rehoboth open | new dentist Rehoboth opening date | Opening Frequently Asked Questions (62) | Informational, FAQ rich result |
 | `/our-new-office/planned-hours` | Rehoboth Beach dentist hours | dentist open Monday Friday Rehoboth | Planned Office Hours (48) | Informational |
-| `/contact` | contact Smile Studio of Rehoboth | Rehoboth Beach dentist email, dentist 19411 Plantations Road | Contact Us (38) | Navigational |
-| `/contact/directions` | directions to Smile Studio of Rehoboth | dentist near Route 1 Rehoboth, dentist Plantations Road directions | Directions and Parking (50) | Navigational |
+| `/contact` | contact Smile Studio of Rehoboth | Rehoboth Beach dentist email, dentist 19411 Plantation Road | Contact Us (38) | Navigational |
+| `/contact/directions` | directions to Smile Studio of Rehoboth | dentist near Route 1 Rehoboth, dentist Plantation Road directions | Directions and Parking (50) | Navigational |
 | `/about` | about Smile Studio of Rehoboth | new dental practice Rehoboth Beach | About Our Practice (46) | Informational, brand |
 | `/about/freedom-dental-health` | Freedom Dental Health Rehoboth Beach | Freedom Dental Health practice Delaware | Freedom Dental Health (49) | Brand, affiliation |
 | `/careers` | dental jobs Rehoboth Beach DE | dental hygienist jobs Sussex County, dentist jobs Delaware beach | Careers (35) | Recruitment |

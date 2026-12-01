@@ -127,16 +127,22 @@ export const phoneNumberE164: string | null = '+13027150020'
 
 export const address = {
   /**
-   * CONFIRMED by the practice 2026-10-21: "Plantations Road", plural.
+   * "Plantation Road", SINGULAR. This is the string to syndicate to Google,
+   * Apple, Bing and the data aggregators, character for character.
    *
-   * This is the string to syndicate to Google, Apple, Bing and the data
-   * aggregators, character for character. Note that the FINAL postcard already
-   * in circulation prints "19411 Plantation Road" (singular), which is a typo
-   * in the printed piece rather than a variant spelling. Correct it on the
-   * next print run, and do not let it become the address anyone submits to a
-   * directory. See docs/REQUIRED-BEFORE-OPENING.md.
+   * History, because this flipped once and should not flip again by accident:
+   * the site was built with "Plantations Road" (plural) from the project brief.
+   * The practice's FINAL postcard printed the singular; that was queried on
+   * 2026-10-21 and confirmed at the time as plural, so the plural stayed and
+   * the postcard was recorded as a misprint. On 2026-12-01 the practice
+   * corrected that. The street is singular and the postcard was right all
+   * along. 49 occurrences were changed back.
+   *
+   * Note the asymmetry, which is what makes this easy to get wrong: the STREET
+   * is singular, the PARK is plural. "19411 Plantation Road, Plantations
+   * Professional Park" is correct, however odd it looks written down.
    */
-  line1: '19411 Plantations Road',
+  line1: '19411 Plantation Road',
   /** Confirmed 2026-10-21 by the FINAL postcard: "19411 Plantation Road, Suite 1". */
   line2: 'Suite 1' as string | null,
   city: 'Rehoboth Beach',
@@ -159,7 +165,7 @@ export const addressSingleLine = `${address.line1}, ${address.city}, ${address.s
 
 /**
  * [TO CONFIRM] Verified rooftop coordinates.
- * Approximate, derived from the Plantations Road corridor, and used ONLY to
+ * Approximate, derived from the Plantation Road corridor, and used ONLY to
  * frame the static map graphic. Deliberately NOT emitted in structured data
  * until a Google Business Profile pin is verified.
  */
@@ -203,9 +209,21 @@ export const isPreOpening: boolean = !isOpen
 /** Booking is live: drives CTAs, the mobile Call action, and nav labels. */
 export const isAcceptingAppointments: boolean = STATUS[openingStatus].booking
 
-/** Approved phrasing. Do not tighten this to an exact date. */
-export const anticipatedOpening = 'late November or early December 2026'
-export const anticipatedOpeningTitleCase = 'Late November or Early December 2026'
+/**
+ * Approved phrasing. Do not tighten this to an exact date.
+ *
+ * These two constants are the ONLY place the opening window is written. They
+ * feed the announcement banner, the hero, the footer, every service and blog
+ * page, and the practice description in structured data: 16 files in all. That
+ * is deliberate. Updating the banner alone would leave the hero still promising
+ * a window that had already passed.
+ *
+ * Moved to late December on 2026-12-01, from "late November or early December
+ * 2026", which by that date was describing a window the practice was already
+ * inside.
+ */
+export const anticipatedOpening = 'late December 2026'
+export const anticipatedOpeningTitleCase = 'Late December 2026'
 
 /** [TO CONFIRM] ISO date. Stays null until construction confirms. */
 export const exactOpeningDate: string | null = null

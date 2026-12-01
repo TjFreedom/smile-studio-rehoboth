@@ -10,7 +10,7 @@
  *     the source images arrived without EXIF timestamps. Do not add a date to
  *     a phase until someone confirms when that work actually happened.
  *
- * All photography below is genuine site photography of 19411 Plantations Road.
+ * All photography below is genuine site photography of 19411 Plantation Road.
  * No stock imagery is used anywhere in this file, and none may be added.
  */
 
@@ -389,7 +389,7 @@ export const storyChapters: StoryChapter[] = [
     title: 'Where to Find Us',
     date: null,
     intro:
-      'Our sign is up. The building, the parking, and the approach from Plantations Road are already finished and in use by the neighboring suites, and we are in Suite 1.',
+      'Our sign is up. The building, the parking, and the approach from Plantation Road are already finished and in use by the neighboring suites, and we are in Suite 1.',
     // Suite 1 confirmed 2026-10-21 by the practice's FINAL postcard.
     // [TO CONFIRM] still: which name goes on the exterior directory. See the
     // note on the directory photograph below.
@@ -455,7 +455,7 @@ export const constructionUpdates: ConstructionUpdate[] = [
     title: 'The Underground Plumbing Is In, and the Floor Is Ready for Concrete',
     date: '2026-08-19',
     summary:
-      'Trenching, drain lines, backfill, and the vapor barrier are complete at 19411 Plantations Road. The next milestone is the concrete floor.',
+      'Trenching, drain lines, backfill, and the vapor barrier are complete at 19411 Plantation Road. The next milestone is the concrete floor.',
     body: [
       'The part of the build that nobody will ever see again is finished.',
       'Over the last stretch of work, the floor of the suite was set out with string lines, opened up with trenches, fitted with drain lines set to a deliberate fall, inspected, backfilled, compacted, and graded. The black vapor barrier is now down across the whole space, and the screed lines are set.',
@@ -474,11 +474,11 @@ export const constructionUpdates: ConstructionUpdate[] = [
     title: 'A New Dental Office Is Coming to Rehoboth Beach',
     date: '2026-08-19',
     summary:
-      'Construction is underway on a new dental practice at 19411 Plantations Road, with an anticipated opening in late November or early December 2026.',
+      'Construction is underway on a new dental practice at 19411 Plantation Road, with an anticipated opening in late December 2026.',
     body: [
-      'Work has begun on Smile Studio of Rehoboth, a new dental practice taking shape at 19411 Plantations Road in Plantations Professional Park.',
-      'The location was chosen for access. Plantations Road sits just off the Coastal Highway and Route 1 corridor, and it is reachable from Route 24 and Route 9 without driving into the summer traffic on Rehoboth Avenue. That matters for year-round residents in Lewes, Long Neck, Harbeson, Milton, and Millsboro as much as it does for anyone staying at the beach.',
-      'We anticipate opening in late November or early December 2026. Construction schedules can change, and we would rather tell you that plainly than publish a date we cannot hold. The opening list is where the confirmed date will go first.',
+      'Work has begun on Smile Studio of Rehoboth, a new dental practice taking shape at 19411 Plantation Road in Plantations Professional Park.',
+      'The location was chosen for access. Plantation Road sits just off the Coastal Highway and Route 1 corridor, and it is reachable from Route 24 and Route 9 without driving into the summer traffic on Rehoboth Avenue. That matters for year-round residents in Lewes, Long Neck, Harbeson, Milton, and Millsboro as much as it does for anyone staying at the beach.',
+      'We anticipate opening in late December 2026. Construction schedules can change, and we would rather tell you that plainly than publish a date we cannot hold. The opening list is where the confirmed date will go first.',
       'Between now and then we will use this page to share what is actually happening: build-out progress, the technology going into the operatories, and introductions to the providers and team who will be caring for patients here.',
     ],
     image: null,

@@ -10,7 +10,7 @@ import { openingQualifier } from '@/config/practice'
 
 const TITLE = 'Construction Updates'
 const DESCRIPTION =
-  'Follow the build of Smile Studio of Rehoboth at 19411 Plantations Road, Rehoboth Beach, DE, from trenching the underground plumbing to the concrete floor.'
+  'Follow the build of Smile Studio of Rehoboth at 19411 Plantation Road, Rehoboth Beach, DE, from trenching the underground plumbing to the concrete floor.'
 const PATH = '/our-new-office/construction-updates'
 
 export const metadata: Metadata = pageMetadata({
@@ -36,7 +36,7 @@ export default function Page() {
       <PageHero
         eyebrow="Building your practice"
         title="Watch Your Dental Office Being Built"
-        lede="Most people meet a dental practice on the day it opens. You get to see it from the dirt up. This is the real build at 19411 Plantations Road, photographed on site."
+        lede="Most people meet a dental practice on the day it opens. You get to see it from the dirt up. This is the real build at 19411 Plantation Road, photographed on site."
         crumbs={crumbs}
       >
         <div className="btn-row" style={{ marginTop: 'var(--sp-6)' }}>

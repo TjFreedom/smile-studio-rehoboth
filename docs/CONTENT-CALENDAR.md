@@ -19,7 +19,7 @@ three are already written and live.**
 | # | Title | Primary keyword | Intent | Reviewer | CTA |
 |---|---|---|---|---|---|
 | ✅ | A New Dental Office Is Coming to Rehoboth Beach | new dentist Rehoboth Beach | Informational | Not required (news) | Opening list |
-| ✅ | Why We Chose the Plantations Road Location | dentist Plantations Road Rehoboth | Informational | Not required | Opening list |
+| ✅ | Why We Chose the Plantation Road Location | dentist Plantation Road Rehoboth | Informational | Not required | Opening list |
 | ✅ | What Patients Can Expect From the New Office | new dental practice Rehoboth Beach | Trust | Not required | Opening list |
 | 4 | Construction Progress: Inside the Build | Smile Studio of Rehoboth construction | Engagement | Not required | Construction updates |
 | 5 | Meet the Team Behind Smile Studio of Rehoboth | dentist Rehoboth Beach team | Trust | **Provider sign-off required** | Opening list |

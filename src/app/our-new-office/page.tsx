@@ -16,7 +16,7 @@ import {
 
 const TITLE = 'Our New Rehoboth Beach Office'
 const DESCRIPTION =
-  'Our new dental office is under construction at 19411 Plantations Road in Plantations Professional Park, Rehoboth Beach, DE. See the progress.'
+  'Our new dental office is under construction at 19411 Plantation Road in Plantations Professional Park, Rehoboth Beach, DE. See the progress.'
 const PATH = '/our-new-office'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })

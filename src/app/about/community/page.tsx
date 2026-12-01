@@ -24,7 +24,7 @@ const blocks: Block[] = [
   },
   {
     type: 'p',
-    text: `That is why the office is on Plantations Road rather than downtown, why the planned hours are weekdays, and why the priority is comprehensive general dentistry. We expect to serve ${serviceArea.slice(0, -1).join(', ')}, and ${serviceArea[serviceArea.length - 1]}, along with the surrounding coastal Sussex County communities.`,
+    text: `That is why the office is on Plantation Road rather than downtown, why the planned hours are weekdays, and why the priority is comprehensive general dentistry. We expect to serve ${serviceArea.slice(0, -1).join(', ')}, and ${serviceArea[serviceArea.length - 1]}, along with the surrounding coastal Sussex County communities.`,
   },
 
   { type: 'h2', text: 'Visitors are welcome too' },
