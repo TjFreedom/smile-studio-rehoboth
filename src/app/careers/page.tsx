@@ -30,7 +30,7 @@ const blocks: Block[] = [
   },
   {
     type: 'note',
-    text: 'Specific openings, compensation, benefits, and start dates have not been finalised. We are not going to advertise a role we cannot yet describe accurately. If you are interested, please write to us and we will contact you as positions are defined.',
+    text: 'Specific openings, compensation, benefits, and start dates have not been finalized. We are not going to advertise a role we cannot yet describe accurately. If you are interested, please write to us and we will contact you as positions are defined.',
     variant: 'info',
   },
 

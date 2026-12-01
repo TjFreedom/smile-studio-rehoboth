@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo'
 
 const TITLE = 'Office Features'
 const DESCRIPTION =
-  'What is being designed into the new Smile Studio of Rehoboth office in Rehoboth Beach, DE, and what has not been finalised yet.'
+  'What is being designed into the new Smile Studio of Rehoboth office in Rehoboth Beach, DE, and what has not been finalized yet.'
 const PATH = '/our-new-office/office-features'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -24,7 +24,7 @@ const blocks: Block[] = [
   { type: 'h2', text: 'A purpose-built professional space' },
   {
     type: 'p',
-    text: 'The office is being built in Plantations Professional Park rather than converted from retail. That matters more than it sounds. A dental practice has particular requirements for plumbing, electrical supply, air handling, and sterilisation workflow, and a building designed for professional use accommodates them without awkward compromises.',
+    text: 'The office is being built in Plantations Professional Park rather than converted from retail. That matters more than it sounds. A dental practice has particular requirements for plumbing, electrical supply, air handling, and sterilization workflow, and a building designed for professional use accommodates them without awkward compromises.',
   },
   {
     type: 'p',
@@ -47,7 +47,7 @@ const blocks: Block[] = [
     type: 'p',
     text: 'Conversations about treatment and cost should not be overheard. That shapes where the front desk sits, where consultations happen, and how the operatories are separated.',
   },
-  { type: 'h3', text: 'A dedicated sterilisation area' },
+  { type: 'h3', text: 'A dedicated sterilization area' },
   {
     type: 'p',
     text: 'Instrument processing follows a one-directional workflow from contaminated to clean. Designing that properly from the start is straightforward. Retrofitting it is not.',
@@ -58,7 +58,7 @@ const blocks: Block[] = [
     text: 'Given how many of our future patients will be over sixty, accessible access is a basic requirement rather than a feature. We will describe exactly what the finished building provides once it can be verified on site, and we will be specific rather than vague about it.',
   },
 
-  { type: 'h2', text: 'What has not been finalised' },
+  { type: 'h2', text: 'What has not been finalized' },
   {
     type: 'ul',
     items: [
@@ -93,7 +93,7 @@ export default function Page() {
       aside={
         <PlaceholderNote label="Required before opening: office description">
           Replace design intentions with a verified description of the finished space. Confirm:
-          operatory count, consultation room, sterilisation area, waiting area capacity and
+          operatory count, consultation room, sterilization area, waiting area capacity and
           amenities, parking count and accessible spaces, entrance and door specification, restroom
           accessibility, and suite number. Add completed-office photography per
           docs/PHOTOGRAPHY-SHOT-LIST.md. Owner: Practice Operations.

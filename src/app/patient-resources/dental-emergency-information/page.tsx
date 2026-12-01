@@ -104,7 +104,7 @@ export default function Page() {
               If you do not have a dentist, or you are visiting the area, a hospital emergency
               department can address infection, swelling, bleeding, and pain, and it is the right
               place for anything involving breathing, swallowing, or a facial injury. Urgent care
-              centres can often help with pain and infection but do not usually provide dental
+              centers can often help with pain and infection but do not usually provide dental
               treatment.
             </p>
             <p>

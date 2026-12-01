@@ -28,7 +28,7 @@ competition for "new dentist" phrasing in this market.
 
 | Page | Primary keyword | Supporting terms | Title (chars) | Intent |
 |---|---|---|---|---|
-| `/` | new dentist coming to Rehoboth Beach | new dental office Rehoboth Beach, dentist opening Rehoboth Beach DE, Rehoboth Smiles, dentist Plantations Road | New Dentist Coming to Rehoboth Beach, DE \| Smile Studio of Rehoboth (67) | Informational → conversion |
+| `/` | new dentist coming to Rehoboth Beach | new dental office Rehoboth Beach, dentist opening Rehoboth Beach DE, Rehoboth Smiles, dentist Plantations Road | New Dentist in Rehoboth Beach, DE \| Smile Studio of Rehoboth (60) | Informational → conversion |
 | `/opening-list` | Rehoboth Beach dentist opening list | new dentist notify me Rehoboth, Smile Studio of Rehoboth opening | Join the Opening List (47) | Conversion |
 | `/our-new-office` | new dental office Rehoboth Beach | dental office Plantations Road, Plantations Professional Park dentist | Our New Rehoboth Beach Office (57) | Informational |
 | `/our-new-office/construction-updates` | Smile Studio of Rehoboth construction | new dentist Rehoboth progress | Construction Updates (48) | Informational, returning visitors |

@@ -103,6 +103,16 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  experimental: {
+    // Writes the site stylesheet into each page as a <style> tag instead of a
+    // <link rel="stylesheet">. The linked file was the one render-blocking
+    // request on every page (flagged site-wide by the Opinly site audit): the
+    // browser could not paint until a second round trip had finished. Inlined,
+    // the first response carries everything needed to paint. The cost is about
+    // 10 KB compressed added to each HTML document, which no longer shares a
+    // cached CSS file between pages. style-src already allows 'unsafe-inline'.
+    inlineCss: true,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [360, 414, 640, 768, 1024, 1280, 1536, 1920],
@@ -146,6 +156,14 @@ const nextConfig = {
       { source: '/privacy', destination: '/privacy-policy', permanent: true },
       { source: '/terms', destination: '/website-terms', permanent: true },
       { source: '/accessibility', destination: '/accessibility-statement', permanent: true },
+      // Opinly addresses a post as /blog/<folder>/<slug> (for example
+      // /blog/dental-tips/...) when it links one article to another. This site
+      // serves every post flat at /blog/<slug>, so those links 404'd. The
+      // article renderer now rewrites them (see components/OpinlyArticle.tsx);
+      // this catches the same URLs arriving from anywhere else, such as a
+      // crawler that already recorded them. Any folder name, not only
+      // "dental-tips", so a new Opinly folder cannot reintroduce the 404s.
+      { source: '/blog/:folder/:slug', destination: '/blog/:slug', permanent: true },
     ]
   },
 }

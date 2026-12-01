@@ -31,7 +31,9 @@ import {
   practiceName,
 } from '@/config/practice'
 
-const TITLE = 'New Dentist Coming to Rehoboth Beach, DE | Smile Studio of Rehoboth'
+// 60 characters. The earlier "New Dentist Coming to ..." ran to 67 and was
+// flagged as too long, which also meant Google cut the practice name off.
+const TITLE = 'New Dentist in Rehoboth Beach, DE | Smile Studio of Rehoboth'
 const DESCRIPTION =
   'A new dental practice under construction at 19411 Plantations Road, Rehoboth Beach, DE. Anticipated opening late November or early December 2026.'
 

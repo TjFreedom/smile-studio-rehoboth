@@ -56,7 +56,7 @@ const blocks: Block[] = [
       'Use the site for any unlawful purpose.',
       'Submit false information, or submit information on behalf of another person without their permission.',
       'Submit another person’s health information through any form on this site.',
-      'Attempt to gain unauthorised access to the site, its servers, or connected systems.',
+      'Attempt to gain unauthorized access to the site, its servers, or connected systems.',
       'Use automated systems to scrape, harvest, or submit data, or to send unsolicited messages.',
       'Interfere with the operation of the site, including by attempting to overwhelm it with requests.',
     ],

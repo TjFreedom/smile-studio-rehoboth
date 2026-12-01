@@ -29,7 +29,7 @@ const subpages = [
   },
   {
     h: 'Office Features',
-    p: 'What we are designing into the space, and what has not been finalised.',
+    p: 'What we are designing into the space, and what has not been finalized.',
     href: '/our-new-office/office-features',
   },
   {

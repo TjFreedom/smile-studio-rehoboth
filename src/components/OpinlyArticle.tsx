@@ -53,8 +53,27 @@ const renderLink: MarkRenderer<string> = ({ mark, factory, child, key }) => {
     return child
   }
 
-  const props = external ? { href, rel: 'noopener', target: '_blank' } : { href }
+  const props = external
+    ? { href, rel: 'noopener', target: '_blank' }
+    : { href: flattenPostHref(href) }
   return factory.element('a', props, [child], key)
+}
+
+/**
+ * Opinly writes article-to-article links as /blog/<folder>/<slug>, because its
+ * own URL scheme nests a post under its folder ("dental-tips"). This site
+ * serves every post at /blog/<slug>, so the nested form was a 404 on every
+ * cross-link between articles. Drop the folder segment here, at render time,
+ * so the link is right in the HTML rather than relying on a redirect.
+ *
+ * Only a two-segment path under /blog is touched. /blog, /blog/<slug>, and
+ * every non-blog link pass through unchanged, as do query strings and anchors.
+ */
+export function flattenPostHref(href: string): string {
+  return href.replace(
+    /^((?:https?:\/\/[^/?#]+)?\/blog)\/[^/?#]+\/([^/?#]+)\/?(?=$|[?#])/i,
+    '$1/$2',
+  )
 }
 
 export function OpinlyArticle({ post }: { post: FullPost }) {

@@ -66,7 +66,7 @@ const montserratItalic = Montserrat({
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: `New Dentist Coming to Rehoboth Beach, DE | ${practiceName}`,
+    default: `New Dentist in Rehoboth Beach, DE | ${practiceName}`,
     // Every interior page supplies its own title; this appends the brand.
     template: `%s | ${practiceName}`,
   },

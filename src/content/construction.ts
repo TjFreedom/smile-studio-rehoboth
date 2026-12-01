@@ -262,7 +262,7 @@ export const storyChapters: StoryChapter[] = [
       },
       {
         slug: '10-graded-room',
-        alt: 'A smaller framed room with a graded dirt floor, plumbing and electrical stub-ups along the walls, a red steel column in the centre, and three windows looking onto greenery.',
+        alt: 'A smaller framed room with a graded dirt floor, plumbing and electrical stub-ups along the walls, a red steel column in the center, and three windows looking onto greenery.',
         caption: 'One of the rooms taking shape at the back of the suite.',
         ...L,
       },
@@ -374,7 +374,7 @@ export const storyChapters: StoryChapter[] = [
     photos: [
       {
         slug: '19-floor-tile',
-        alt: 'Large-format grey floor tiles laid in a room, with yellow and red leveling clips standing at every joint while the adhesive cures, and a white pipe stub rising at the far wall.',
+        alt: 'Large-format gray floor tiles laid in a room, with yellow and red leveling clips standing at every joint while the adhesive cures, and a white pipe stub rising at the far wall.',
         caption: 'Leveling clips holding each tile flush until the adhesive sets.',
         ...PL,
       },

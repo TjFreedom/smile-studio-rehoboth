@@ -80,7 +80,13 @@ export function Logo({
       width={w}
       height={h}
       className={className}
-      alt={decorative ? '' : `${practiceName} Dentistry`}
+      /**
+       * A decorative lockup keeps aria-hidden, so assistive technology still
+       * skips it and nothing is announced twice. It carries alt text anyway:
+       * site audits (Opinly among them) read an empty alt as a missing one,
+       * and the footer lockup put that flag on every page of the site.
+       */
+      alt={`${practiceName} Dentistry${decorative ? ' logo' : ''}`}
       aria-hidden={decorative || undefined}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
