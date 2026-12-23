@@ -11,8 +11,8 @@ import {
   address,
   addressLines,
   affiliationLabel,
-  anticipatedOpening,
   email,
+  hoursSummary,
   mailtoUrl,
   parentOrganization,
   parentOrganizationUrl,
@@ -39,8 +39,8 @@ import type { Faq } from '@/content/faqs'
  * names or credentials appear because none have been published.
  */
 
-const TITLE = 'Reserve Your First Appointment'
-const DESCRIPTION = `${practiceName} is a brand-new dental office opening in Rehoboth Beach, Delaware. Experienced providers, a new office built for comfort, and first appointments being reserved now.`
+const TITLE = 'Now Open in Rehoboth Beach'
+const DESCRIPTION = `${practiceName} is open in Rehoboth Beach, Delaware and accepting new patients. Experienced care, a brand-new office, and appointments available now. Call ${phoneNumber}.`
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -59,12 +59,12 @@ const heroPoints = [
 const faqs: Faq[] = [
   {
     question: 'Is the office open yet?',
-    answer: `Not quite. We anticipate opening in ${anticipatedOpening}, and we are reserving first appointments now so you have a place in the schedule when the doors open. Construction schedules can change, and we will tell you plainly if the date moves.`,
+    answer: `Yes. We opened on December 16, 2026 and are seeing patients now, ${hoursSummary}. Call ${phoneNumber} or send the form and we will call you back to book a time.`,
   },
   {
     question: 'What happens after I send the form?',
     answer:
-      'Our new patient concierge will text or call the number you provide to find a time that works for you, answer any questions, and confirm what to bring. Nothing is scheduled until you have heard from us.',
+      `Our team calls or texts the number you give us to find a time that works, answer questions, and confirm what to bring. If you would rather not wait for a callback, call ${phoneNumber} during office hours and we can book you on the spot.`,
   },
   {
     question: 'Do you accept my insurance?',
@@ -122,9 +122,9 @@ export default function VisitLandingPage() {
           <div className="lp-hero__grid">
             <div>
               <span className="eyebrow eyebrow--invert">
-                Now reserving first appointments · {address.city}, {address.state}
+                Now open · {address.city}, {address.state}
               </span>
-              <h1>A Brand-New Dental Office Is Opening in Rehoboth Beach</h1>
+              <h1>Now Open in Rehoboth Beach, Accepting New Patients</h1>
               <p className="lp-hero__lede">
                 {practiceName} brings experienced providers and a thoughtfully designed new office
                 to {address.complex}. Tell us a little about you, and we will reach out to reserve
@@ -141,8 +141,8 @@ export default function VisitLandingPage() {
               </ul>
 
               <p className="lp-hero__qualifier">
-                Anticipated opening in {anticipatedOpening}. Construction schedules can change, and
-                we will tell you plainly if the date moves.
+                Open {hoursSummary}. New patients welcome. We are in network with MetLife, Principal
+                and Benecare, and bill other plans for you as a courtesy.
               </p>
 
               <figure className="lp-hero__photo">

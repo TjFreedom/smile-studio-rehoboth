@@ -23,6 +23,7 @@ import {
   email,
   hoursLabel,
   hoursSummary,
+  isOpen,
   isPreOpening,
   mailtoUrl,
   plannedHours,
@@ -225,8 +226,12 @@ export function LocationDetails() {
 
 export function QuickBar() {
   const items = [
-    { icon: BuildingIcon, label: 'Current status', value: 'Currently under construction' },
-    { icon: CalendarIcon, label: 'Anticipated opening', value: anticipatedOpeningTitleCase },
+    ...(isOpen
+      ? [{ icon: BuildingIcon, label: 'Current status', value: 'Open and accepting new patients' }]
+      : [
+          { icon: BuildingIcon, label: 'Current status', value: 'Currently under construction' },
+          { icon: CalendarIcon, label: 'Anticipated opening', value: anticipatedOpeningTitleCase },
+        ]),
     { icon: ClockIcon, label: hoursLabel, value: hoursSummary },
     { icon: PinIcon, label: 'Location', value: `${address.line1}, ${address.city}` },
     { icon: MailIcon, label: 'Affiliation', value: affiliationLabel },

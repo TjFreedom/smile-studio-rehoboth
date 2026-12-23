@@ -43,7 +43,7 @@ export default function ThankYouInquiry() {
         </p>
 
         <div className="btn-row" style={{ justifyContent: 'center', marginTop: 'var(--sp-7)' }}>
-          <Button href="/opening-list" variant="primary">Join the Opening List</Button>
+          <Button href="/request-appointment" variant="primary">Request an Appointment</Button>
           <Button href="/" variant="outline">Return Home</Button>
         </div>
 

@@ -11,7 +11,10 @@ import {
   SERVICE_INTERESTS,
   type FormResponse,
 } from '@/lib/form-options'
-import { email as practiceEmail, mailtoUrl } from '@/config/practice'
+import {
+  email as practiceEmail,
+  mailtoUrl,
+} from '@/config/practice'
 
 /* ------------------------------------------------------------------ *
  * SHARED FIELD PRIMITIVES
@@ -375,7 +378,7 @@ export function OpeningListForm() {
 
       <div>
         <button type="submit" className="btn btn--lg" disabled={status === 'submitting'}>
-          {status === 'submitting' ? 'Adding you to the list...' : 'Join the Opening List'}
+          {status === 'submitting' ? 'Adding you to the list...' : 'Request an Appointment'}
         </button>
       </div>
     </form>

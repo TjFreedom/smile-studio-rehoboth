@@ -125,7 +125,7 @@ export default function Page() {
               <ol className="steps">
                 <li>
                   <div>
-                    <h3>Join the opening list</h3>
+                    <h3>Request an appointment</h3>
                     <p style={{ fontSize: 'var(--fs-small)', marginTop: '0.3rem' }}>
                       This is the only step available today. It takes about a minute and puts you
                       ahead of public scheduling.
@@ -194,8 +194,8 @@ export default function Page() {
                   . A public phone number has not been assigned yet.
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
-                  <Button href="/opening-list" full>
-                    Join the Opening List
+                  <Button href="/request-appointment" full>
+                    Request an Appointment
                   </Button>
                 </div>
               </div>

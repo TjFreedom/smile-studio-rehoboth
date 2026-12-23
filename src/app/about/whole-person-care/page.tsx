@@ -126,8 +126,6 @@ export default function Page() {
       faqs={faqs}
       disclaimer
       related={[
-        { label: 'TMJ and Facial Pain', href: '/services/tmj-and-facial-pain' },
-        { label: 'Sleep and Airway Care', href: '/services/sleep-and-airway-care' },
         { label: 'Our Approach', href: '/about/our-approach' },
       ]}
     />

@@ -16,7 +16,7 @@ import {
 
 const TITLE = 'Our New Rehoboth Beach Office'
 const DESCRIPTION =
-  'Our new dental office is under construction at 19411 Plantation Road in Plantations Professional Park, Rehoboth Beach, DE. See the progress.'
+  'Inside the new Smile Studio of Rehoboth office: the rooms, the technology, our hours, and the story of how it was built, from dirt floors to opening day.'
 const PATH = '/our-new-office'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -38,7 +38,7 @@ const subpages = [
     href: '/our-new-office/technology',
   },
   {
-    h: 'Planned Office Hours',
+    h: 'Office Hours',
     p: 'Monday through Friday, 8:00 a.m. to 5:00 p.m., and why weekends are still open.',
     href: '/our-new-office/planned-hours',
   },
@@ -63,11 +63,11 @@ export default function Page() {
       <PageHero
         eyebrow="Under construction"
         title="Our New Rehoboth Beach Office"
-        lede={`${practiceName} is being built at ${address.line1} in ${address.complex}. We anticipate opening in ${anticipatedOpening}.`}
+        lede={`We are open at ${address.line1} in ${address.complex}. Here is what the office is like, and how it came together.`}
         crumbs={crumbs}
       >
         <div className="btn-row" style={{ marginTop: 'var(--sp-6)' }}>
-          <Button href="/opening-list">Join the Opening List</Button>
+          <Button href="/request-appointment">Request an Appointment</Button>
           <Button href="/our-new-office/construction-updates" variant="outline">
             See Construction Updates
           </Button>

@@ -195,7 +195,7 @@ export default function Page() {
             . This inbox is not monitored for emergencies.
           </p>
           <div className="btn-row" style={{ justifyContent: 'center', marginTop: 'var(--sp-6)' }}>
-            <Button href="/opening-list" variant="outline">
+            <Button href="/request-appointment" variant="outline">
               Hear When Emergency Care Begins
             </Button>
           </div>

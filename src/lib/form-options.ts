@@ -19,8 +19,6 @@ export const SERVICE_INTERESTS = [
   'Cosmetic dentistry',
   'Dental implants',
   'Restorative dentistry',
-  'TMJ or facial pain care',
-  'Sleep or airway care',
   'Specialty dental care',
   'I am not sure',
 ] as const

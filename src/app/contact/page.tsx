@@ -5,11 +5,12 @@ import { LocationDetails, StaticMap } from '@/components/Blocks'
 import { contactPointSchema, webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import {
-  anticipatedOpening,
+  address,
   email,
   isAcceptingAppointments,
   mailtoUrl,
   openingQualifier,
+  phoneNumber,
   practiceName,
 } from '@/config/practice'
 
@@ -41,7 +42,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get in touch"
         title="Contact Smile Studio of Rehoboth"
-        lede={`Our new Rehoboth Beach dental office is currently under construction. We anticipate opening in ${anticipatedOpening}. Contact our team by email or join the opening list for updates.`}
+        lede={`We are open at ${address.line1}, ${address.line2}. Call ${phoneNumber} to book an appointment, or send a message and our team will get back to you.`}
         crumbs={crumbs}
       />
 
@@ -95,8 +96,8 @@ export default function ContactPage() {
                     : 'The opening list is the fastest way to hear when scheduling opens.'}
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
-                  <Button href="/opening-list" full>
-                    Join the Opening List
+                  <Button href="/request-appointment" full>
+                    Request an Appointment
                   </Button>
                 </div>
               </div>

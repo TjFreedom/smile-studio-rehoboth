@@ -317,7 +317,7 @@ export const services: ServiceCategory[] = [
       {
         question: 'I have a dental emergency right now. Can you help?',
         answer:
-          'Not yet. Smile Studio of Rehoboth is under construction and is not open for patient care. If you are experiencing a life-threatening emergency, including difficulty breathing or swallowing, call 911. For an urgent dental concern, contact an established dental provider or an appropriate emergency service.',
+          'Yes. We are open and seeing patients. Call (302) 715-0020 during office hours and we will fit you in as soon as we can. If you are experiencing a life-threatening emergency, including difficulty breathing or swallowing, call 911.',
       },
       {
         question: 'Will you see visitors who are not established patients?',
@@ -328,94 +328,7 @@ export const services: ServiceCategory[] = [
     related: ['restorative-dentistry', 'general-and-preventive-dentistry'],
   },
 
-  {
-    slug: 'tmj-and-facial-pain',
-    name: 'TMJ and Facial Pain',
-    shortName: 'TMJ and Facial Pain',
-    tier: 'confirmed',
-    icon: 'jaw',
-    metaDescription:
-      'TMJ and facial pain evaluations at Smile Studio of Rehoboth in Rehoboth Beach, DE. Providers and available services will be confirmed before opening.',
-    headline: 'When the Jaw Is the Problem',
-    cardSummary:
-      'Evaluations for jaw pain, clicking, clenching, and headache-related dental concerns.',
-    publicationGate:
-      'Dr. Cottone provides TMJ and facial pain care at the Rehoboth office. Whether visiting affiliated providers will hold sessions here has not been decided, and a complex case may still be referred to a Freedom Dental Health location. We will tell you which applies to you before you commit to anything.',
-    intro: [
-      'Jaw pain, clicking, limited opening, and morning headaches often have a dental component. Sometimes the answer is straightforward, such as a worn bite or a clenching habit. Sometimes it is more involved and benefits from a coordinated evaluation.',
-      'This is an area where honest scoping matters. An evaluation tells you what is going on and which of the available approaches is reasonable for you. It does not promise that a dental appliance resolves every headache, because it does not.',
-    ],
-    treatments: [
-      'TMJ and TMD evaluations',
-      'Facial pain treatment',
-      'Headache-related dental evaluations',
-      'Oral appliance therapy',
-      'Nightguards for clenching and grinding',
-      'Interdisciplinary care coordination',
-    ],
-    reasons: [
-      'Your jaw clicks, pops, or catches when you open',
-      'You wake with a sore jaw or a headache',
-      'You have been told you clench or grind',
-      'Your teeth are wearing down faster than they should',
-    ],
-    faqs: [
-      {
-        question: 'Will a nightguard fix my headaches?',
-        answer:
-          'Sometimes it helps, and sometimes the headaches have another cause entirely. An appliance can reduce the load on the jaw joint and protect the teeth from grinding. It is not a treatment for headaches in general, and anyone who tells you otherwise is overstating the evidence. An evaluation is how you find out whether your symptoms have a dental component.',
-      },
-    ],
-    related: ['sleep-and-airway-care', 'general-and-preventive-dentistry', 'restorative-dentistry'],
-  },
 
-  {
-    slug: 'sleep-and-airway-care',
-    name: 'Sleep and Airway Care',
-    shortName: 'Sleep and Airway',
-    tier: 'confirmed',
-    icon: 'moon',
-    metaDescription:
-      'Sleep and airway dental care at Smile Studio of Rehoboth in Rehoboth Beach, DE. Providers and available services will be confirmed before opening.',
-    headline: 'Breathing, Sleep, and the Mouth',
-    cardSummary:
-      'Screening and oral appliance care for snoring and sleep-disordered breathing.',
-    publicationGate:
-      'Dr. Cottone provides sleep and airway care at the Rehoboth office. Care in this category is often shared with a physician, because the diagnosis of sleep-disordered breathing is a medical one rather than a dental one. Whether visiting affiliated providers will hold sessions here has not been decided, and some services may be referred to a Freedom Dental Health location.',
-    intro: [
-      'Dentists see the airway from an angle physicians usually do not. Worn teeth, a scalloped tongue, a narrow palate, and a history of snoring are all things we notice during an ordinary examination, and any of them can be worth a conversation.',
-      'What a dental practice can do here is specific and bounded. We can screen, we can raise the question, and where a physician has made a diagnosis we can provide oral appliance therapy as one of the recognized treatment options. Diagnosing sleep apnea is a physician role, and treatment decisions belong with them.',
-    ],
-    treatments: [
-      'Sleep apnea screening',
-      'Snoring evaluation',
-      'Oral appliance therapy',
-      'Adult airway evaluations',
-      'Pediatric airway evaluations',
-      'Frenectomy consultations',
-      'Myofunctional therapy coordination',
-      'Whole-health treatment planning',
-    ],
-    reasons: [
-      'You snore, or you have been told you stop breathing in your sleep',
-      'You wake unrefreshed despite enough hours in bed',
-      'You have been diagnosed with sleep apnea and cannot tolerate CPAP',
-      'You are looking for an evaluation of your child',
-    ],
-    faqs: [
-      {
-        question: 'Can a dentist diagnose sleep apnea?',
-        answer:
-          'No. Sleep apnea is diagnosed by a physician, usually on the basis of a sleep study. A dental practice can screen, identify signs worth investigating, and coordinate with your physician. Where a physician has diagnosed obstructive sleep apnea and considers an oral appliance appropriate, a dentist can provide and adjust that appliance.',
-      },
-      {
-        question: 'Is an oral appliance an alternative to CPAP?',
-        answer:
-          'For some patients with mild to moderate obstructive sleep apnea, and for patients who cannot tolerate CPAP, an oral appliance is a recognized option. Whether it is appropriate for you is a decision made with your physician, not instead of them.',
-      },
-    ],
-    related: ['tmj-and-facial-pain', 'general-and-preventive-dentistry'],
-  },
 ]
 
 /* ------------------------------------------------------------------ *

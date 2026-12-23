@@ -134,8 +134,8 @@ export default function Page() {
                   Final hours go out to the opening list along with the confirmed opening date.
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
-                  <Button href="/opening-list" full>
-                    Join the Opening List
+                  <Button href="/request-appointment" full>
+                    Request an Appointment
                   </Button>
                 </div>
               </div>

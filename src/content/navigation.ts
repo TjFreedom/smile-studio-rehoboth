@@ -38,8 +38,6 @@ const all: NavItem[] = [
       { label: 'Cosmetic Dentistry', href: '/services/cosmetic-dentistry' },
       { label: 'Dental Implants', href: '/services/dental-implants' },
       { label: 'Emergency Dentistry', href: '/services/emergency-dentistry' },
-      { label: 'TMJ and Facial Pain', href: '/services/tmj-and-facial-pain' },
-      { label: 'Sleep and Airway Care', href: '/services/sleep-and-airway-care' },
     ],
   },
   {
@@ -64,7 +62,7 @@ const all: NavItem[] = [
       { label: 'Construction Updates', href: '/our-new-office/construction-updates' },
       { label: 'Office Features', href: '/our-new-office/office-features' },
       { label: 'Technology', href: '/our-new-office/technology' },
-      { label: 'Planned Office Hours', href: '/our-new-office/planned-hours' },
+      { label: 'Office Hours', href: '/our-new-office/planned-hours' },
       { label: 'Opening FAQ', href: '/our-new-office/opening-faq' },
     ],
   },
@@ -101,7 +99,7 @@ export const primaryNav: NavItem[] = prune(all)
 
 /** The header's standalone CTA button. Not part of the nav list. */
 export const navCta = {
-  label: isAcceptingAppointments ? 'Request an Appointment' : 'Join the Opening List',
+  label: isAcceptingAppointments ? 'Request an Appointment' : 'Request an Appointment',
   href: isAcceptingAppointments ? '/request-appointment' : '/opening-list',
 }
 
@@ -124,8 +122,6 @@ export const footerNav: { heading: string; links: NavItem[] }[] = [
       { label: 'Restorative Dentistry', href: '/services/restorative-dentistry' },
       { label: 'Cosmetic Dentistry', href: '/services/cosmetic-dentistry' },
       { label: 'Dental Implants', href: '/services/dental-implants' },
-      { label: 'TMJ and Facial Pain', href: '/services/tmj-and-facial-pain' },
-      { label: 'Sleep and Airway Care', href: '/services/sleep-and-airway-care' },
     ],
   },
   {

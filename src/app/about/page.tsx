@@ -178,7 +178,7 @@ export default function AboutPage() {
             lede={`We will introduce every dentist and clinical team member with their credentials and background before we open. We are not going to publish placeholder biographies or stock headshots in the meantime.`}
           />
           <div className="btn-row" style={{ justifyContent: 'center' }}>
-            <Button href="/opening-list">Hear Provider Announcements First</Button>
+            <Button href="/request-appointment">Request an Appointment</Button>
           </div>
         </div>
       </section>

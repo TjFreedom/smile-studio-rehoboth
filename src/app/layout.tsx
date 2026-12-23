@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     template: `%s | ${practiceName}`,
   },
   description:
-    'Smile Studio of Rehoboth is under construction at 19411 Plantation Road in Rehoboth Beach, Delaware, with an anticipated opening in late December 2026. Join the opening list.',
+    'Smile Studio of Rehoboth is a dental practice in Rehoboth Beach, Delaware, now open and accepting new patients. General, cosmetic, restorative and emergency dentistry. Call (302) 715-0020.',
   applicationName: practiceName,
   authors: [{ name: practiceName }],
   creator: practiceName,

@@ -140,6 +140,13 @@ const nextConfig = {
       { source: '/appointments', destination: '/request-appointment', permanent: false },
       { source: '/book', destination: '/request-appointment', permanent: false },
       { source: '/schedule', destination: '/request-appointment', permanent: false },
+      // TMJ and sleep/airway were published as service pages, indexed, and then
+      // removed in December 2026 when the practice confirmed it does not offer
+      // them at Rehoboth. Both URLs were live and in the sitemap, so they
+      // redirect rather than 404. Permanent, because this is not a status that
+      // flips back: the pages are gone, not paused.
+      { source: '/services/tmj-and-facial-pain', destination: '/services', permanent: true },
+      { source: '/services/sleep-and-airway-care', destination: '/services', permanent: true },
       { source: '/meet-the-team', destination: '/team', permanent: true },
       { source: '/location', destination: '/contact/directions', permanent: true },
       { source: '/directions', destination: '/contact/directions', permanent: true },

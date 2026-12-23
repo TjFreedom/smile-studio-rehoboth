@@ -40,7 +40,7 @@ export default function Page() {
         crumbs={crumbs}
       >
         <div className="btn-row" style={{ marginTop: 'var(--sp-6)' }}>
-          <Button href="/opening-list">Get Updates by Email</Button>
+          <Button href="/request-appointment">Get Updates by Email</Button>
           <Button href="#story" variant="outline">
             Start the Story
           </Button>
@@ -184,8 +184,8 @@ export default function Page() {
                   to the opening list first.
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
-                  <Button href="/opening-list" full>
-                    Join the Opening List
+                  <Button href="/request-appointment" full>
+                    Request an Appointment
                   </Button>
                 </div>
               </div>

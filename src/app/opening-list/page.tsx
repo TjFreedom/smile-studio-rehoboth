@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import { OpeningListForm } from '@/components/Forms'
 import { JsonLd, PageHero, SectionHead } from '@/components/Ui'
 import { FaqList } from '@/components/Blocks'
@@ -8,6 +9,7 @@ import {
   anticipatedOpening,
   email,
   isAcceptingAppointments,
+  isOpen,
   mailtoUrl,
   openingQualifier,
   practiceName,
@@ -54,6 +56,11 @@ const listFaqs: Faq[] = [
 ]
 
 export default function OpeningListPage() {
+  // The practice is open, so there is no opening list to join. Old links,
+  // printed material and bookmarks still resolve: they land on the page that
+  // now does the job this one used to.
+  if (isOpen) redirect('/request-appointment')
+
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Join the Opening List', path: '/opening-list' },

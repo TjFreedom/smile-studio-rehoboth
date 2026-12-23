@@ -181,7 +181,15 @@ export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination
  * OPENING STATUS
  * ------------------------------------------------------------------ */
 
-export const openingStatus: OpeningStatus = 'scheduling'
+/**
+ * OPEN. The practice began seeing patients on 2026-12-16.
+ *
+ * This single value turns off pre-opening behaviour across the site: hours stop
+ * being labelled "Planned", openingHoursSpecification and openingDate are
+ * emitted in structured data, the construction timeline leaves the home page,
+ * and the opening-list calls to action give way to booking.
+ */
+export const openingStatus: OpeningStatus = 'open'
 
 /**
  * The full truth table for the three states, rather than a chain of equality
@@ -225,8 +233,11 @@ export const isAcceptingAppointments: boolean = STATUS[openingStatus].booking
 export const anticipatedOpening = 'late December 2026'
 export const anticipatedOpeningTitleCase = 'Late December 2026'
 
-/** [TO CONFIRM] ISO date. Stays null until construction confirms. */
-export const exactOpeningDate: string | null = null
+/**
+ * The day the practice opened. Emitted as `openingDate` in structured data,
+ * which is a factual claim, so it stays exact.
+ */
+export const exactOpeningDate: string | null = '2026-12-16'
 
 /** Required qualifier. Appears near every statement of the opening window. */
 export const openingQualifier =
@@ -403,7 +414,7 @@ const bookingMobileBar: readonly MobileAction[] = [
 ]
 
 export const cta = {
-  primaryLabel: isAcceptingAppointments ? 'Request an Appointment' : 'Join the Opening List',
+  primaryLabel: isAcceptingAppointments ? 'Request an Appointment' : 'Request an Appointment',
   primaryHref: isAcceptingAppointments ? '/request-appointment' : '/opening-list',
   secondaryLabel: 'Email Our Team',
   secondaryHref: mailtoUrl,
@@ -426,6 +437,6 @@ export const announcement = isAcceptingAppointments
   : ({
       lead: `A New Dental Office Is Coming to ${address.city}`,
       detail: `Anticipated Opening ${anticipatedOpeningTitleCase}`,
-      linkLabel: 'Join the Opening List',
+      linkLabel: 'Request an Appointment',
       linkHref: '/opening-list',
     } as const)

@@ -52,7 +52,7 @@ export default function Page() {
                   <Link href="/">Home</Link>
                 </li>
                 <li>
-                  <Link href="/opening-list">Join the Opening List</Link>
+                  <Link href="/request-appointment">Request an Appointment</Link>
                 </li>
                 <li>
                   <Link href="/careers">Careers</Link>

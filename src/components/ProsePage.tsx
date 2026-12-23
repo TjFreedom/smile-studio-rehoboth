@@ -6,7 +6,7 @@ import { webPageSchema, faqSchema } from '@/lib/schema'
 import type { Crumb } from '@/lib/schema'
 import type { Faq } from '@/content/faqs'
 import { FaqList } from './Blocks'
-import { cta } from '@/config/practice'
+import { cta, isOpen, phoneNumber } from '@/config/practice'
 
 /**
  * Shared layout for editorial pages.
@@ -102,10 +102,19 @@ export function ProsePage({
   const sidebar = aside ?? (
     <>
       <div className="card card--soft">
-        <h3>Not open yet</h3>
+        <h3>{isOpen ? 'Book an appointment' : 'Not open yet'}</h3>
         <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
-          Appointments cannot be scheduled while the office is under construction. Join the opening
-          list to hear the confirmed date and early scheduling information first.
+          {isOpen ? (
+            <>
+              We are open and accepting new patients. Call {phoneNumber}, or request a time and our
+              team will call you back to confirm it.
+            </>
+          ) : (
+            <>
+              Appointments cannot be scheduled while the office is under construction. Request an
+              appointment to hear the confirmed date and scheduling information first.
+            </>
+          )}
         </p>
         <div style={{ marginTop: 'var(--sp-4)' }}>
           <Button href={cta.primaryHref} full>

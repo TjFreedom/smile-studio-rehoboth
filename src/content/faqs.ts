@@ -1,10 +1,10 @@
 import {
   address,
-  anticipatedOpening,
   email,
   hoursSummary,
-  practiceName,
   parentOrganization,
+  phoneNumber,
+  practiceName,
 } from '@/config/practice'
 
 export interface Faq {
@@ -20,30 +20,29 @@ export interface Faq {
  */
 export const openingFaqs: Faq[] = [
   {
-    question: `When will ${practiceName} open?`,
-    answer: `The office is currently under construction, and we anticipate opening in ${anticipatedOpening}. Construction schedules can change, so we encourage future patients to join our opening list for the confirmed date.`,
+    question: `Is ${practiceName} open?`,
+    answer: `Yes. We opened on December 16, 2026 and are seeing patients at ${address.line1}, ${address.line2}, in ${address.city}. Call ${phoneNumber} to book, or request an appointment online and our team will call you back.`,
   },
   {
-    question: 'Where will the office be located?',
-    answer: `${practiceName} will be located at ${address.line1} in ${address.city}, ${address.stateName}, in ${address.complex}.`,
+    question: 'Where is the office?',
+    answer: `${address.line1}, ${address.line2}, ${address.city}, ${address.stateName} ${address.postalCode}, in ${address.complex}. Parking is directly in front of the building, on one level.`,
   },
   {
-    question: 'What will the office hours be?',
-    answer: `Our planned regular hours are ${hoursSummary}. Weekend hours have not been set. We will publish confirmed hours before opening.`,
+    question: 'What are the office hours?',
+    answer: `${hoursSummary}. We are closed at weekends. If you call outside those hours, leave a message and we will call you back.`,
   },
   {
     question: 'Can I schedule an appointment now?',
-    answer:
-      'Appointment scheduling is not yet available. Join our opening list to receive early scheduling information as soon as appointments become available.',
+    answer: `Yes. Call ${phoneNumber} during office hours, or use the Request an Appointment page and our team will call you back to confirm a time. We are accepting new patients.`,
   },
   {
     question: 'How can I contact the practice?',
-    answer: `Email the team at ${email}. A public phone number has not been assigned yet, and we will publish it here as soon as it is active.`,
+    answer: `Call ${phoneNumber} during office hours, or email ${email}. The phone is the fastest route to an appointment.`,
   },
   {
-    question: 'What services will be available?',
+    question: 'What services do you offer?',
     answer:
-      'The practice is being developed to provide comprehensive dental care. Confirmed services, providers, and specialty schedules will be announced before opening.',
+      'General and preventive dentistry, restorative dentistry, cosmetic dentistry, dental implants and emergency care. Dr. Cottone provides all of them. Periodontal care is next door at Periodontal Associates of Delaware in Suite 4.',
   },
   {
     question: 'Will you accept my insurance?',
@@ -99,8 +98,7 @@ export const newPatientFaqs: Faq[] = [
   },
   {
     question: 'Are you accepting new patients?',
-    answer:
-      'Not yet. The office is under construction. Joining the opening list is how you will be notified the moment scheduling opens.',
+    answer: `Yes. Call ${phoneNumber} or request an appointment online and we will get you booked in.`,
   },
 ]
 

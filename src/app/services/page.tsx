@@ -28,8 +28,8 @@ export default function ServicesPage() {
 
       <PageHero
         eyebrow="Our services"
-        title="The Care We Are Building For"
-        lede={`${practiceName} is being developed to provide comprehensive dental care for Rehoboth Beach and the surrounding coastal Delaware communities.`}
+        title="Comprehensive Dentistry, Under One Roof"
+        lede={`Dr. Cottone provides every service below at ${practiceName} in Rehoboth Beach, serving the surrounding coastal Delaware communities.`}
         crumbs={crumbs}
       />
 
@@ -42,10 +42,9 @@ export default function ServicesPage() {
               <strong>Dr. Cottone provides every service on this page.</strong>
             </p>
             <p style={{ fontSize: 'var(--fs-small)' }}>
-              The office is still under construction, so these begin when we open rather than
-              today, and we are scheduling now for appointments from that point onward. What we
-              will not do is advertise a service performed elsewhere in the network as though it
-              happens here: the specialty list further down is clearly separated for that reason.
+              Dr. Cottone provides every service above at the Rehoboth Beach office. The
+              specialty list further down is clearly separated, because those are provided
+              elsewhere rather than here.
             </p>
           </Callout>
 

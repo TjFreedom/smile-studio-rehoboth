@@ -208,7 +208,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
                   {isAcceptingAppointments
                     ? 'Dr. Cottone provides this treatment, and we are scheduling now for appointments after we open. Request a time and our team will call you back to confirm the details.'
-                    : 'Appointments cannot be scheduled while the office is under construction. Join the opening list and you will hear when this service is bookable.'}
+                    : 'Appointments cannot be scheduled while the office is under construction. Request an appointment and you will hear when this service is bookable.'}
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
                   <Button href={cta.primaryHref} full>

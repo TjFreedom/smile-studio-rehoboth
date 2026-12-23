@@ -69,8 +69,8 @@ export default function DirectionsPage() {
           <Button href={directionsUrl} event="directions_click" external>
             Open in Google Maps
           </Button>
-          <Button href="/opening-list" variant="outline">
-            Join the Opening List
+          <Button href="/request-appointment" variant="outline">
+            Request an Appointment
           </Button>
         </div>
       </PageHero>
@@ -187,7 +187,7 @@ export default function DirectionsPage() {
         lede={
           isAcceptingAppointments
             ? 'Request an appointment for after we open, and our team will call you back to confirm the time and tell you exactly where to park and which door to use.'
-            : 'Join the opening list for the confirmed opening date, arrival details, and early scheduling information.'
+            : 'Request an appointment for the confirmed opening date, arrival details, and early scheduling information.'
         }
       />
     </>

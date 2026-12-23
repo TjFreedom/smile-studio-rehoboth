@@ -1,4 +1,7 @@
-import { email as practiceEmail, practiceName } from '@/config/practice'
+import {
+  email as practiceEmail,
+  practiceName,
+} from '@/config/practice'
 
 /**
  * OUTBOUND MAIL

@@ -24,10 +24,12 @@ import {
   email,
   hoursLabel,
   isAcceptingAppointments,
+  isOpen,
   mailtoUrl,
   openingQualifier,
   parentOrganization,
   parentOrganizationUrl,
+  phoneNumber,
   practiceName,
 } from '@/config/practice'
 
@@ -63,11 +65,25 @@ export default function HomePage() {
               <span className="eyebrow eyebrow--invert">
                 {address.city}, {address.stateName}
               </span>
-              <h1>Modern Dental Care Is Coming to Rehoboth Beach</h1>
+              <h1>
+                {isOpen
+                  ? 'Now Open and Accepting New Patients in Rehoboth Beach'
+                  : 'Modern Dental Care Is Coming to Rehoboth Beach'}
+              </h1>
               <p className="hero__lede">
-                {practiceName} is currently under construction at {address.line1}. We anticipate
-                welcoming patients in {anticipatedOpening} with comprehensive, patient-centered
-                dentistry in a thoughtfully designed new office.
+                {isOpen ? (
+                  <>
+                    {practiceName} is open at {address.line1}, {address.line2}, offering
+                    comprehensive, patient-centered dentistry in a brand-new office. Call{' '}
+                    {phoneNumber} or request an appointment online.
+                  </>
+                ) : (
+                  <>
+                    {practiceName} is currently under construction at {address.line1}. We anticipate
+                    welcoming patients in {anticipatedOpening} with comprehensive, patient-centered
+                    dentistry in a thoughtfully designed new office.
+                  </>
+                )}
               </p>
 
               <div className="hero__actions">
@@ -91,7 +107,7 @@ export default function HomePage() {
                 </svg>
               </Link>
 
-              <p className="hero__qualifier">{openingQualifier}</p>
+              {isOpen ? null : <p className="hero__qualifier">{openingQualifier}</p>}
             </div>
 
             {/* Hero visual.
@@ -211,9 +227,9 @@ export default function HomePage() {
       <section className="section section--soft">
         <div className="container">
           <SectionHead
-            eyebrow="Planned care"
-            title="The Care We Are Building For"
-            lede="The new practice is being developed to provide comprehensive dental care. Final services and provider schedules will be announced before opening."
+            eyebrow="Our care"
+            title="Comprehensive Dentistry, Under One Roof"
+            lede="Dr. Cottone provides every service below at the Rehoboth Beach office."
             center
             ruled
           />
@@ -229,6 +245,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- *
        * SECTION 7 — CONSTRUCTION PROGRESS
        * ---------------------------------------------------------------- */}
+      {isOpen ? null : (
       <section className="section" id="progress">
         <div className="container">
           <div className="split">
@@ -314,6 +331,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ---------------------------------------------------------------- *
        * SECTION 8 — THE PRACTICE DIFFERENCE
@@ -334,10 +352,6 @@ export default function HomePage() {
               {
                 h: 'Comfort and function first',
                 p: 'A tooth that looks right but does not bite right is not finished. We plan around how your teeth actually meet, because restorations that ignore the bite tend not to last.',
-              },
-              {
-                h: 'Sleep, breathing, and the jaw',
-                p: 'Worn teeth, a sore jaw in the morning, and a history of snoring are things we notice during an ordinary examination. Noticing them is not the same as diagnosing them, and we will tell you plainly which is which.',
               },
               {
                 h: 'Working with your physician',
@@ -508,6 +522,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- *
        * SECTION 12 — OPENING LIST
        * ---------------------------------------------------------------- */}
+      {isOpen ? null : (
       <section className="section section--soft" id="opening-list">
         <div className="container">
           <div className="split">
@@ -560,6 +575,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ---------------------------------------------------------------- *
        * SECTION 13 — FINAL CTA
