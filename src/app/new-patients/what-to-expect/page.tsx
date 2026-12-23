@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const blocks: Block[] = [
   {
     type: 'note',
-    text: 'The office is under construction and is not yet seeing patients. This page describes how first visits are being planned. Appointment lengths and specific procedures will be confirmed before opening.',
+    text: 'We are open and seeing patients. This page describes how a first visit works. Exact appointment lengths depend on what you need, and our team will tell you when they book you in.',
     variant: 'info',
   },
   {
@@ -104,7 +104,7 @@ const blocks: Block[] = [
   { type: 'h2', text: 'How long will it take?' },
   {
     type: 'p',
-    text: 'A comprehensive new patient examination takes longer than a routine check, because it includes a full assessment and a real conversation. Exact appointment lengths will be confirmed before opening, and we will tell you the length when you book rather than leaving you to guess.',
+    text: 'A comprehensive new patient examination takes longer than a routine check, because it includes a full assessment and a real conversation. Our team will tell you the length when they book you in.',
   },
 ]
 

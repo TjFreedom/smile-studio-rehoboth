@@ -60,7 +60,7 @@ const blocks: Block[] = [
   { type: 'h2', text: 'Physical accessibility of the office' },
   {
     type: 'p',
-    text: 'The office is under construction, and we have deliberately not published claims about parking, entrances, or interior access. Publishing an unverified accessibility claim is worse than publishing nothing: someone who needs step-free access and arrives to find something different has been let down by this website.',
+    text: 'The office is open. Parking sits directly in front of the building on one level, a short flat walk from the door. If you have a specific access need, call (302) 715-0020 before your visit and we will tell you exactly what to expect and help you plan the arrival.',
   },
   {
     type: 'p',

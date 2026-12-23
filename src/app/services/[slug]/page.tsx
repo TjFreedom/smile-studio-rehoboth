@@ -143,7 +143,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <h2>What this category includes</h2>
                 <p style={{ fontSize: 'var(--fs-small)', color: 'var(--mist)' }}>
                   {isPreOpening
-                    ? 'Planned treatments. Each is subject to confirmation by clinical leadership before opening.'
+                    ? 'Treatments offered at the Rehoboth Beach office.'
                     : 'Treatments offered at the Rehoboth Beach office.'}
                 </p>
                 <ul className="grid grid-2" style={{ listStyle: 'none', padding: 0, gap: 'var(--sp-3)', marginTop: 'var(--sp-4)' }}>

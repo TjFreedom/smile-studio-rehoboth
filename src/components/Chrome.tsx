@@ -215,8 +215,8 @@ export function Footer() {
         <p className="site-footer__disclaimer">
           The information on this website is for general education and does not constitute dental or
           medical advice, and it does not create a provider and patient relationship. {practiceName}{' '}
-          is not yet open for patient care. If you are experiencing a life-threatening emergency,
-          call 911.
+          cannot give advice about your own situation through this website. If you are experiencing
+          a life-threatening emergency, call 911.
         </p>
       </div>
     </footer>

@@ -8,10 +8,8 @@ import { sortedUpdates } from '@/content/construction'
 import { formatDate } from '@/content/blog'
 import {
   address,
-  anticipatedOpening,
   hoursLabel,
   openingQualifier,
-  practiceName,
 } from '@/config/practice'
 
 const TITLE = 'Our New Rehoboth Beach Office'
@@ -61,7 +59,7 @@ export default function Page() {
       <JsonLd nodes={[webPageSchema({ name: TITLE, description: DESCRIPTION, path: PATH })]} />
 
       <PageHero
-        eyebrow="Under construction"
+        eyebrow="Our office"
         title="Our New Rehoboth Beach Office"
         lede={`We are open at ${address.line1} in ${address.complex}. Here is what the office is like, and how it came together.`}
         crumbs={crumbs}

@@ -32,8 +32,8 @@ const blocks: Block[] = [
   {
     type: 'p',
     text: isAcceptingAppointments
-      ? `${practiceName} is under construction and is not open for patient care. You may request an appointment for a date after we open. A request is not a confirmed booking and does not register you as a patient; we confirm every appointment with you directly before it exists.`
-      : `${practiceName} is under construction and is not open for patient care. Nothing on this site schedules an appointment or registers you as a patient.`,
+      ? `${practiceName} is open for patient care. You may request an appointment through this site. A request is not a confirmed booking and does not register you as a patient; we confirm every appointment with you directly.`
+      : `${practiceName} is open for patient care. Nothing on this site by itself schedules an appointment or registers you as a patient.`,
   },
 
   { type: 'h2', text: 'No emergency service' },
@@ -45,7 +45,7 @@ const blocks: Block[] = [
   { type: 'h2', text: 'Accuracy of information' },
   {
     type: 'p',
-    text: 'We work to keep the site accurate and current, and content describing services, providers, hours, technology, and the opening timeline is subject to change. Content labeled as planned or to be confirmed describes an intention, not a commitment. The anticipated opening window is an estimate, and construction schedules can change.',
+    text: 'We work to keep the site accurate and current, and content describing services, providers, hours, technology, and the opening timeline is subject to change. Content labeled as planned or to be confirmed describes an intention, not a commitment. Hours, services and the clinical team are current as published, and we update this site when any of them changes.',
   },
 
   { type: 'h2', text: 'Acceptable use' },

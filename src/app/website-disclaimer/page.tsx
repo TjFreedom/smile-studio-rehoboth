@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { ProsePage, type Block } from '@/components/ProsePage'
 import { pageMetadata } from '@/lib/seo'
 import {
-  anticipatedOpening,
   email,
   isAcceptingAppointments,
   practiceName,
@@ -32,18 +31,18 @@ const blocks: Block[] = [
   {
     type: 'p',
     text: isAcceptingAppointments
-      ? `${practiceName} is under construction and is not open for patient care. We anticipate opening in ${anticipatedOpening}. You can request an appointment for after we open, but submitting a request does not confirm a booking, does not register you as a patient, and does not establish a clinical relationship. An appointment exists only once a member of our team has confirmed it with you directly.`
-      : `${practiceName} is under construction and is not open for patient care. We anticipate opening in ${anticipatedOpening}. Nothing on this website schedules an appointment, registers you as a patient, or establishes a clinical relationship.`,
+      ? `${practiceName} is open for patient care. Requesting an appointment through this website does not by itself confirm a booking, does not register you as a patient, and does not establish a clinical relationship. An appointment exists once a member of our team has confirmed it with you directly.`
+      : `${practiceName} is open for patient care. Nothing on this website by itself schedules an appointment, registers you as a patient, or establishes a clinical relationship.`,
   },
   {
     type: 'p',
-    text: 'The anticipated opening window is an estimate. Construction schedules can change, and we will publish the confirmed date when we have one.',
+    text: 'The practice opened on 16 December 2026. Office hours, services, and the clinical team are current as published, and we will update this site when any of them changes.',
   },
 
   { type: 'h2', text: 'Planned and unconfirmed information' },
   {
     type: 'p',
-    text: 'Content on this site describing services, providers, technology, office features, hours, insurance participation, and financing is planned rather than confirmed unless it explicitly says otherwise. Planned content describes an intention and is subject to confirmation by clinical and operational leadership before opening.',
+    text: 'Content on this site describing services, providers, technology, office features, hours, insurance participation, and financing is planned rather than confirmed unless it explicitly says otherwise. Planned content describes an intention and is reviewed by clinical and operational leadership.',
   },
   {
     type: 'p',

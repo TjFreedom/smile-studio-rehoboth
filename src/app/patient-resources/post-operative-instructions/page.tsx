@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo'
 
 const TITLE = 'Post-Operative Instructions'
 const DESCRIPTION =
-  'Aftercare guidance following dental treatment. Smile Studio of Rehoboth in Rehoboth Beach, DE will publish procedure-specific instructions before opening.'
+  'Aftercare guidance following dental treatment at Smile Studio of Rehoboth in Rehoboth Beach, DE. If you have had treatment with us, call (302) 715-0020 with any question about healing.'
 const PATH = '/patient-resources/post-operative-instructions'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const blocks: Block[] = [
   {
     type: 'note',
-    text: 'Smile Studio of Rehoboth is not yet open and has not treated any patients. If you have had treatment elsewhere and are looking for aftercare guidance, contact the practice that treated you. They know what was done, what was used, and what to expect, and their instructions take precedence over anything on this page.',
+    text: 'If we treated you, the instructions you were given at your appointment take precedence over anything on this page, and you should call us at (302) 715-0020 with any concern. If another practice treated you, contact them: they know what was done and what to expect.',
   },
   {
     type: 'p',

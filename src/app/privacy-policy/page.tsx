@@ -28,7 +28,7 @@ const blocks: Block[] = [
   { type: 'h3', text: 'Information you give us' },
   {
     type: 'p',
-    text: 'When you join the opening list we collect your first and last name, email address, and optionally your mobile phone number, ZIP code, preferred contact method, and the general area of dental care you are interested in. We also record which permissions you granted.',
+    text: 'When you request an appointment or send us a message we collect your first and last name, email address, and, where you provide it, your phone number, ZIP code, preferred contact method, and anything you choose to tell us about what you need.',
   },
   {
     type: 'p',
@@ -71,7 +71,7 @@ const blocks: Block[] = [
   { type: 'h2', text: 'Consent for email and text messages' },
   {
     type: 'p',
-    text: 'Email updates and text message updates are separate permissions, and neither is pre-selected. You must actively check each box. Consenting to email updates is required to join the opening list, because the list is delivered by email. Text messages are entirely optional.',
+    text: 'Each consent is a separate, unticked checkbox that you must actively check. Consenting to be contacted is required when you request an appointment, because that is how we reach you to confirm it. Text message consent is always optional and separate.',
   },
   {
     type: 'p',

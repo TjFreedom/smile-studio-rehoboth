@@ -3,11 +3,15 @@ import { JsonLd, PageHero, SectionHead, Callout, Button, PlaceholderNote } from 
 import { CtaBand, LocationDetails } from '@/components/Blocks'
 import { webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
-import { hoursLabel, plannedHours, practiceName, anticipatedOpening } from '@/config/practice'
+import {
+  hoursLabel,
+  plannedHours,
+  practiceName,
+} from '@/config/practice'
 
-const TITLE = 'Planned Office Hours'
+const TITLE = 'Office Hours'
 const DESCRIPTION =
-  'Planned office hours for Smile Studio of Rehoboth: Monday through Friday, 8:00 a.m. to 5:00 p.m. Hours will be confirmed before the Rehoboth Beach, DE office opens.'
+  'Office hours for Smile Studio of Rehoboth in Rehoboth Beach, DE: Monday through Friday, 8:00 a.m. to 5:00 p.m. Call (302) 715-0020 to book.'
 const PATH = '/our-new-office/planned-hours'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -16,7 +20,7 @@ export default function Page() {
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Our New Office', path: '/our-new-office' },
-    { name: 'Planned Office Hours', path: PATH },
+    { name: 'Office Hours', path: PATH },
   ]
 
   return (
@@ -25,8 +29,8 @@ export default function Page() {
 
       <PageHero
         eyebrow="Our new office"
-        title="Planned Office Hours"
-        lede={`${practiceName} is not open yet. These are the hours we are planning for, and they will be confirmed before we begin seeing patients in ${anticipatedOpening}.`}
+        title="Office Hours"
+        lede={`When ${practiceName} is open, and what to do if you need us outside those hours.`}
         crumbs={crumbs}
       />
 
@@ -36,10 +40,9 @@ export default function Page() {
             <div>
               <Callout>
                 <p style={{ fontSize: 'var(--fs-small)' }}>
-                  <strong>These are planned hours, not current hours.</strong> The office is under
-                  construction and is not open to patients. We have deliberately kept these out of
-                  our search listing data, because publishing planned hours as though they were
-                  operating hours would send people to a building site.
+                    <strong>These are our current hours.</strong> If you need us outside them,
+                    leave a message and we will call you back on the next working day. For
+                    anything life-threatening, call 911 rather than waiting for us.
                 </p>
               </Callout>
 
@@ -52,9 +55,8 @@ export default function Page() {
               <div className="table-wrap">
                 <table>
                   <caption className="sr-only">
-                    Planned office hours by day of the week. Saturday and Sunday hours have not been
-                    determined.
-                  </caption>
+                    Office hours by day of the week. We are closed at weekends.
+</caption>
                   <thead>
                     <tr>
                       <th scope="col">Day</th>

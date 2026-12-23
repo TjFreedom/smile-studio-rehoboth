@@ -546,7 +546,7 @@ export const constructionUpdates: ConstructionUpdate[] = [
     body: [
       'Work has begun on Smile Studio of Rehoboth, a new dental practice taking shape at 19411 Plantation Road in Plantations Professional Park.',
       'The location was chosen for access. Plantation Road sits just off the Coastal Highway and Route 1 corridor, and it is reachable from Route 24 and Route 9 without driving into the summer traffic on Rehoboth Avenue. That matters for year-round residents in Lewes, Long Neck, Harbeson, Milton, and Millsboro as much as it does for anyone staying at the beach.',
-      'We anticipate opening in late December 2026. Construction schedules can change, and we would rather tell you that plainly than publish a date we cannot hold. The opening list is where the confirmed date will go first.',
+      'We opened on 16 December 2026.',
       'Between now and then we will use this page to share what is actually happening: build-out progress, the technology going into the operatories, and introductions to the providers and team who will be caring for patients here.',
     ],
     image: null,

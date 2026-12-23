@@ -10,12 +10,13 @@ import {
   email,
   isAcceptingAppointments,
   mailtoUrl,
+  phoneNumber,
   practiceName,
 } from '@/config/practice'
 
 const TITLE = 'New Patient Information'
 const DESCRIPTION =
-  'New patient information for Smile Studio of Rehoboth in Rehoboth Beach, DE. The office is under construction, with an anticipated opening in late 2026.'
+  'New patient information for Smile Studio of Rehoboth in Rehoboth Beach, DE. We are open and accepting new patients. Call (302) 715-0020 to book.'
 const PATH = '/new-patients'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -28,7 +29,7 @@ const sections = [
   },
   {
     h: 'Insurance and Financing',
-    p: 'What we can tell you about coverage and payment today, and what will be confirmed before opening.',
+    p: 'Which plans we are in network with, how courtesy billing works for everyone else, and what you pay on the day.',
     href: '/new-patients/insurance-and-financing',
   },
   {
@@ -73,19 +74,14 @@ export default function Page() {
         <div className="container">
           <Callout>
             <p>
-              <strong>
-                {isAcceptingAppointments
-                  ? 'Scheduling is open. The office is not.'
-                  : 'Scheduling is not open.'}
-              </strong>
+              <strong>We are open and booking appointments.</strong>
             </p>
             <p style={{ fontSize: 'var(--fs-small)' }}>
               {isAcceptingAppointments ? (
                 <>
-                  The office is under construction, with an anticipated opening in{' '}
-                  {anticipatedOpening}. We are booking appointments now for dates after we open.
-                  Requesting one is not a confirmed booking: a member of our team calls you back to
-                  agree the details.
+                  Call {phoneNumber} and our team will register you and book your first visit.
+                  Requesting a time online is not a confirmed booking: a member of our team calls
+                  you back to agree the details.
                 </>
               ) : (
                 <>
@@ -191,7 +187,7 @@ export default function Page() {
                   <a href={mailtoUrl} data-event="email_click">
                     {email}
                   </a>
-                  . A public phone number has not been assigned yet.
+                  , or call {phoneNumber}.
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
                   <Button href="/request-appointment" full>

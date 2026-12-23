@@ -6,7 +6,7 @@ import { affiliationLabel, email, parentOrganization, practiceName } from '@/con
 
 const TITLE = 'Careers'
 const DESCRIPTION =
-  'Join a new dental practice in Rehoboth Beach, Delaware. Smile Studio of Rehoboth is building a clinical and front office team ahead of opening in late 2026.'
+  'Join a new dental practice in Rehoboth Beach, Delaware. Smile Studio of Rehoboth is building its clinical and front office team.'
 const PATH = '/careers'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -14,7 +14,8 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const blocks: Block[] = [
   {
     type: 'p',
-    text: `${practiceName} is a new practice under construction in Rehoboth Beach, and we are building the team before we open. That is a genuinely unusual opportunity: the culture of a practice is set in its first year, and the people who arrive first are the ones who set it.`,
+    text: `${practiceName} is a new practice in Rehoboth Beach, and we are still building the
+      team. That is a genuinely unusual opportunity: the culture of a practice is set in its first year, and the people who arrive first are the ones who set it.`,
   },
 
   { type: 'h2', text: 'Roles we expect to hire' },

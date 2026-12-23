@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const blocks: Block[] = [
   {
     type: 'note',
-    text: 'Patient forms are not available yet. The practice is under construction and is not registering patients, so there is nothing to complete. This page explains what will be required and how, so there are no surprises later.',
+    text: 'Patient forms are being set up. We are open and seeing patients, and until online forms are live our team will send you anything you need to complete before your first visit, or you can fill it in when you arrive.',
     variant: 'info',
   },
 

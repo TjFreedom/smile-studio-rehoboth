@@ -64,7 +64,7 @@ export const newPatientFaqs: Faq[] = [
   {
     question: 'How do I become a patient?',
     answer:
-      'The practice is not yet open, so we are not able to register patients. Joining the opening list is the fastest route to a first appointment: subscribers receive early scheduling information before appointments are opened to the public.',
+      `Call ${phoneNumber} and our team will register you and book your first visit, or request an appointment online and we will call you back.`,
   },
   {
     question: 'What should I bring to a first visit?',
@@ -74,7 +74,7 @@ export const newPatientFaqs: Faq[] = [
   {
     question: 'How long is a first appointment?',
     answer:
-      'A comprehensive new patient examination typically takes longer than a routine visit, because it includes a full assessment and a conversation about your history and goals. We will confirm appointment lengths before opening.',
+      'A comprehensive new patient examination typically takes longer than a routine visit, because it includes a full assessment and a conversation about your history and goals. Our team will tell you the length when they book you in.',
   },
   {
     question: 'What if I am anxious about dental visits?',
@@ -84,7 +84,7 @@ export const newPatientFaqs: Faq[] = [
   {
     question: 'Do you see children and families?',
     answer:
-      'The practice is being developed to care for families. Confirmed age ranges and pediatric services will be announced before opening.',
+      'Yes, we see families. If you are booking for a child, mention their age when you call and our team will tell you what to expect from the first visit.',
   },
   {
     question: 'What will treatment cost?',
@@ -94,7 +94,7 @@ export const newPatientFaqs: Faq[] = [
   {
     question: 'Do you offer payment plans?',
     answer:
-      'Financing options have not been confirmed. We will publish the available options, including any third-party financing, before opening.',
+      `Financing options are still being set up. Call ${phoneNumber} and our team will tell you exactly what is available today and talk through the cost of your treatment before you commit to it.`,
   },
   {
     question: 'Are you accepting new patients?',

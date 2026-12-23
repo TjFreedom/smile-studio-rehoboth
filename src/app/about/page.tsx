@@ -7,14 +7,13 @@ import { pageMetadata } from '@/lib/seo'
 import {
   address,
   affiliationLabel,
-  anticipatedOpening,
   parentOrganization,
   practiceName,
 } from '@/config/practice'
 
 const TITLE = 'About Our Practice'
 const DESCRIPTION =
-  'Smile Studio of Rehoboth is a new dental practice under construction in Rehoboth Beach, Delaware, built around comfortable, comprehensive, patient-centered care.'
+  'Smile Studio of Rehoboth is a dental practice in Rehoboth Beach, Delaware, built around comfortable, comprehensive, patient-centered care. Now open and accepting new patients.'
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -68,7 +67,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow={affiliationLabel}
         title="A New Dental Practice, Built for Coastal Delaware"
-        lede={`${practiceName} is under construction at ${address.line1} in ${address.city}, with an anticipated opening in ${anticipatedOpening}.`}
+        lede={`${practiceName} is open at ${address.line1}, ${address.line2}, in ${address.city}, built around comfortable, comprehensive, patient-centered care.`}
         crumbs={crumbs}
       />
 

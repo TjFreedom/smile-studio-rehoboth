@@ -65,7 +65,7 @@ const blocks: Block[] = [
   },
   {
     type: 'p',
-    text: 'Which of those services, if any, will be delivered at the Rehoboth Beach office, and whether any visiting specialists will hold sessions here, has not been determined. That will be confirmed and published before opening.',
+    text: 'Which of those services, if any, will be delivered at the Rehoboth Beach office, and whether any visiting specialists will hold sessions here, has not been determined. We will publish it here once it is decided.',
   },
 
   { type: 'h2', text: 'Learn more' },

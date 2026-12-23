@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const resources = [
   {
     h: 'Dental Emergency Information',
-    p: 'What to do about a dental emergency while the office is under construction, and what we will offer once we open.',
+    p: 'Patient resources from Smile Studio of Rehoboth in Rehoboth Beach, DE, including emergency information, insurance guidance, and educational articles.',
     href: '/patient-resources/dental-emergency-information',
     available: true,
   },

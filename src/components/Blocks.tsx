@@ -193,7 +193,8 @@ export function LocationDetails() {
             ))}
           </ul>
           <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mist)', marginTop: '0.6rem' }}>
-            Weekend hours have not been set. We will publish confirmed hours before opening.
+            We are closed at weekends. If you call outside office hours, leave a message and we
+            will call you back.
           </p>
         </div>
       </div>

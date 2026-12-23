@@ -2,7 +2,12 @@ import type { Metadata } from 'next'
 import { ProsePage, type Block } from '@/components/ProsePage'
 import { PlaceholderNote } from '@/components/Ui'
 import { pageMetadata } from '@/lib/seo'
-import { email, parentOrganization, practiceName } from '@/config/practice'
+import {
+  email,
+  parentOrganization,
+  phoneNumber,
+  practiceName,
+} from '@/config/practice'
 
 const TITLE = 'Referring Provider Information'
 const DESCRIPTION =
@@ -15,7 +20,7 @@ const blocks: Block[] = [
   { type: 'p', text: 'Greetings, and thank you for looking.' },
   {
     type: 'note',
-    text: `${practiceName} is under construction and is not yet accepting referrals. We anticipate opening in late December 2026. This page sets out what we intend to offer colleagues, and it will be completed with providers, credentials, and a referral process before we open.`,
+    text: `${practiceName} is open and accepting referrals. This page sets out what we offer colleagues and how to send a patient to us. Call ${phoneNumber} to speak to Dr. Cottone directly.`,
     variant: 'info',
   },
 

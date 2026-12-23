@@ -3,11 +3,16 @@ import { JsonLd, PageHero, SectionHead, PlaceholderNote, Button } from '@/compon
 import { CtaBand, FaqList, MedicalDisclaimer } from '@/components/Blocks'
 import { faqSchema, webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
-import { email, mailtoUrl, practiceName } from '@/config/practice'
+import {
+  email,
+  mailtoUrl,
+  phoneNumber,
+  practiceName,
+} from '@/config/practice'
 
 const TITLE = 'Dental Emergency Information'
 const DESCRIPTION =
-  'Smile Studio of Rehoboth is not yet open for patient care. What to do about a dental emergency near Rehoboth Beach, DE, and when our emergency service will begin.'
+  'Dental emergency guidance from Smile Studio of Rehoboth in Rehoboth Beach, DE. Call (302) 715-0020 during office hours, and 911 for anything life-threatening.'
 const PATH = '/patient-resources/dental-emergency-information'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -16,7 +21,7 @@ const faqs = [
   {
     question: 'Can Smile Studio of Rehoboth see me for an emergency today?',
     answer:
-      `No. The office is under construction and is not open for patient care: there are no clinical staff on site and no operatories in use, so we cannot treat you today. Our phone line is open for scheduling future appointments only, and it is not monitored for emergencies. Please contact an established dental provider or an appropriate emergency service.`,
+      `Yes, where we can. Call ${phoneNumber} during office hours and we will fit you in as soon as possible, though same-day availability depends on the day. Our phone line is not monitored overnight or at weekends. If you are experiencing a life-threatening emergency, including difficulty breathing or swallowing, call 911.`,
   },
   {
     question: 'What counts as a medical emergency rather than a dental one?',
@@ -54,7 +59,7 @@ export default function Page() {
       <PageHero
         eyebrow="Emergency information"
         title="If You Have a Dental Emergency"
-        lede={`${practiceName} is not yet open for patient care. Please read this before doing anything else.`}
+        lede={`If this is a life-threatening emergency, call 911. Otherwise call ${phoneNumber} and we will help you.`}
         crumbs={crumbs}
       />
 
@@ -87,7 +92,7 @@ export default function Page() {
                   For an urgent dental concern, contact an established dental provider or an
                   appropriate emergency service.
                 </strong>{' '}
-                {practiceName} is under construction and cannot provide care, triage, or clinical
+                {practiceName} cannot provide triage or clinical
                 advice. Our email inbox is not monitored for emergencies and we do not have a phone
                 line.
               </p>

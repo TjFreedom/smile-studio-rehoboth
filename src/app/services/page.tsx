@@ -133,7 +133,7 @@ export default function ServicesPage() {
       <CtaBand
         eyebrow="Service announcements"
         title="Hear the Confirmed Service List First"
-        lede={`Dr. Cottone provides all ${services.length} of the categories above. Specialty schedules and any visiting specialists will be confirmed before opening, and opening list subscribers hear first.`}
+        lede={`Dr. Cottone provides all ${services.length} of the categories above. Whether any visiting specialists will hold sessions here is still being decided, and we will say so here when it is settled.`}
       />
     </>
   )

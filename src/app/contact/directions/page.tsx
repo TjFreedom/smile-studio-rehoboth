@@ -130,17 +130,10 @@ export default function DirectionsPage() {
               />
               <div className="stack">
                 <p>
-                  The office is under construction, and we are not going to describe a parking lot,
-                  an entrance, or an accessible route before we can describe it accurately. Getting
-                  this wrong is worse than saying nothing: a patient who needs step-free access and
-                  arrives to find something different has been let down by our website.
-                </p>
-                <p>
-                  What we will publish before opening, in plain language: where to park, how far the
-                  walk is from the parking area to the door, whether the entrance is step-free,
-                  where accessible parking is located, how to reach the suite from the building
-                  entrance, and what to do if you need assistance on arrival.
-                </p>
+                  The parking sits directly in front of the building, on one level, a short flat walk
+              from the door. If you have a specific access need, call us before your visit and we
+              will tell you exactly what to expect and help you plan the arrival.
+            </p>
                 <p>
                   If you have a specific access requirement and would like to know whether we can
                   meet it, please write to us. We would rather answer an individual question

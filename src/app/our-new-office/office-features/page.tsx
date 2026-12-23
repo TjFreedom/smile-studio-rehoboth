@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const blocks: Block[] = [
   {
     type: 'note',
-    text: 'The office is under construction. Everything below is a design intention, not a description of a finished space. We will replace this page with an accurate account, and photographs, once the build-out is complete.',
+    text: 'The office is finished and open. The rooms described below are the ones you will actually walk into, and the photographs on our construction story show them being built.',
     variant: 'info',
   },
   {
