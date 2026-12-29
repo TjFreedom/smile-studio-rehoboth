@@ -6,7 +6,7 @@ import { webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import { sortedUpdates, totalStoryPhotos, progressGraphic } from '@/content/construction'
 import { formatDate } from '@/content/blog'
-import { openingQualifier } from '@/config/practice'
+import { isOpen, openingQualifier } from '@/config/practice'
 
 const TITLE = 'Construction Updates'
 const DESCRIPTION =
@@ -213,9 +213,13 @@ export default function Page() {
       </section>
 
       <CtaBand
-        eyebrow="Follow along"
-        title="See the Concrete Go Down"
-        lede="The next update from this room will have a floor in it. Opening list subscribers get progress photos, provider introductions, and the confirmed opening date first."
+        eyebrow={isOpen ? 'Come and see it' : 'Follow along'}
+        title={isOpen ? 'See It for Yourself' : 'See the Concrete Go Down'}
+        lede={
+          isOpen
+            ? 'The build is finished and we are seeing patients. Book a first visit and see the room in the last of these photographs from the chair.'
+            : 'The next update from this room will have a floor in it. Opening list subscribers get progress photos, provider introductions, and the confirmed opening date first.'
+        }
       />
     </>
   )

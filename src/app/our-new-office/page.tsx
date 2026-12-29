@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { JsonLd, PageHero, SectionHead, PlaceholderNote, Button } from '@/components/Ui'
+import { JsonLd, PageHero, SectionHead, Button } from '@/components/Ui'
 import { CtaBand, LocationDetails, StaticMap, Timeline } from '@/components/Blocks'
 import { webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
@@ -83,12 +83,6 @@ export default function Page() {
                 percentage or a milestone date we have not been given. {openingQualifier}
               </p>
 
-              <PlaceholderNote label="Still needed: renderings and later-stage photography">
-                Site photography through the slab preparation stage is published on the
-                construction story. Still outstanding: approved architectural renderings, and
-                photography of the concrete pour, interior build-out, cabinetry, operatories, and
-                completed signage. See docs/PHOTOGRAPHY-SHOT-LIST.md.
-              </PlaceholderNote>
             </div>
 
             <aside className="split__aside">

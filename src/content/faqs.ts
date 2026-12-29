@@ -2,6 +2,7 @@ import {
   address,
   email,
   hoursSummary,
+  openedOnLabel,
   parentOrganization,
   phoneNumber,
   practiceName,
@@ -21,7 +22,7 @@ export interface Faq {
 export const openingFaqs: Faq[] = [
   {
     question: `Is ${practiceName} open?`,
-    answer: `Yes. We opened on December 16, 2026 and are seeing patients at ${address.line1}, ${address.line2}, in ${address.city}. Call ${phoneNumber} to book, or request an appointment online and our team will call you back.`,
+    answer: `Yes. We opened on ${openedOnLabel} and are seeing patients at ${address.line1}, ${address.line2}, in ${address.city}. Call ${phoneNumber} to book, or request an appointment online and our team will call you back.`,
   },
   {
     question: 'Where is the office?',

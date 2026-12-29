@@ -236,8 +236,36 @@ export const anticipatedOpeningTitleCase = 'Late December 2026'
 /**
  * The day the practice opened. Emitted as `openingDate` in structured data,
  * which is a factual claim, so it stays exact.
+ *
+ * Was '2026-12-16' until 2026-12-29. That date could not have been right: the
+ * Certificate of Occupancy is dated 2026-12-23, and the practice cannot have
+ * seen patients a week before it was permitted to occupy the building. It came
+ * from a marketing audit that said the site was stale "a week after you
+ * opened", which was read as a date rather than as the loose phrase it was.
+ *
+ * Now the day the practice saw its first patients, 2026-12-28, as reported by
+ * the owner on 2026-12-29. That is what openingDate means for a business open
+ * to the public, and it is the only one of the candidate dates a patient could
+ * have experienced.
  */
-export const exactOpeningDate: string | null = '2026-12-16'
+export const exactOpeningDate: string | null = '2026-12-28'
+
+/**
+ * The opening date as prose, so no page hardcodes it. Two FAQ answers carried
+ * their own copy of "December 16, 2026" and both were wrong; deriving the
+ * string here means the next correction is one line.
+ */
+export const openedOnLabel: string | null = (() => {
+  if (!exactOpeningDate) return null
+  const [y, m, d] = exactOpeningDate.split('-').map(Number)
+  if (!y || !m || !d) return null
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+})()
 
 /** Required qualifier. Appears near every statement of the opening window. */
 export const openingQualifier =

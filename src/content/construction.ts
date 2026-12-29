@@ -98,8 +98,14 @@ export const milestones: Milestone[] = [
  * ------------------------------------------------------------------ */
 
 export interface StoryPhoto {
-  /** Base filename in /images/construction, without extension. */
+  /** Base filename, without extension. */
   slug: string
+  /**
+   * Folder under /images holding the file. Defaults to 'construction'. The
+   * finished-office photographs live in 'office' because they document the
+   * room a patient sits in, not the build, and will outlive this story.
+   */
+  dir?: string
   /** Describes what is actually visible. Never aspirational. */
   alt: string
   caption?: string
@@ -146,6 +152,10 @@ const P2 = { w: 1600, h: 2133, wSmall: 800 }
 const PS = { w: 768, h: 1024 }
 /** Larger 3:4 sources, big enough to warrant an 800w variant. */
 const PL = { w: 1500, h: 2000, wSmall: 800 }
+
+/** Finished-office photographs: portrait 3:4 and landscape 4:3. */
+const OFF = { w: 1500, h: 2000, wSmall: 800 }
+const OFFL = { w: 1600, h: 1200, wSmall: 800 }
 
 export const storyChapters: StoryChapter[] = [
   {
@@ -500,6 +510,116 @@ export const storyChapters: StoryChapter[] = [
         ...P2,
       },
     ],
+  },
+  {
+    /**
+     * The finale. Everything above this is a building site; this is the room a
+     * patient actually sits in. Added 2026-12-29, after the practice saw its
+     * first patients.
+     *
+     * These photographs are the practice's own, supplied by the owner. Two of
+     * them show team members, published with the practice's authorization.
+     */
+    id: 'open',
+    stage: 'Open',
+    label: 'Open',
+    title: 'The Finished Office',
+    date: 'December 2026',
+    intro:
+      'The doors are open and we are seeing patients. This is what the space looks like finished, from the chair you will sit in to the room your instruments are sterilized in.',
+    body: [
+      'The reception desk is the first thing you meet, with the lighthouse on the screen behind it. Past it the waiting room runs along the windows, with coffee, water, and somewhere to put your cup down.',
+      'Behind the desk, the operatories. Each one has its own screen, its own x-ray sensor, and a window. The sterilization room sits central to all of them, which is deliberate: instruments travel a short, visible path from the chair to the autoclave and back.',
+      'The people in two of these photographs are the ones who will answer the phone and take care of you. They were here before the first patient arrived and they are the reason the first day went the way it did.',
+    ],
+    photos: [
+      {
+        slug: 'reception-logo-wall',
+        dir: 'office',
+        alt: 'Reception area with a navy shiplap wall and a large screen showing the Smile Studio of Rehoboth lighthouse-and-tooth logo, white quartz desk to the right, light oak floor, and a glass-panelled door at the end.',
+        caption: 'The reception desk, and the first thing you see coming in.',
+        ...OFF,
+      },
+      {
+        slug: 'reception-from-waiting',
+        dir: 'office',
+        alt: 'View along the reception counter from the waiting room, with the navy shiplap desk front, two monitors on the white quartz top, a drinking fountain on the far wall, and the door to the clinical area.',
+        caption: 'Looking back at the desk from the waiting room.',
+        ...OFF,
+      },
+      {
+        slug: 'waiting-room-seating',
+        dir: 'office',
+        alt: 'Waiting room with blue upholstered chairs along a wall of white-trimmed windows, a wooden side table, snake plants, and a light oak refreshment cabinet.',
+        caption: 'The waiting room, along the windows.',
+        ...OFF,
+      },
+      {
+        slug: 'waiting-room-refreshments',
+        dir: 'office',
+        alt: 'Refreshment cabinet in the waiting room with a coffee machine, cups, a basket of sachets, and a glass-fronted fridge holding bottled water and cans.',
+        caption: 'Coffee, water, and a cold drink while you wait.',
+        ...OFF,
+      },
+      {
+        slug: 'waiting-room-reading',
+        dir: 'office',
+        alt: 'A round wooden side table in the waiting room holding a Coastal Living book titled Beach House Style, with blue chairs and a sunlit window behind.',
+        caption: 'Something to read. We are at the beach, after all.',
+        ...OFF,
+      },
+      {
+        slug: 'operatory',
+        dir: 'office',
+        alt: 'Finished operatory with a tan dental chair, overhead light, a Dexis Focus x-ray arm, an instrument tray, a wall-mounted screen, white cabinets, and a monitor at the counter.',
+        caption: 'An operatory, ready for the day.',
+        ...OFF,
+      },
+      {
+        slug: 'operatory-sink',
+        dir: 'office',
+        alt: 'Hand-wash station in an operatory with a white quartz counter, stainless sink, black tap, soap and disinfectant wipes, a wall rack of gloves, and a round gold-framed mirror.',
+        caption: 'The hand-wash station in each operatory.',
+        ...OFF,
+      },
+      {
+        slug: 'sterilization-room',
+        dir: 'office',
+        alt: 'Sterilization room with white shaker cabinets, a stainless sink, a pouch sealer, an ultrasonic cleaner, and a long white quartz counter.',
+        caption: 'The sterilization room, central to the operatories.',
+        ...OFF,
+      },
+      {
+        slug: 'sterilization-team',
+        dir: 'office',
+        alt: 'Two Smile Studio of Rehoboth team members in black scrubs in the sterilization room, smiling, with instruments being processed at the counter behind them.',
+        caption: 'Instrument processing, on a working day.',
+        ...OFF,
+      },
+      {
+        slug: 'front-desk-team',
+        dir: 'office',
+        alt: 'Two Smile Studio of Rehoboth front-desk team members at the reception counter, one smiling on the telephone, with monitors and a signature pad on the white quartz top.',
+        caption: 'The front desk, taking calls.',
+        ...OFF,
+      },
+      {
+        slug: 'front-office-desks',
+        dir: 'office',
+        alt: 'Business office behind reception with two white desks, monitors, white mesh chairs, sage green walls, and two tall white-trimmed interior windows.',
+        caption: 'The business office, behind the front desk.',
+        ...OFFL,
+      },
+      {
+        slug: 'review-card',
+        dir: 'office',
+        alt: 'A card on the reception counter reading How was your visit? with a QR code to leave a Google review, beside a snake plant and a carved wooden ornament.',
+        caption: 'On the counter, if you would like to tell people how it went.',
+        ...OFF,
+      },
+    ],
+    whyItMatters:
+      'You can see the room before you book it. Nothing here is a rendering or a stock photograph of someone else\'s office.',
   },
 ]
 
