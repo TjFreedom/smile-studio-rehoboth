@@ -239,6 +239,19 @@ export const anticipatedOpeningTitleCase = 'Late December 2026'
  */
 export const exactOpeningDate: string | null = '2026-12-16'
 
+/**
+ * `exactOpeningDate` written out for running copy ("December 16, 2026"), so no
+ * page has to type the date a second time. Null until the date is set.
+ */
+export const openedOnDisplay: string | null = exactOpeningDate
+  ? new Intl.DateTimeFormat('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(`${exactOpeningDate}T12:00:00Z`))
+  : null
+
 /** Required qualifier. Appears near every statement of the opening window. */
 export const openingQualifier =
   'Construction schedules can change. Join our opening list for the confirmed opening date and early scheduling information.'

@@ -84,7 +84,7 @@ export const services: ServiceCategory[] = [
       'Exams, cleanings, digital X-rays, and gum health care for every age in the family.',
     intro: [
       'Preventive visits are the quietest part of dentistry, and the part that does the most work. Regular exams and cleanings are how small problems stay small, and how you avoid the appointments nobody wants to need.',
-      'Our new office is being built to make routine care feel routine. Appointments that run on time, findings explained in plain language, and a plan you actually understand before anything is scheduled.',
+      'Our new office was built to make routine care feel routine. Appointments that run on time, findings explained in plain language, and a plan you actually understand before anything is scheduled.',
     ],
     treatments: [
       'New patient exams',
@@ -126,7 +126,7 @@ export const services: ServiceCategory[] = [
       {
         question: 'Do you see children?',
         answer:
-          'The practice is being developed to care for families. Confirmed age ranges and pediatric services will be announced before opening.',
+          'Yes, we see families. If you are booking for a child, mention their age when you call and our team will tell you what to expect from the first visit.',
       },
     ],
     related: ['restorative-dentistry', 'cosmetic-dentistry', 'emergency-dentistry'],
@@ -294,15 +294,13 @@ export const services: ServiceCategory[] = [
     tier: 'confirmed',
     icon: 'alert',
     metaDescription:
-      'Emergency dental care at our Rehoboth Beach, DE practice. The office is not yet open, and emergency procedures will be published before opening.',
+      'Emergency dental care at our Rehoboth Beach, DE practice. Call (302) 715-0020 during office hours, and 911 for anything life-threatening.',
     headline: 'Dental Pain Should Not Wait',
     cardSummary:
       'Same-day care for pain, breaks, and lost restorations, for residents and visitors.',
-    publicationGate:
-      'The office is not yet open and cannot accept emergency patients. Emergency procedures, hours, and contact methods will be published here before opening.',
     intro: [
-      'A resort town needs a dentist who can help when something goes wrong, whether you live here year-round or you are two days into a week at the beach. That is a service we intend to offer, and it is one of the reasons for the location.',
-      'Until the office opens, we cannot see emergency patients. The guidance below is for the period before we open, and it will be replaced with our own procedures once they are confirmed.',
+      'A resort town needs a dentist who can help when something goes wrong, whether you live here year-round or you are two days into a week at the beach. That is a service we offer, and it is one of the reasons for the location.',
+      'Call (302) 715-0020 during office hours and we will fit you in as soon as we can. Same-day availability depends on the day, and our phone line is not monitored overnight or at weekends.',
     ],
     treatments: [
       'Toothaches',
@@ -322,7 +320,7 @@ export const services: ServiceCategory[] = [
       {
         question: 'Will you see visitors who are not established patients?',
         answer:
-          'Serving visitors who need care while they are at the beach is part of the plan for this practice. Confirmed emergency policies, including whether we will see patients who are not of record, will be published before opening.',
+          'Yes. Serving visitors who need care while they are at the beach is part of what this practice is for. Call (302) 715-0020 during office hours and we will tell you how soon we can see you.',
       },
     ],
     related: ['restorative-dentistry', 'general-and-preventive-dentistry'],

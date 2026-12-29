@@ -10,8 +10,10 @@ import {
   email,
   enableClickToCall,
   isAcceptingAppointments,
+  isOpen,
   hoursSummary,
   mailtoUrl,
+  openedOnDisplay,
   openingQualifier,
   phoneNumber,
   phoneNumberE164,
@@ -27,11 +29,12 @@ import type { Faq } from '@/content/faqs'
  * for paid traffic: this one is in the navigation, indexed, and reachable from
  * every page.
  *
- * The practice is scheduling but not yet open, so this page has to hold two
- * true things at once: you can book now, and your appointment will be after we
- * open. Saying only the first would be a promise of care we cannot currently
- * give; saying only the second would contradict the postcard that is already
- * in the mail.
+ * In 'scheduling' mode the practice is booking but not yet open, so the page
+ * has to hold two true things at once: you can book now, and your appointment
+ * will be after we open. Saying only the first would be a promise of care we
+ * cannot currently give; saying only the second would contradict the postcard
+ * that is already in the mail. Once `isOpen` is true none of that applies, and
+ * every one of those statements has an open-state version below.
  *
  * Phone is presented first. Both printed pieces lead with the number, and a
  * patient holding one of them is looking for it, not for a form.
@@ -47,10 +50,15 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const appointmentFaqs: Faq[] = [
-  {
-    question: 'Can I book an appointment before the office opens?',
-    answer: `Yes. We are scheduling now, with appointments beginning once the office opens in ${anticipatedOpening}. Request a time and our team will call you to confirm the details. ${openingQualifier}`,
-  },
+  isOpen
+    ? {
+        question: 'Are you open and accepting new patients?',
+        answer: `Yes. We opened${openedOnDisplay ? ` on ${openedOnDisplay}` : ''} and are accepting new patients. Call ${phoneNumber ?? 'our office'} during office hours, or request a time here and our team will call you to confirm the details.`,
+      }
+    : {
+        question: 'Can I book an appointment before the office opens?',
+        answer: `Yes. We are scheduling now, with appointments beginning once the office opens in ${anticipatedOpening}. Request a time and our team will call you to confirm the details. ${openingQualifier}`,
+      },
   {
     question: 'Is this an instant booking?',
     answer:
@@ -58,8 +66,9 @@ const appointmentFaqs: Faq[] = [
   },
   {
     question: 'What if I need to be seen urgently?',
-    answer:
-      'The office is not open for patient care yet, so we cannot treat an urgent problem today. If you are experiencing a life-threatening emergency, call 911. For an urgent dental concern, contact an established dental provider or an appropriate emergency service.',
+    answer: isOpen
+      ? `Call ${phoneNumber ?? 'our office'} during office hours rather than sending this form, because requests are answered by a call back. We will fit you in as soon as we can, though same-day availability depends on the day. Our phone line is not monitored overnight or at weekends. If you are experiencing a life-threatening emergency, including difficulty breathing or swallowing, call 911.`
+      : 'The office is not open for patient care yet, so we cannot treat an urgent problem today. If you are experiencing a life-threatening emergency, call 911. For an urgent dental concern, contact an established dental provider or an appropriate emergency service.',
   },
   {
     question: 'What insurance do you take?',
@@ -69,7 +78,7 @@ const appointmentFaqs: Faq[] = [
   {
     question: 'Do I need to do anything before my first visit?',
     answer:
-      'Nothing yet. When we confirm your appointment we will tell you what to bring and send any forms ahead of time, so your first visit starts on time.',
+      'No. When we confirm your appointment we will tell you what to bring and send any forms ahead of time, so your first visit starts on time.',
   },
 ]
 
@@ -94,8 +103,12 @@ export default function RequestAppointmentPage() {
 
       <PageHero
         eyebrow="Appointments"
-        title="We Are Scheduling Appointments Now"
-        lede={`${practiceName} opens in ${anticipatedOpening}, and we are booking appointments ahead of time. Call us, or send a request and our team will call you back to confirm a time.`}
+        title={isOpen ? 'Now Open and Booking Appointments' : 'We Are Scheduling Appointments Now'}
+        lede={
+          isOpen
+            ? `${practiceName} is open and accepting new patients. Call us, or send a request and our team will call you back to confirm a time.`
+            : `${practiceName} opens in ${anticipatedOpening}, and we are booking appointments ahead of time. Call us, or send a request and our team will call you back to confirm a time.`
+        }
         crumbs={crumbs}
       />
 
@@ -145,9 +158,19 @@ export default function RequestAppointmentPage() {
 
               <div className="callout" style={{ marginTop: 'var(--sp-7)' }}>
                 <p style={{ fontSize: 'var(--fs-small)' }}>
-                  <strong>Booking now, seeing patients soon.</strong> The office opens in{' '}
-                  {anticipatedOpening}, so appointments are being scheduled from that point onward.{' '}
-                  {openingQualifier}
+                  {isOpen ? (
+                    <>
+                      <strong>A request is not a confirmed booking.</strong> A member of our team
+                      calls you back to agree a date and time. If you need to be seen urgently,
+                      call rather than sending the form.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Booking now, seeing patients soon.</strong> The office opens in{' '}
+                      {anticipatedOpening}, so appointments are being scheduled from that point
+                      onward. {openingQualifier}
+                    </>
+                  )}
                 </p>
               </div>
 

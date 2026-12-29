@@ -78,10 +78,10 @@ const blocks: Block[] = [
     ],
   },
 
-  { type: 'h2', text: 'Getting in touch before we open' },
+  { type: 'h2', text: 'Getting in touch' },
   {
     type: 'p',
-    text: `If you would like to introduce yourself, discuss a future referral relationship, or be notified when we open, please write to ${email}. We would genuinely welcome the conversation, and we will come to you rather than expecting the reverse.`,
+    text: `If you would like to introduce yourself or discuss a referral relationship, please write to ${email}. We would genuinely welcome the conversation, and we will come to you rather than expecting the reverse.`,
   },
 ]
 

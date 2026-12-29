@@ -26,6 +26,7 @@ import {
   isAcceptingAppointments,
   isOpen,
   mailtoUrl,
+  openedOnDisplay,
   openingQualifier,
   parentOrganization,
   parentOrganizationUrl,
@@ -174,38 +175,53 @@ export default function HomePage() {
                   practice built around them rather than around the summer.
                 </p>
                 <p>
-                  {practiceName} is being created to provide comfortable, comprehensive, modern
+                  {practiceName} {isOpen ? 'provides' : 'is being created to provide'} comfortable, comprehensive, modern
                   dental care for Rehoboth Beach and the surrounding coastal Delaware communities.
                   That means the everyday work of dentistry done well: cleanings and examinations
                   that run on time, findings explained in plain language, and treatment planned with
                   you rather than presented to you.
                 </p>
                 <p>
-                  It also means an office designed for the visit, not just the procedure. We are
-                  building the space, the schedule, and the team together, because a calm
-                  appointment depends on all three.
+                  It also means an office designed for the visit, not just the procedure.{' '}
+                  {isOpen ? 'We built' : 'We are building'} the space, the schedule, and the team
+                  together, because a calm appointment depends on all three.
                 </p>
                 <p>
                   If you are new to the area, if it has been a while since your last visit, or if
-                  you have simply never found a practice that fit, this is being built with you in
-                  mind.
+                  you have simply never found a practice that fit,{' '}
+                  {isOpen ? 'this practice was built' : 'this is being built'} with you in mind.
                 </p>
               </div>
             </div>
 
             <aside className="split__aside">
               <div className="card card--soft">
-                <h3>What we can tell you today</h3>
+                <h3>{isOpen ? 'The essentials' : 'What we can tell you today'}</h3>
                 <ul className="list-clean" style={{ display: 'grid', gap: 'var(--sp-3)', marginTop: 'var(--sp-4)', fontSize: 'var(--fs-small)' }}>
                   <li>
                     <strong>Where:</strong> {address.line1}, in {address.complex}
                   </li>
                   <li>
-                    <strong>When:</strong> anticipated {anticipatedOpening}
+                    {isOpen ? (
+                      <>
+                        <strong>Status:</strong> open
+                        {openedOnDisplay ? ` since ${openedOnDisplay}` : ''}, and accepting new
+                        patients
+                      </>
+                    ) : (
+                      <>
+                        <strong>When:</strong> anticipated {anticipatedOpening}
+                      </>
+                    )}
                   </li>
                   <li>
                     <strong>{hoursLabel}:</strong> Monday through Friday, 8:00 a.m. to 5:00 p.m.
                   </li>
+                  {isOpen && phoneNumber ? (
+                    <li>
+                      <strong>Call:</strong> {phoneNumber}
+                    </li>
+                  ) : null}
                   <li>
                     <strong>Contact:</strong>{' '}
                     <a href={mailtoUrl} data-event="email_click">
@@ -214,9 +230,9 @@ export default function HomePage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: 'var(--sp-4)', fontSize: 'var(--fs-caption)', color: 'var(--mist)' }}>
-                  The confirmed opening date is the last thing still to come. Everything else, our
-                  dentist, our services, the plans we are in network with and our phone number, is
-                  published and current.
+                  {isOpen
+                    ? 'Our dentist, our services, the plans we are in network with and our phone number are all published and current.'
+                    : 'The confirmed opening date is the last thing still to come. Everything else, our dentist, our services, the plans we are in network with and our phone number, is published and current.'}
                 </p>
               </div>
             </aside>
@@ -495,8 +511,9 @@ export default function HomePage() {
               through the busiest stretch of downtown in season.
             </p>
             <p style={{ marginTop: 'var(--sp-3)', fontSize: 'var(--fs-caption)', color: 'var(--mist)' }}>
-              Parking and accessible entry details will be published once construction is complete
-              enough for us to describe them accurately.
+              {isOpen
+                ? 'Parking is directly in front of the building, on one level. If you have a specific access need, call us before your visit and we will tell you exactly what to expect.'
+                : 'Parking and accessible entry details will be published once construction is complete enough for us to describe them accurately.'}
             </p>
           </div>
         </div>

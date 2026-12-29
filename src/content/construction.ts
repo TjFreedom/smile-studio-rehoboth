@@ -28,10 +28,16 @@ export interface Milestone {
  * Statuses through Interior Build-Out are set from the site photography in this
  * file and nothing else. The December photographs show cabinetry and quartz
  * installed, treatment room doors being hung, flooring down throughout and the
- * reception desk being built, so build-out is in its final stage rather than
- * its middle. Equipment and the opening date remain unverified because no
- * photograph or statement supports them yet: a sink is plumbing, not a dental
- * chair.
+ * reception desk being built, so build-out was in its final stage rather than
+ * its middle.
+ *
+ * Interior Build-Out, Equipment and the opening date were marked complete on
+ * 2026-12-29 on the strength of one fact: the practice has been seeing patients
+ * since 2026-12-16 (see `openingStatus` in src/config/practice.ts), which it
+ * could not do in an unfinished room or without a working chair. The equipment
+ * description therefore claims only that, and deliberately does not name the
+ * i-CAT or any other specific system as installed. Name them once someone has
+ * confirmed the installed inventory.
  *
  * Provider Announcements and Early Scheduling are complete as a matter of
  * record rather than inference: Dr. Cottone is published on /team, and the
@@ -64,15 +70,15 @@ export const milestones: Milestone[] = [
   },
   {
     title: 'Interior Build-Out',
-    status: 'current',
+    status: 'complete',
     description:
-      'Nearly there. Flooring is down, walls are painted, cabinetry and quartz are installed in the sterilization area and the treatment rooms, the sliding doors are being hung, and the reception desk is being built. Ceilings and final fit-out are what is left.',
+      'Finished. Flooring, paint, cabinetry and quartz in the sterilization area and the treatment rooms, the sliding doors, and the reception desk are all in.',
   },
   {
     title: 'Equipment and Technology',
-    status: 'upcoming',
+    status: 'complete',
     description:
-      'Next. Dental chairs, imaging including the i-CAT CBCT, and the chairside systems installed, commissioned and tested once the rooms that hold them are finished.',
+      'Dental chairs and chairside systems are installed and in use for patient care.',
   },
   {
     title: 'Provider Announcements',
@@ -87,9 +93,9 @@ export const milestones: Milestone[] = [
       'Scheduling is open. You can call the office or request an appointment online, and our team will confirm a time with you.',
   },
   {
-    title: 'Confirmed Opening Date',
-    status: 'upcoming',
-    description: 'The exact opening date, published here and sent to the opening list first.',
+    title: 'Opening Day',
+    status: 'complete',
+    description: 'We opened on December 16, 2026, and are accepting new patients.',
   },
 ]
 

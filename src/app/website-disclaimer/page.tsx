@@ -27,7 +27,7 @@ const blocks: Block[] = [
     text: 'Recommendations in dentistry depend on an examination, your medical history, imaging, and your own goals. Two people with what appears to be the same problem can reasonably receive different recommendations.',
   },
 
-  { type: 'h2', text: 'The practice is not open' },
+  { type: 'h2', text: 'Requesting an appointment' },
   {
     type: 'p',
     text: isAcceptingAppointments

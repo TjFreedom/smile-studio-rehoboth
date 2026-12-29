@@ -64,7 +64,7 @@ const blocks: Block[] = [
   },
   {
     type: 'p',
-    text: 'Before we open, we will publish specific details covering parking and accessible spaces, the distance and surface from parking to the door, whether entry is step-free, door widths, restroom accessibility, and operatory access. If you have a particular requirement and want to know now whether we will be able to meet it, please ask.',
+    text: 'We will publish specific details covering parking and accessible spaces, the distance and surface from parking to the door, whether entry is step-free, door widths, restroom accessibility, and operatory access. Until then, if you have a particular requirement and want to know whether we can meet it, please ask.',
   },
 
   { type: 'h2', text: 'Tell us about a barrier' },
@@ -78,7 +78,7 @@ const blocks: Block[] = [
   },
   {
     type: 'note',
-    text: 'We have deliberately not committed to a specific response time here, because the practice is not yet staffed and a promise we cannot keep would help nobody. A response standard will be published on this page when the practice opens.',
+    text: 'We have deliberately not committed to a specific response time here, because a promise we cannot keep would help nobody. A response standard will be published on this page once we can commit to one.',
   },
 
   { type: 'h2', text: 'Ongoing work' },

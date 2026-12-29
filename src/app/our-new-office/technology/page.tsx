@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const blocks: Block[] = [
   {
     type: 'note',
-    text: 'This is the confirmed equipment list for the practice. It is not installed yet, because the office is still being built, so nothing here should be read as describing a room you could walk into today. These are the systems that will be in use when we open.',
+    text: 'This is the equipment list confirmed for the practice. If a particular system matters for your visit, call (302) 715-0020 and our team will tell you what is in use today.',
   },
   {
     type: 'p',

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { JsonLd, PageHero, Button } from '@/components/Ui'
+import { JsonLd, PageHero, Button, Callout } from '@/components/Ui'
 import { CtaBand, MedicalDisclaimer } from '@/components/Blocks'
 import { blogPostingSchema, webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import { formatDate, getPost, posts } from '@/content/blog'
-import { cta, practiceName } from '@/config/practice'
+import { cta, exactOpeningDate, isOpen, openedOnDisplay, practiceName } from '@/config/practice'
 import { getOpinlyPost, opinlyImagePath } from '@/lib/opinly'
 import { OpinlyArticle } from '@/components/OpinlyArticle'
 
@@ -112,6 +112,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="container">
           <div className="split">
             <div>
+              {/* Articles written while the office was being built stay as
+                  they were published. This note stops their "anticipated
+                  opening" language reading as the current position. ISO dates
+                  compare correctly as strings. */}
+              {isOpen && exactOpeningDate && openedOnDisplay && post.date < exactOpeningDate ? (
+                <Callout variant="info">
+                  <p style={{ fontSize: 'var(--fs-small)' }}>
+                    <strong>Update:</strong> {practiceName} opened on {openedOnDisplay} and is
+                    accepting new patients. This article was written before the office opened.
+                  </p>
+                </Callout>
+              ) : null}
+
               <article className="article-body">
                 {post.body.map((b, i) => {
                   if (b.type === 'h2') return <h2 key={i}>{b.text}</h2>
@@ -152,11 +165,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <aside className="split__aside">
               <div className="card card--soft">
                 <h2 style={{ fontSize: 'var(--fs-h3)', fontFamily: 'var(--font-sans)' }}>
-                  Follow the opening
+                  {isOpen ? 'Book an appointment' : 'Follow the opening'}
                 </h2>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
-                  The confirmed opening date, provider introductions, and early scheduling
-                  information go to the opening list first.
+                  {isOpen
+                    ? 'We are open and accepting new patients. Call us, or request a time and our team will call you back to confirm it.'
+                    : 'The confirmed opening date, provider introductions, and early scheduling information go to the opening list first.'}
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
                   <Button href={cta.primaryHref} full>

@@ -6,7 +6,7 @@ import { webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import { sortedUpdates, totalStoryPhotos, progressGraphic } from '@/content/construction'
 import { formatDate } from '@/content/blog'
-import { openingQualifier } from '@/config/practice'
+import { isOpen, openedOnDisplay, openingQualifier } from '@/config/practice'
 
 const TITLE = 'Construction Updates'
 const DESCRIPTION =
@@ -35,12 +35,14 @@ export default function Page() {
 
       <PageHero
         eyebrow="Building your practice"
-        title="Watch Your Dental Office Being Built"
+        title={isOpen ? 'How Your Dental Office Was Built' : 'Watch Your Dental Office Being Built'}
         lede="Most people meet a dental practice on the day it opens. You get to see it from the dirt up. This is the real build at 19411 Plantation Road, photographed on site."
         crumbs={crumbs}
       >
         <div className="btn-row" style={{ marginTop: 'var(--sp-6)' }}>
-          <Button href="/request-appointment">Get Updates by Email</Button>
+          <Button href="/request-appointment">
+            {isOpen ? 'Request an Appointment' : 'Get Updates by Email'}
+          </Button>
           <Button href="#story" variant="outline">
             Start the Story
           </Button>
@@ -171,17 +173,18 @@ export default function Page() {
 
             <aside className="split__aside">
               <div className="card card--soft">
-                <h3>Where we are</h3>
+                <h3>{isOpen ? 'How it came together' : 'Where we are'}</h3>
                 <div style={{ marginTop: 'var(--sp-5)' }}>
                   <Timeline />
                 </div>
               </div>
 
               <div className="card">
-                <h3>Get updates by email</h3>
+                <h3>{isOpen ? 'The office is open' : 'Get updates by email'}</h3>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
-                  Construction progress, provider introductions, and the confirmed opening date go
-                  to the opening list first.
+                  {isOpen
+                    ? `We opened${openedOnDisplay ? ` on ${openedOnDisplay}` : ''} and are accepting new patients. Call us, or request a time and our team will call you back to confirm it.`
+                    : 'Construction progress, provider introductions, and the confirmed opening date go to the opening list first.'}
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
                   <Button href="/request-appointment" full>
@@ -199,24 +202,30 @@ export default function Page() {
             </aside>
           </div>
 
-          <p
-            style={{
-              marginTop: 'var(--sp-8)',
-              fontSize: 'var(--fs-caption)',
-              color: 'var(--mist)',
-              maxWidth: '76ch',
-            }}
-          >
-            {openingQualifier}
-          </p>
+          {isOpen ? null : (
+            <p
+              style={{
+                marginTop: 'var(--sp-8)',
+                fontSize: 'var(--fs-caption)',
+                color: 'var(--mist)',
+                maxWidth: '76ch',
+              }}
+            >
+              {openingQualifier}
+            </p>
+          )}
         </div>
       </section>
 
-      <CtaBand
-        eyebrow="Follow along"
-        title="See the Concrete Go Down"
-        lede="The next update from this room will have a floor in it. Opening list subscribers get progress photos, provider introductions, and the confirmed opening date first."
-      />
+      {isOpen ? (
+        <CtaBand />
+      ) : (
+        <CtaBand
+          eyebrow="Follow along"
+          title="See the Concrete Go Down"
+          lede="The next update from this room will have a floor in it. Opening list subscribers get progress photos, provider introductions, and the confirmed opening date first."
+        />
+      )}
     </>
   )
 }

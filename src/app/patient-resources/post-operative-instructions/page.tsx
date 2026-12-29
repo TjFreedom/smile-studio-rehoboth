@@ -17,7 +17,7 @@ const blocks: Block[] = [
   },
   {
     type: 'p',
-    text: 'Procedure-specific post-operative instructions will be published here before we open, and each set will be reviewed by a named provider before it goes live. Aftercare guidance is clinical content, and clinical content should carry a clinician’s name.',
+    text: 'Procedure-specific post-operative instructions will be published here once each set has been reviewed by a named provider. Aftercare guidance is clinical content, and clinical content should carry a clinician’s name.',
   },
 
   { type: 'h2', text: 'What will be published here' },
@@ -91,7 +91,7 @@ export default function Page() {
     <ProsePage
       eyebrow="Patient resources"
       title="Post-Operative Instructions"
-      lede="Procedure-specific aftercare will be published here before we open. In the meantime, here is general guidance and a clear note about who to contact."
+      lede="Procedure-specific aftercare will be published here once it has been clinically reviewed. In the meantime, here is general guidance and a clear note about who to contact."
       crumbs={[
         { name: 'Home', path: '/' },
         { name: 'Patient Resources', path: '/patient-resources' },

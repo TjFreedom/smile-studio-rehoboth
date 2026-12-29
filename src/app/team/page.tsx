@@ -3,7 +3,7 @@ import { JsonLd, PageHero, SectionHead } from '@/components/Ui'
 import { CtaBand } from '@/components/Blocks'
 import { personSchema, webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
-import { anticipatedOpening, practiceName } from '@/config/practice'
+import { anticipatedOpening, isOpen, practiceName } from '@/config/practice'
 import { providers } from '@/content/providers'
 
 const TITLE = 'Meet the Team'
@@ -43,7 +43,11 @@ export default function Page() {
       <PageHero
         eyebrow="Our team"
         title="Meet Your Dentist"
-        lede={`${practiceName} opens in ${anticipatedOpening}. This is the dentist who will be looking after you.`}
+        lede={
+          isOpen
+            ? `${practiceName} is open and accepting new patients. This is the dentist who will be looking after you.`
+            : `${practiceName} opens in ${anticipatedOpening}. This is the dentist who will be looking after you.`
+        }
         crumbs={crumbs}
       />
 
@@ -132,12 +136,20 @@ export default function Page() {
         <div className="container container--narrow">
           <div className="article-body">
             <h2>The rest of the team</h2>
-            <p>
-              Hygienists, assistants, and front-office staff are being hired now. They will be
-              introduced here by name before we open, with the same detail. We are not going to fill
-              this space with stock photographs of models in lab coats, or with biographies for
-              people who have not been hired.
-            </p>
+            {isOpen ? (
+              <p>
+                Hygienists, assistants, and front-office staff will be introduced here by name,
+                with the same detail. We are not going to fill this space with stock photographs of
+                models in lab coats.
+              </p>
+            ) : (
+              <p>
+                Hygienists, assistants, and front-office staff are being hired now. They will be
+                introduced here by name before we open, with the same detail. We are not going to
+                fill this space with stock photographs of models in lab coats, or with biographies
+                for people who have not been hired.
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -149,7 +161,11 @@ export default function Page() {
             ? `Book With ${providers[0].displayName}`
             : 'Book With Our Team'
         }
-        lede="We are scheduling now for appointments after we open. Call the office, or send a request and our team will call you back to confirm a time."
+        lede={
+          isOpen
+            ? 'Call the office, or send a request and our team will call you back to confirm a time.'
+            : 'We are scheduling now for appointments after we open. Call the office, or send a request and our team will call you back to confirm a time.'
+        }
       />
     </>
   )
