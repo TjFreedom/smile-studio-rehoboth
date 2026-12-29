@@ -5,6 +5,7 @@ import './components.css'
 import { Header } from '@/components/Header'
 import { AnnouncementBar, Footer, MobileActionBar } from '@/components/Chrome'
 import { Analytics } from '@/components/Analytics'
+import { MetaPixel } from '@/components/MetaPixel'
 import { ChromeGate } from '@/components/ChromeGate'
 import { JsonLd } from '@/components/Ui'
 import { practiceSchema, websiteSchema } from '@/lib/schema'
@@ -127,6 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Site-wide entity graph. Page-level nodes are added per route. */}
         <JsonLd nodes={[practiceSchema(), websiteSchema()]} />
         <Analytics />
+        <MetaPixel />
       </body>
     </html>
   )

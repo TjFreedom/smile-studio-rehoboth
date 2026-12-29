@@ -29,6 +29,7 @@ const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID
 const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID
 const OPINLY_PIXEL_KEY = process.env.NEXT_PUBLIC_OPINLY_PIXEL_KEY
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID
 
 /** Names shown to the visitor. A category with no provider is not offered. */
 const analyticsVendors = [
@@ -37,7 +38,16 @@ const analyticsVendors = [
   OPINLY_PIXEL_KEY ? 'Opinly' : null,
 ].filter((v): v is string => v !== null)
 
-const advertisingVendors = ADS_ID ? ['Google Ads'] : []
+/**
+ * Meta is an ADVERTISING vendor, not an analytics one. It is a conversion and
+ * audience tool for Facebook and Instagram ads, so it belongs in the category a
+ * visitor can refuse without losing the site's own measurement, and it must not
+ * load for anyone whose browser sends Global Privacy Control.
+ */
+const advertisingVendors = [
+  ADS_ID ? 'Google Ads' : null,
+  META_PIXEL_ID ? 'Meta (Facebook and Instagram)' : null,
+].filter((v): v is string => v !== null)
 
 /** True when this build has a tool that needs the visitor's consent. */
 export const consentManaged = analyticsVendors.length > 0 || advertisingVendors.length > 0
@@ -62,15 +72,24 @@ const config = {
   // Opinly's pixel reads its key from `data-key` and posts to the origin it
   // was served from, which is why static.opinly.ai is in both script-src and
   // connect-src in next.config.mjs.
-  scripts: OPINLY_PIXEL_KEY
-    ? [
-        {
-          category: 'analytics',
-          src: 'https://static.opinly.ai/p.js',
-          attrs: { 'data-key': OPINLY_PIXEL_KEY },
-        },
-      ]
-    : [],
+  scripts: [
+    ...(OPINLY_PIXEL_KEY
+      ? [
+          {
+            category: 'analytics',
+            src: 'https://static.opinly.ai/p.js',
+            attrs: { 'data-key': OPINLY_PIXEL_KEY },
+          },
+        ]
+      : []),
+    // fbevents.js only. The pixel is initialised by MetaPixel.tsx on the
+    // `fdh:consent` event, because init takes an id argument a script tag
+    // cannot carry, and the module's onGrant hooks are functions that cannot
+    // survive the JSON round trip into FDH_CONSENT_CONFIG.
+    ...(META_PIXEL_ID
+      ? [{ category: 'advertising', src: 'https://connect.facebook.net/en_US/fbevents.js' }]
+      : []),
+  ],
   vendors: { analytics: analyticsVendors, advertising: advertisingVendors },
   logEndpoint: CONSENT_LOG_ENDPOINT,
 }

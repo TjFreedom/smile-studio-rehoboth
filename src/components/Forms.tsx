@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { trackEvent, trackLead } from './Analytics'
+import { trackMeta } from './MetaPixel'
 // Imported from form-options, NOT from lib/forms: the latter pulls in zod,
 // which would then ship to the browser for no reason. See lib/form-options.ts.
 import {
@@ -222,6 +223,13 @@ export function useFormSubmit(
          * is not analytics data.
          */
         trackLead('generate_lead', { form: eventPrefix })
+        /**
+         * Meta's standard conversion event. This is the signal the ad campaigns
+         * optimise against, and it has never fired on this site: there was no
+         * pixel at all until now, so every Meta campaign optimising for leads
+         * was doing so blind. No patient detail is sent, only which form.
+         */
+        trackMeta('Lead', { content_name: eventPrefix })
         if (hardRedirect) {
           // A real page load is the point here, so the client router is not an
           // option: Google Ads only counts a URL-based conversion on a page load.

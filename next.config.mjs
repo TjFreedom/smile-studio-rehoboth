@@ -58,6 +58,24 @@ const opinlyHost = opinlyPixelEnabled ? ' https://static.opinly.ai' : ''
  * ad.doubleclick.net/ccm/s/collect. It was not needed while consent could
  * never be granted, and was found blocked the first time a banner was tested.
  */
+/**
+ * Meta (Facebook) pixel. fbevents.js is served from connect.facebook.net, and
+ * the pixel reports every event as an image beacon to
+ * https://www.facebook.com/tr. Those are two different hosts in two different
+ * directives: with script-src alone the pixel loads, shows a handshake in
+ * Events Manager, and every subsequent event is silently dropped. That is the
+ * same failure the Google Ads tag hit above, so it is worth stating twice.
+ *
+ * fbevents.js also fetches its own configuration from connect.facebook.net,
+ * which is why that host appears in connect-src as well as script-src.
+ *
+ * Gated on the id, so a build without one advertises no Meta hosts at all.
+ */
+const metaPixelEnabled = Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID)
+const metaScriptHosts = metaPixelEnabled ? ' https://connect.facebook.net' : ''
+const metaConnectHosts = metaPixelEnabled ? ' https://connect.facebook.net' : ''
+const metaImageHosts = metaPixelEnabled ? ' https://www.facebook.com' : ''
+
 const adsScriptHosts = adsEnabled
   ? ' https://www.googleadservices.com https://pagead2.googlesyndication.com'
   : ''
@@ -70,20 +88,23 @@ const analyticsScriptHosts =
   (analyticsEnabled ? ' https://www.googletagmanager.com' : '') +
   (clarityEnabled ? ' https://www.clarity.ms https://*.clarity.ms' : '') +
   adsScriptHosts +
-  opinlyHost
+  opinlyHost +
+  metaScriptHosts
 const analyticsConnectHosts =
   (analyticsEnabled
     ? ' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net'
     : '') +
   (clarityEnabled ? ' https://*.clarity.ms https://c.bing.com' : '') +
   adsBeaconHosts +
-  opinlyHost
+  opinlyHost +
+  metaConnectHosts
 const analyticsImageHosts =
   (analyticsEnabled
     ? ' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net'
     : '') +
   (clarityEnabled ? ' https://*.clarity.ms https://c.bing.com' : '') +
-  adsBeaconHosts
+  adsBeaconHosts +
+  metaImageHosts
 
 const ContentSecurityPolicy = [
   "default-src 'self'",

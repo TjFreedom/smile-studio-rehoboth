@@ -91,13 +91,13 @@ const blocks: Block[] = [
   { type: 'h2', text: 'Cookies and tracking' },
   {
     type: 'p',
-    // [PENDING COUNSEL RE-REVIEW 2026-10-21] The Opinly sentence was added
-    // when its pixel loaded for every visitor. Since 2026-12-29 the pixel
-    // loads only after a visitor accepts analytics (src/lib/consent.ts), so
-    // "when you arrive" became untrue and was changed to "if you accept
-    // analytics", and nothing else. The whole policy is due to be replaced by
-    // the group's master policy once counsel has approved it.
-    text: 'Strictly necessary cookies may be used to operate the site securely. Google analytics and advertising storage default to denied and are only enabled with your consent. Our web analytics provider, Opinly, stores an anonymous identifier in your browser if you accept analytics, so repeat visits count as one person rather than several. It is not linked to your name or email address, and nothing you type into a form is sent to it. Most browsers let you refuse or delete cookies and local storage, and the site remains usable if you do.',
+    // [PENDING COUNSEL RE-REVIEW] This paragraph now names every vendor and
+    // what each one does, including the Meta pixel added 2026-12-29. Meta is
+    // the one that can match a visitor to an identified account, so it is
+    // described in those terms rather than lumped in with measurement. The
+    // whole policy is due to be replaced by the group's master policy once
+    // counsel has approved it; send this paragraph as a delta meanwhile.
+    text: 'Strictly necessary cookies may be used to operate the site securely. Analytics and advertising storage default to denied and are only enabled if you accept them. If you accept analytics, Google Analytics, Microsoft Clarity and our web analytics provider Opinly measure how the site is used. If you accept advertising, the Google Ads tag and the Meta pixel record which advert brought you here and whether you contacted us; Meta can match that against a Facebook or Instagram account, which is why it is offered separately and is never switched on for a browser that sends Global Privacy Control. Most browsers let you refuse or delete cookies and local storage, and the site remains usable if you do.',
   },
 
   { type: 'h2', text: 'Data retention' },
