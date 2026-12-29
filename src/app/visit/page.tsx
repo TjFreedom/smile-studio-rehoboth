@@ -14,6 +14,7 @@ import {
   email,
   hoursSummary,
   mailtoUrl,
+  openedOnLabel,
   parentOrganization,
   parentOrganizationUrl,
   phoneNumber,
@@ -59,7 +60,7 @@ const heroPoints = [
 const faqs: Faq[] = [
   {
     question: 'Is the office open yet?',
-    answer: `Yes. We opened on December 16, 2026 and are seeing patients now, ${hoursSummary}. Call ${phoneNumber} or send the form and we will call you back to book a time.`,
+    answer: `Yes. We opened on ${openedOnLabel} and are seeing patients now, ${hoursSummary}. Call ${phoneNumber} or send the form and we will call you back to book a time.`,
   },
   {
     question: 'What happens after I send the form?',

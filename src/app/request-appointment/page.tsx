@@ -13,7 +13,7 @@ import {
   isOpen,
   hoursSummary,
   mailtoUrl,
-  openedOnDisplay,
+  openedOnLabel,
   openingQualifier,
   phoneNumber,
   phoneNumberE164,
@@ -53,7 +53,7 @@ const appointmentFaqs: Faq[] = [
   isOpen
     ? {
         question: 'Are you open and accepting new patients?',
-        answer: `Yes. We opened${openedOnDisplay ? ` on ${openedOnDisplay}` : ''} and are accepting new patients. Call ${phoneNumber ?? 'our office'} during office hours, or request a time here and our team will call you to confirm the details.`,
+        answer: `Yes. We opened${openedOnLabel ? ` on ${openedOnLabel}` : ''} and are accepting new patients. Call ${phoneNumber ?? 'our office'} during office hours, or request a time here and our team will call you to confirm the details.`,
       }
     : {
         question: 'Can I book an appointment before the office opens?',

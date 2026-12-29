@@ -141,7 +141,20 @@ export const address = {
    * Note the asymmetry, which is what makes this easy to get wrong: the STREET
    * is singular, the PARK is plural. "19411 Plantation Road, Plantations
    * Professional Park" is correct, however odd it looks written down.
-   */
+     *
+     * THE NUMBER IS 19411, confirmed by the practice on 2026-12-29.
+     *
+     * This needs saying because the Certificate of Occupancy, dated 2026-12-23,
+     * reads "19407 PLANTATIONS ROAD" - a different number AND the plural
+     * street. It is the most official-looking document in the project and it
+     * disagrees with the practice on both counts. Do not "correct" this line to
+     * match it. The number was put to the practice directly and 19411 is right;
+     * the postcard, the sign and the practice all agree.
+     *
+     * The street spelling on that certificate was not separately re-confirmed
+     * on 2026-12-29. The 2026-12-01 correction above stands, and the singular
+     * is what every patient-facing piece carries, so the singular stays.
+     */
   line1: '19411 Plantation Road',
   /** Confirmed 2026-10-21 by the FINAL postcard: "19411 Plantation Road, Suite 1". */
   line2: 'Suite 1' as string | null,
@@ -182,7 +195,8 @@ export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination
  * ------------------------------------------------------------------ */
 
 /**
- * OPEN. The practice began seeing patients on 2026-12-16.
+ * OPEN. The practice began seeing patients on the date in `exactOpeningDate`
+ * below, which is the only place that date is written.
  *
  * This single value turns off pre-opening behaviour across the site: hours stop
  * being labelled "Planned", openingHoursSpecification and openingDate are
@@ -236,21 +250,36 @@ export const anticipatedOpeningTitleCase = 'Late December 2026'
 /**
  * The day the practice opened. Emitted as `openingDate` in structured data,
  * which is a factual claim, so it stays exact.
+ *
+ * Was '2026-12-16' until 2026-12-29. That date could not have been right: the
+ * Certificate of Occupancy is dated 2026-12-23, and the practice cannot have
+ * seen patients a week before it was permitted to occupy the building. It came
+ * from a marketing audit that said the site was stale "a week after you
+ * opened", which was read as a date rather than as the loose phrase it was.
+ *
+ * Now the day the practice saw its first patients, 2026-12-28, as reported by
+ * the owner on 2026-12-29. That is what openingDate means for a business open
+ * to the public, and it is the only one of the candidate dates a patient could
+ * have experienced.
  */
-export const exactOpeningDate: string | null = '2026-12-16'
+export const exactOpeningDate: string | null = '2026-12-28'
 
 /**
- * `exactOpeningDate` written out for running copy ("December 16, 2026"), so no
- * page has to type the date a second time. Null until the date is set.
+ * The opening date as prose, so no page hardcodes it. Two FAQ answers carried
+ * their own copy of "December 16, 2026" and both were wrong; deriving the
+ * string here means the next correction is one line.
  */
-export const openedOnDisplay: string | null = exactOpeningDate
-  ? new Intl.DateTimeFormat('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      timeZone: 'UTC',
-    }).format(new Date(`${exactOpeningDate}T12:00:00Z`))
-  : null
+export const openedOnLabel: string | null = (() => {
+  if (!exactOpeningDate) return null
+  const [y, m, d] = exactOpeningDate.split('-').map(Number)
+  if (!y || !m || !d) return null
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+})()
 
 /** Required qualifier. Appears near every statement of the opening window. */
 export const openingQualifier =

@@ -4,12 +4,13 @@ import { pageMetadata } from '@/lib/seo'
 import {
   email,
   isAcceptingAppointments,
+  openedOnLabel,
   practiceName,
 } from '@/config/practice'
 
 const TITLE = 'Website Disclaimer'
 const DESCRIPTION =
-  'Important disclaimers about the content on the Smile Studio of Rehoboth website, including its pre-opening status and the limits of the information provided.'
+  'Important disclaimers about the content on the Smile Studio of Rehoboth website, including the limits of the information provided.'
 const PATH = '/website-disclaimer'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -36,7 +37,7 @@ const blocks: Block[] = [
   },
   {
     type: 'p',
-    text: 'The practice opened on 16 December 2026. Office hours, services, and the clinical team are current as published, and we will update this site when any of them changes.',
+    text: `The practice ${openedOnLabel ? `opened on ${openedOnLabel}` : 'is open'}. Office hours, services, and the clinical team are current as published, and we will update this site when any of them changes.`,
   },
 
   { type: 'h2', text: 'Planned and unconfirmed information' },

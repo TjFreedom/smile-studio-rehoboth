@@ -13,7 +13,7 @@ import { storyChapters, type StoryChapter, type StoryPhoto } from '@/content/con
  */
 
 function Photo({ photo, priority = false }: { photo: StoryPhoto; priority?: boolean }) {
-  const base = `/images/construction/${photo.slug}`
+  const base = `/images/${photo.dir ?? 'construction'}/${photo.slug}`
   return (
     <figure className="story-photo">
       {/* eslint-disable-next-line @next/next/no-img-element -- pre-optimized static JPEGs */}

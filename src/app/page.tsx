@@ -26,7 +26,7 @@ import {
   isAcceptingAppointments,
   isOpen,
   mailtoUrl,
-  openedOnDisplay,
+  openedOnLabel,
   openingQualifier,
   parentOrganization,
   parentOrganizationUrl,
@@ -205,7 +205,7 @@ export default function HomePage() {
                     {isOpen ? (
                       <>
                         <strong>Status:</strong> open
-                        {openedOnDisplay ? ` since ${openedOnDisplay}` : ''}, and accepting new
+                        {openedOnLabel ? ` since ${openedOnLabel}` : ''}, and accepting new
                         patients
                       </>
                     ) : (

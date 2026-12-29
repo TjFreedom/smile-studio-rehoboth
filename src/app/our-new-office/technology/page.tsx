@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { ProsePage, type Block } from '@/components/ProsePage'
 import { pageMetadata } from '@/lib/seo'
+import { isOpen } from '@/config/practice'
 
 const TITLE = 'Office Technology'
 const DESCRIPTION =
@@ -12,7 +13,9 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const blocks: Block[] = [
   {
     type: 'note',
-    text: 'This is the equipment list confirmed for the practice. If a particular system matters for your visit, call (302) 715-0020 and our team will tell you what is in use today.',
+    text: isOpen
+      ? 'This is the equipment list for the practice. It is installed and in use: every system described here is in the room you walk into, not a plan for one.'
+      : 'This is the confirmed equipment list for the practice. It is not installed yet, because the office is still being built, so nothing here should be read as describing a room you could walk into today. These are the systems that will be in use when we open.',
   },
   {
     type: 'p',

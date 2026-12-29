@@ -6,7 +6,7 @@ import { CtaBand, MedicalDisclaimer } from '@/components/Blocks'
 import { blogPostingSchema, webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import { formatDate, getPost, posts } from '@/content/blog'
-import { cta, exactOpeningDate, isOpen, openedOnDisplay, practiceName } from '@/config/practice'
+import { cta, exactOpeningDate, isOpen, openedOnLabel, practiceName } from '@/config/practice'
 import { getOpinlyPost, opinlyImagePath } from '@/lib/opinly'
 import { OpinlyArticle } from '@/components/OpinlyArticle'
 
@@ -116,10 +116,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                   they were published. This note stops their "anticipated
                   opening" language reading as the current position. ISO dates
                   compare correctly as strings. */}
-              {isOpen && exactOpeningDate && openedOnDisplay && post.date < exactOpeningDate ? (
+              {isOpen && exactOpeningDate && openedOnLabel && post.date < exactOpeningDate ? (
                 <Callout variant="info">
                   <p style={{ fontSize: 'var(--fs-small)' }}>
-                    <strong>Update:</strong> {practiceName} opened on {openedOnDisplay} and is
+                    <strong>Update:</strong> {practiceName} opened on {openedOnLabel} and is
                     accepting new patients. This article was written before the office opened.
                   </p>
                 </Callout>

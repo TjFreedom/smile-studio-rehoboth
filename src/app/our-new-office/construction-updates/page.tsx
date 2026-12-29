@@ -6,7 +6,7 @@ import { webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import { sortedUpdates, totalStoryPhotos, progressGraphic } from '@/content/construction'
 import { formatDate } from '@/content/blog'
-import { isOpen, openedOnDisplay, openingQualifier } from '@/config/practice'
+import { isOpen, openedOnLabel, openingQualifier } from '@/config/practice'
 
 const TITLE = 'Construction Updates'
 const DESCRIPTION =
@@ -183,7 +183,7 @@ export default function Page() {
                 <h3>{isOpen ? 'The office is open' : 'Get updates by email'}</h3>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
                   {isOpen
-                    ? `We opened${openedOnDisplay ? ` on ${openedOnDisplay}` : ''} and are accepting new patients. Call us, or request a time and our team will call you back to confirm it.`
+                    ? `We opened${openedOnLabel ? ` on ${openedOnLabel}` : ''} and are accepting new patients. Call us, or request a time and our team will call you back to confirm it.`
                     : 'Construction progress, provider introductions, and the confirmed opening date go to the opening list first.'}
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
@@ -217,15 +217,15 @@ export default function Page() {
         </div>
       </section>
 
-      {isOpen ? (
-        <CtaBand />
-      ) : (
-        <CtaBand
-          eyebrow="Follow along"
-          title="See the Concrete Go Down"
-          lede="The next update from this room will have a floor in it. Opening list subscribers get progress photos, provider introductions, and the confirmed opening date first."
-        />
-      )}
+      <CtaBand
+        eyebrow={isOpen ? 'Come and see it' : 'Follow along'}
+        title={isOpen ? 'See It for Yourself' : 'See the Concrete Go Down'}
+        lede={
+          isOpen
+            ? 'The build is finished and we are seeing patients. Book a first visit and see the room in the last of these photographs from the chair.'
+            : 'The next update from this room will have a floor in it. Opening list subscribers get progress photos, provider introductions, and the confirmed opening date first.'
+        }
+      />
     </>
   )
 }
