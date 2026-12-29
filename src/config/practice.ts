@@ -193,13 +193,20 @@ export const addressLines: readonly string[] = [
 export const addressSingleLine = `${address.line1}, ${address.city}, ${address.state} ${address.postalCode}`
 
 /**
- * [TO CONFIRM] Verified rooftop coordinates.
- * Approximate, derived from the Plantation Road corridor, and used ONLY to
- * frame the static map graphic. Deliberately NOT emitted in structured data
- * until a Google Business Profile pin is verified.
+ * VERIFIED 2026-12-29, from the practice's own Google Business Profile pin
+ * (CID 7259774855027371810). Google's plus code for it is PVH2+4H Rehoboth
+ * Beach, which agrees.
+ *
+ * The previous values, 38.7185 / -75.1355, were a guess at the Plantation Road
+ * corridor and sat roughly 1.5 km from the building. They were correctly kept
+ * out of structured data by `geoIsVerified: false`; these replace them and are
+ * now emitted, because they come from the pin itself.
+ *
+ * The name is kept as `approximateGeo` only because schema.ts imports it; the
+ * values are no longer approximate.
  */
-export const approximateGeo = { latitude: 38.7185, longitude: -75.1355 } as const
-export const geoIsVerified = false
+export const approximateGeo = { latitude: 38.7278083, longitude: -75.1485162 } as const
+export const geoIsVerified = true
 
 /** Directions deep link. Address based, so it works before a GBP pin exists. */
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
@@ -433,8 +440,17 @@ export const externalLinks: Record<string, string | null> = {
   onlineScheduling: null,
   patientForms: null,
   payOnline: null,
-  googleBusinessProfile: null,
-  googleMaps: null,
+  /**
+   * The canonical, account-independent profile URL, built from the listing's
+   * CID. Prefer this form over a share link or a search result: those carry
+   * `authuser`, `stick` and `ved` parameters tied to one signed-in session, and
+   * `sameAs` needs a stable public identity, not a copy of someone's search.
+   *
+   * Verified 2026-12-29: resolves to Smile Studio of Rehoboth, 19411 Plantation
+   * Rd #1, with the practice's phone number and this website.
+   */
+  googleBusinessProfile: 'https://maps.google.com/?cid=7259774855027371810',
+  googleMaps: 'https://maps.google.com/?cid=7259774855027371810',
   noticeOfPrivacyPractices: null,
   facebook: null,
   instagram: null,

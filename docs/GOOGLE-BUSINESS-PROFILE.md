@@ -18,20 +18,26 @@ pre-launch gate.
 
 **Still to do on the live profile** (none of it is website work):
 
-- **Correct the street spelling on the profile.** It currently reads "19411
-  Plantations Road" (plural). It should read "19411 Plantation Road"
-  (singular), matching the website, the practice's FINAL postcard, and the
-  verified listing for Periodontal Associates of Delaware at Suite 4 of this
-  same building. Decided by the practice 2026-12-29. Two listings for one
-  building that spell its street differently is the exact NAP inconsistency
-  this document exists to prevent, and both listings are the group's own.
-  Editing a verified address can occasionally trigger re-verification, so do it
-  deliberately rather than alongside other edits.
-- Fill `externalLinks.googleBusinessProfile` and `googleMaps` in
-  `src/config/practice.ts`. Both are still null, so the website currently tells
-  Google nothing about the connection between itself and the profile. Setting
-  them populates `sameAs` and `hasMap` in structured data, which is how Google
-  is told the site and the profile are one business.
+- **Correct the street spelling on the profile — low priority, see why.** The
+  address entered in Business Profile Manager reads "19411 Plantations Road"
+  (plural), but Google Maps displays the listing as **"19411 Plantation Rd
+  #1"** (singular). Google normalized it against its own address database, so
+  what the public actually sees is already correct and matches the website.
+
+  That makes this a tidy-up of the stored value rather than a live NAP defect.
+  It is still worth doing, because the raw value is what some aggregators pull,
+  but it does not need to happen today. Editing a verified address can
+  occasionally trigger re-verification, so do it deliberately and on its own.
+
+  Google's normalization is also the strongest evidence yet that the singular
+  is right: it now agrees with the website, the practice's FINAL postcard, and
+  the verified listing for Periodontal Associates of Delaware in Suite 4 of
+  this same building.
+- ~~Fill `externalLinks.googleBusinessProfile` and `googleMaps`~~ **DONE
+  2026-12-29.** Both are set to `https://maps.google.com/?cid=7259774855027371810`,
+  the canonical account-independent URL, and the site now emits `sameAs` and
+  `hasMap`. `geoIsVerified` is also true, with the pin's own coordinates
+  (38.7278083, -75.1485162), so `geo` is emitted too.
 - Reconcile the exterior directory, which reads "Freedom Dental" against Suite 1
   while the profile and every patient-facing piece say Smile Studio of Rehoboth.
   A mismatch between signage and profile name is a recognized suspension risk,

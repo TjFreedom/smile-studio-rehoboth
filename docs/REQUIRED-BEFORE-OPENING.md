@@ -39,7 +39,7 @@ in production.
 | 18 | **Completed-office photography** | Marketing | See `docs/PHOTOGRAPHY-SHOT-LIST.md` §B. Construction photography now runs through drywall, data rough-in, floor tile, and the roadside sign. The concrete pour was never photographed and that opportunity has passed: the slab is down and tiled over. **Next priority: the operatories as cabinetry and chairs go in, shot from a repeatable position so the same frame can be taken again once the room is finished.** Then the full §B set when the office is complete. |
 | 19 | Provider headshots | Marketing | Brand Guide §5 standard |
 | 20 | ~~Google Business Profile~~ **PUBLISHED**, confirmed 2026-12-29 (the counter review QR resolves to it). Still to set: `externalLinks.googleBusinessProfile` in `src/config/practice.ts`, which is null, so the site emits no `sameAs` link to it. | Marketing | Live |
-| 21 | Verified Google Maps pin | Marketing | Still open. Enables `geo` and `hasMap` in schema once `externalLinks.googleMaps` and `geoIsVerified` are set |
+| 21 | ~~Verified Google Maps pin~~ **RESOLVED 2026-12-29** — pin read from the live profile (CID 7259774855027371810); `geoIsVerified` true, `geo` and `hasMap` now emitted | Marketing | Done |
 | 22 | Social media profiles | Marketing | Enables `sameAs` and footer links |
 
 ## Priority 3 — Should be settled, not blocking
