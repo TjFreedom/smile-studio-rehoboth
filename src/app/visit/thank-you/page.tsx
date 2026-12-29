@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Logo } from '@/components/Logo'
 import { CheckIcon } from '@/components/Icons'
+import { PrivacyChoicesButton } from '@/components/Consent'
+import { consentManaged } from '@/lib/consent'
 import { address, addressLines, email, mailtoUrl, practiceName } from '@/config/practice'
 
 export const metadata: Metadata = {
@@ -68,6 +70,24 @@ export default function VisitThankYou() {
             }}
           >
             {practiceName} · {addressLines.join(', ')} · {address.complex}
+          </p>
+
+          {/* This page has no footer, and the control has to be on every page. */}
+          <p
+            style={{
+              marginTop: 'var(--sp-3)',
+              marginInline: 'auto',
+              fontSize: 'var(--fs-caption)',
+              color: 'var(--mist)',
+            }}
+          >
+            <a href="/privacy-policy">Privacy Policy</a>
+            {consentManaged ? (
+              <>
+                {' · '}
+                <PrivacyChoicesButton />
+              </>
+            ) : null}
           </p>
         </div>
       </div>

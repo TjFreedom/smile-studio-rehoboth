@@ -1,19 +1,34 @@
 /** @type {import('next').NextConfig} */
 
 // Security headers. Applied to every route.
-// CSP is intentionally strict: no external script hosts, except Google's tag
-// host, which is added only when an analytics ID is configured at build time.
-// The loaders themselves live in src/components/Analytics.tsx.
+// CSP is intentionally strict: no external script hosts, except the tag hosts
+// below, each added only when its ID is configured at build time.
+//
+// The CSP says which hosts the page MAY talk to. It does not load anything.
+// Every one of these tools is loaded by the consent module
+// (public/fdh-consent.js, configured in src/lib/consent.ts), and only after
+// the visitor accepts its category, so none of these hosts is contacted before
+// that. The module itself and its consent record endpoint
+// (/.netlify/functions/consent-log) are same-origin and covered by 'self'.
 const analyticsEnabled = Boolean(
-  process.env.NEXT_PUBLIC_GTM_ID || process.env.NEXT_PUBLIC_GA4_ID || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID,
+  process.env.NEXT_PUBLIC_GA4_ID || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID,
 )
 const clarityEnabled = Boolean(process.env.NEXT_PUBLIC_CLARITY_ID)
 // The Google Ads tag (AW-...) also loads through gtag.js, so it needs the tag
 // host too; analyticsEnabled covers that when only the Ads ID is set.
 const adsEnabled = Boolean(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID)
 
-// Hosts gtag.js and GTM talk to. Regional collection endpoints are
+// Hosts gtag.js talks to. Regional collection endpoints are
 // subdomains of google-analytics.com and analytics.google.com.
+//
+// Which host Google Analytics reports to depends on what the visitor accepted.
+// With analytics alone it uses www.google-analytics.com. With advertising
+// accepted as well it switches to https://analytics.google.com (the bare
+// domain, which the *.analytics.google.com wildcard does NOT cover) and adds a
+// copy to stats.g.doubleclick.net. Both were missing until 2026-12-29. In the
+// consent flow tests that day, every Analytics hit after "Accept all" was
+// blocked by this policy. The earlier banner granted the same signals on
+// Accept, so the same very likely applied to live visitors from 2026-11-30.
 // Microsoft Clarity serves its tag from www.clarity.ms and uploads session
 // data to per-region subdomains; c.bing.com is its cookie-sync endpoint.
 /**
@@ -38,11 +53,10 @@ const opinlyHost = opinlyPixelEnabled ? ' https://static.opinly.ai' : ''
  * these in connect-src and img-src the tag loads, looks installed in Google
  * Ads, and every conversion ping is silently blocked.
  *
- * ad.doubleclick.net is only contacted once a visitor has accepted cookies
- * (see components/ConsentBanner.tsx): with ad_storage granted the tag also
- * reports the click id to ad.doubleclick.net/ccm/s/collect. It was not needed
- * while consent could never be granted, and was found blocked the first time
- * the banner was tested.
+ * ad.doubleclick.net is contacted once a visitor has accepted advertising:
+ * with ad_storage granted the tag also reports the click id to
+ * ad.doubleclick.net/ccm/s/collect. It was not needed while consent could
+ * never be granted, and was found blocked the first time a banner was tested.
  */
 const adsScriptHosts = adsEnabled
   ? ' https://www.googleadservices.com https://pagead2.googlesyndication.com'
@@ -59,13 +73,15 @@ const analyticsScriptHosts =
   opinlyHost
 const analyticsConnectHosts =
   (analyticsEnabled
-    ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com'
+    ? ' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net'
     : '') +
   (clarityEnabled ? ' https://*.clarity.ms https://c.bing.com' : '') +
   adsBeaconHosts +
   opinlyHost
 const analyticsImageHosts =
-  (analyticsEnabled ? ' https://www.googletagmanager.com https://*.google-analytics.com' : '') +
+  (analyticsEnabled
+    ? ' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net'
+    : '') +
   (clarityEnabled ? ' https://*.clarity.ms https://c.bing.com' : '') +
   adsBeaconHosts
 

@@ -112,8 +112,8 @@ instead. This also removed an entire font file from the critical path.
 | `FaqList`, `ServiceCard`, `ServiceGrid`, `Timeline`, `StaticMap`, `LocationDetails`, `QuickBar`, `CtaBand`, `MedicalDisclaimer` | `components/Blocks.tsx` | Server. FAQ uses native `<details>` so it works without JS. |
 | `OpeningListForm`, `InquiryForm` | `components/Forms.tsx` | Client. Imports only from `lib/form-options` so zod never reaches the browser. |
 | `ProsePage` | `components/ProsePage.tsx` | Typed block list → consistent heading order and measure across editorial pages. |
-| `Analytics` | `components/Analytics.tsx` | Client. Consent Mode v2 denied by default; delegated `data-event` click tracking. |
-| `ConsentBanner` | `components/ConsentBanner.tsx` | Client. Accept or Decline for Google analytics and ad storage; `CookieSettingsButton` in both footers reopens it. |
+| `Analytics` | `components/Analytics.tsx` | Client. Delegated `data-event` click tracking; events are held until analytics is accepted. Loads no tag itself. |
+| `ConsentScripts` | `components/Consent.tsx` | Client. Loads the shared consent module (`public/fdh-consent.js`), which draws the banner and loads every analytics and advertising tool after consent. `PrivacyChoicesButton` in both footers and on the landing thank-you page reopens the preferences. |
 | Icons | `components/Icons.tsx` | 24 hand-drawn icons, 1.6px stroke, rounded terminals, per §6. Decorative by default. |
 
 ## 6. States

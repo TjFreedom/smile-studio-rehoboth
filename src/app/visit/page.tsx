@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { AppointmentRequestForm } from '@/components/AppointmentRequestForm'
-import { CookieSettingsButton } from '@/components/ConsentBanner'
+import { PrivacyChoicesButton } from '@/components/Consent'
 import { FaqList } from '@/components/Blocks'
 import { Logo } from '@/components/Logo'
 import { Button, SectionHead } from '@/components/Ui'
@@ -320,7 +320,7 @@ export default function VisitLandingPage() {
               </li>
             ))}
             <li>
-              <CookieSettingsButton />
+              <PrivacyChoicesButton />
             </li>
           </ul>
           <p>
