@@ -427,6 +427,13 @@ export const cta = {
  * Announcement bar. Split into two elements rather than joined with an em dash,
  * because Brand Guide p.23 rules out em dashes in running copy.
  */
+/**
+ * The announcement bar's copy. AnnouncementBar() returns null while the
+ * practice is open (see Chrome.tsx), so the isOpen branch below is not rendered
+ * today — it is here so the bar reads correctly if it is ever shown in the open
+ * state, rather than falling through to the scheduling copy, which keys off
+ * isAcceptingAppointments and is true for 'open' as well as 'scheduling'.
+ */
 export const announcement = isOpen
   ? ({
       lead: `Now Open in ${address.city}`,
