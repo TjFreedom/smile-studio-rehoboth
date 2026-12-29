@@ -151,9 +151,25 @@ export const address = {
      * match it. The number was put to the practice directly and 19411 is right;
      * the postcard, the sign and the practice all agree.
      *
-     * The street spelling on that certificate was not separately re-confirmed
-     * on 2026-12-29. The 2026-12-01 correction above stands, and the singular
-     * is what every patient-facing piece carries, so the singular stays.
+     * THE STREET IS SINGULAR. Settled 2026-12-29, and this time against
+     * evidence rather than recollection, which is why it should not move again:
+     *
+     *   Website .................... Plantation Road   SINGULAR
+     *   Practice's FINAL postcard .. Plantation Road   SINGULAR
+     *   Google Business Profile for
+     *     Periodontal Associates of
+     *     Delaware, Suite 4 of THIS
+     *     SAME BUILDING ............ Plantation Rd     SINGULAR
+     *   Google Business Profile for
+     *     Smile Studio, Suite 1 .... Plantations Road  plural
+     *   Certificate of Occupancy ... PLANTATIONS ROAD  plural, and wrong
+     *                                                  on the number (19407)
+     *
+     * Three sources agree on the singular, including a sibling practice's own
+     * verified listing at the same street address. The two that disagree are
+     * the Smile Studio listing and a certificate already known to be wrong
+     * about the number. The practice chose the singular on 2026-12-29 and the
+     * Google listing is being corrected to match, not the other way round.
      */
   line1: '19411 Plantation Road',
   /** Confirmed 2026-10-21 by the FINAL postcard: "19411 Plantation Road, Suite 1". */

@@ -357,7 +357,7 @@ export const networkSpecialties: NetworkService[] = [
   {
     name: 'Periodontics',
     description: 'Advanced gum disease treatment, gum grafting, and surgical periodontal care.',
-    note: 'Provided next door by Periodontal Associates of Delaware, opening in Suite 4.',
+    note: 'Provided next door by Periodontal Associates of Delaware, in Suite 4.',
     neighboring: { practice: 'Periodontal Associates of Delaware', suite: 'Suite 4' },
   },
   {

@@ -81,10 +81,17 @@ beyond the services page.
 **CONFIRMED: `19411 Plantation Road` (street SINGULAR), Suite 1, in
 `Plantations Professional Park` (park PLURAL).**
 
-Street number re-confirmed by the practice 2026-12-29. The Certificate of
-Occupancy reads "19407 PLANTATIONS ROAD" and is wrong on the number — do not
-syndicate it. The singular street was confirmed 2026-12-01, superseding an
-earlier call that the postcard was a misprint; it was not.
+Street number AND spelling confirmed by the practice 2026-12-29. Syndicate the
+singular.
+
+Two sources disagree and both are known-bad: the Certificate of Occupancy reads
+"19407 PLANTATIONS ROAD", wrong on the number; and the Smile Studio Google
+Business Profile reads "19411 Plantations Road", which **is being corrected to
+the singular**. Weighing against them: the website, the practice's FINAL
+postcard, and the verified Google listing for Periodontal Associates of
+Delaware at Suite 4 of this same building, which reads "19411 Plantation Rd".
+
+Do not re-open this from the certificate or from a stale listing screenshot.
 
 Submit this string character for character to Google Business Profile, Apple
 Business Connect, Bing Places, and the data aggregators:

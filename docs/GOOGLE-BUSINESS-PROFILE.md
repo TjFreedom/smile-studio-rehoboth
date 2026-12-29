@@ -18,6 +18,15 @@ pre-launch gate.
 
 **Still to do on the live profile** (none of it is website work):
 
+- **Correct the street spelling on the profile.** It currently reads "19411
+  Plantations Road" (plural). It should read "19411 Plantation Road"
+  (singular), matching the website, the practice's FINAL postcard, and the
+  verified listing for Periodontal Associates of Delaware at Suite 4 of this
+  same building. Decided by the practice 2026-12-29. Two listings for one
+  building that spell its street differently is the exact NAP inconsistency
+  this document exists to prevent, and both listings are the group's own.
+  Editing a verified address can occasionally trigger re-verification, so do it
+  deliberately rather than alongside other edits.
 - Fill `externalLinks.googleBusinessProfile` and `googleMaps` in
   `src/config/practice.ts`. Both are still null, so the website currently tells
   Google nothing about the connection between itself and the profile. Setting
