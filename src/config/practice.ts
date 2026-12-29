@@ -427,7 +427,14 @@ export const cta = {
  * Announcement bar. Split into two elements rather than joined with an em dash,
  * because Brand Guide p.23 rules out em dashes in running copy.
  */
-export const announcement = isAcceptingAppointments
+export const announcement = isOpen
+  ? ({
+      lead: `Now Open in ${address.city}`,
+      detail: 'Accepting New Patients',
+      linkLabel: 'Request an Appointment',
+      linkHref: '/request-appointment',
+    } as const)
+  : isAcceptingAppointments
   ? ({
       lead: `Now Scheduling Appointments in ${address.city}`,
       detail: `Opening ${anticipatedOpeningTitleCase}`,

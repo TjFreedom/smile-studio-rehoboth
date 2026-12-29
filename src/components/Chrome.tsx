@@ -8,14 +8,15 @@ import {
   address,
   addressLines,
   affiliationLabel,
-  anticipatedOpening,
   announcement,
+  anticipatedOpening,
   cta,
   email,
   externalLinks,
   features,
   hoursLabel,
   hoursSummary,
+  isOpen,
   isPreOpening,
   mailtoUrl,
   parentOrganization,
@@ -114,8 +115,8 @@ export function Footer() {
             <Logo variant="horizontal-reversed" width={250} decorative />
             <p className="site-footer__affiliation">{affiliationLabel}</p>
             <p className="site-footer__blurb">
-              Modern dentistry coming to Rehoboth Beach, Delaware. Serving Rehoboth Beach, Dewey
-              Beach, Lewes, and Sussex County.
+              Modern dentistry {isOpen ? 'in' : 'coming to'} Rehoboth Beach, Delaware. Serving
+              Rehoboth Beach, Dewey Beach, Lewes, and Sussex County.
             </p>
             {socials.length > 0 && features.enableSocialLinks ? (
               <ul className="site-footer__social list-clean">

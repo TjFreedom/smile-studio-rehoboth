@@ -10,7 +10,7 @@ import { ChromeGate } from '@/components/ChromeGate'
 import { JsonLd } from '@/components/Ui'
 import { practiceSchema, websiteSchema } from '@/lib/schema'
 import { metadataBase } from '@/lib/seo'
-import { practiceName } from '@/config/practice'
+import { isOpen, practiceName } from '@/config/practice'
 
 /**
  * Brand typefaces, self-hosted at build time by next/font. Self-hosting removes
@@ -67,7 +67,9 @@ const montserratItalic = Montserrat({
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: `New Dentist Coming to Rehoboth Beach, DE | ${practiceName}`,
+    default: isOpen
+      ? `Dentist in Rehoboth Beach, DE | ${practiceName}`
+      : `New Dentist Coming to Rehoboth Beach, DE | ${practiceName}`,
     // Every interior page supplies its own title; this appends the brand.
     template: `%s | ${practiceName}`,
   },

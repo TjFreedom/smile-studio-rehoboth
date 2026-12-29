@@ -33,9 +33,12 @@ import {
   practiceName,
 } from '@/config/practice'
 
-const TITLE = 'New Dentist Coming to Rehoboth Beach, DE | Smile Studio of Rehoboth'
-const DESCRIPTION =
-  'A new dental practice under construction at 19411 Plantation Road, Rehoboth Beach, DE. Anticipated opening late December 2026.'
+const TITLE = isOpen
+  ? 'Dentist in Rehoboth Beach, DE | Smile Studio of Rehoboth'
+  : 'New Dentist Coming to Rehoboth Beach, DE | Smile Studio of Rehoboth'
+const DESCRIPTION = isOpen
+  ? 'Smile Studio of Rehoboth is now open at 19411 Plantation Road, Rehoboth Beach, DE, and accepting new patients. General, cosmetic, restorative and emergency dentistry. Call (302) 715-0020.'
+  : 'A new dental practice under construction at 19411 Plantation Road, Rehoboth Beach, DE. Anticipated opening late December 2026.'
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/' }),

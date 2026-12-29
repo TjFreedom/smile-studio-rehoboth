@@ -1,12 +1,13 @@
 import type { MetadataRoute } from 'next'
-import { practiceName, practiceNameShort } from '@/config/practice'
+import { isOpen, practiceName, practiceNameShort } from '@/config/practice'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${practiceName} Dentistry`,
     short_name: practiceNameShort,
-    description:
-      'Modern dentistry coming to Rehoboth Beach, Delaware. A Freedom Dental Health Practice.',
+    description: isOpen
+      ? 'Modern dentistry in Rehoboth Beach, Delaware. A Freedom Dental Health Practice.'
+      : 'Modern dentistry coming to Rehoboth Beach, Delaware. A Freedom Dental Health Practice.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F4F7FA',
