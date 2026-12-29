@@ -4,11 +4,11 @@ import { CtaBand, FaqList } from '@/components/Blocks'
 import { faqSchema, webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import { openingFaqs, affiliationFaqs } from '@/content/faqs'
-import { openingQualifier } from '@/config/practice'
+import { isOpen, openingQualifier } from '@/config/practice'
 
 const TITLE = 'Opening Frequently Asked Questions'
 const DESCRIPTION =
-  'When will Smile Studio of Rehoboth open, where is it, what will the hours be, and can you book yet? Answers about the new Rehoboth Beach, DE dental office.'
+  'Is Smile Studio of Rehoboth open, where is it, what are the hours, and how do you book? Answers about the new Rehoboth Beach, DE dental office.'
 const PATH = '/our-new-office/opening-faq'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -38,11 +38,13 @@ export default function Page() {
 
       <section className="section">
         <div className="container container--narrow">
-          <Callout>
-            <p style={{ fontSize: 'var(--fs-small)' }}>{openingQualifier}</p>
-          </Callout>
+          {isOpen ? null : (
+            <Callout>
+              <p style={{ fontSize: 'var(--fs-small)' }}>{openingQualifier}</p>
+            </Callout>
+          )}
 
-          <div style={{ marginTop: 'var(--sp-8)' }}>
+          <div style={{ marginTop: isOpen ? 0 : 'var(--sp-8)' }}>
             <SectionHead eyebrow="The opening" title="About Opening Day" as="h2" />
             <FaqList items={openingFaqs} />
           </div>

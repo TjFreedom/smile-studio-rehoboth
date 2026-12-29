@@ -7,7 +7,6 @@ import {
   email,
   mailtoUrl,
   phoneNumber,
-  practiceName,
 } from '@/config/practice'
 
 const TITLE = 'Dental Emergency Information'
@@ -29,9 +28,9 @@ const faqs = [
       'Call 911 for difficulty breathing or swallowing, swelling that is spreading toward the eye or down the neck, uncontrolled bleeding, a high fever alongside facial swelling, or any injury involving a suspected broken jaw or loss of consciousness. These need emergency medical care, not a dental appointment.',
   },
   {
-    question: 'Will you offer emergency dental care once you open?',
+    question: 'Do you see visitors who are not existing patients?',
     answer:
-      'Emergency care is part of the plan for this practice, including for visitors who need help while they are at the beach. Our confirmed emergency procedures, hours, and contact methods will be published on this page before we open.',
+      `Yes. Emergency care is part of what this practice is for, including for visitors who need help while they are at the beach. Call ${phoneNumber} during office hours and we will tell you how soon we can see you.`,
   },
   {
     question: 'A tooth was knocked out. What should I do?',
@@ -76,7 +75,7 @@ export default function Page() {
             }}
           >
             <h2 style={{ color: 'var(--error)', fontFamily: 'var(--font-sans)', fontSize: 'var(--fs-h3)' }}>
-              We cannot see emergency patients
+              When to call 911, and when to call us
             </h2>
             <div className="stack" style={{ marginTop: 'var(--sp-4)' }}>
               <p style={{ fontWeight: 600 }}>
@@ -89,12 +88,11 @@ export default function Page() {
               </p>
               <p style={{ fontSize: 'var(--fs-small)' }}>
                 <strong>
-                  For an urgent dental concern, contact an established dental provider or an
-                  appropriate emergency service.
+                  For an urgent dental concern during office hours, call {phoneNumber}.
                 </strong>{' '}
-                {practiceName} cannot provide triage or clinical
-                advice. Our email inbox is not monitored for emergencies and we do not have a phone
-                line.
+                Outside office hours, contact an emergency dental service or urgent care. Our phone
+                line is not monitored overnight or at weekends, and our email inbox is not monitored
+                for emergencies.
               </p>
             </div>
           </div>
@@ -160,18 +158,18 @@ export default function Page() {
               or that comes with difficulty breathing or swallowing, is an emergency. Call 911.
             </p>
 
-            <h2>What we will offer once we open</h2>
+            <h2>Emergency care at our office</h2>
             <p>
               A dentist who can help when something goes wrong is a genuinely useful thing for a
               resort community to have, and it is part of why this location was chosen. Emergency
-              care is planned for both patients of record and for visitors who need help while they
-              are at the beach.
+              care is for both patients of record and visitors who need help while they are at the
+              beach.
             </p>
             <p>
-              Our confirmed emergency policy, including hours, how to reach us, after-hours
-              arrangements, and whether we can see patients who are not of record, will be published
-              on this page before we open. Until it is, please treat this page as a redirection to
-              other care rather than an offer of our own.
+              Call {phoneNumber} during office hours and we will fit you in as soon as we can,
+              though same-day availability depends on the day. Our phone line is not monitored
+              overnight or at weekends. Outside office hours, contact an emergency dental service or
+              urgent care, and call 911 for anything life-threatening.
             </p>
           </div>
 
@@ -201,7 +199,7 @@ export default function Page() {
           </p>
           <div className="btn-row" style={{ justifyContent: 'center', marginTop: 'var(--sp-6)' }}>
             <Button href="/request-appointment" variant="outline">
-              Hear When Emergency Care Begins
+              Request an Appointment
             </Button>
           </div>
         </div>

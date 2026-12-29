@@ -26,6 +26,7 @@ import {
   isOpen,
   isPreOpening,
   mailtoUrl,
+  phoneNumber,
   plannedHours,
   practiceName,
 } from '@/config/practice'
@@ -264,10 +265,29 @@ export function QuickBar() {
  * FINAL CTA BAND
  * ------------------------------------------------------------------ */
 
+/**
+ * Defaults for the closing band. Once the practice is open there is no opening
+ * list left to follow, so the band asks for the booking instead. Pages that
+ * pass their own copy are unaffected.
+ */
+const ctaBandDefaults = isOpen
+  ? {
+      eyebrow: 'Now open',
+      title: `Accepting New Patients in ${address.city}`,
+      lede: phoneNumber
+        ? `Call ${phoneNumber} during office hours, or request an appointment online and our team will call you back to confirm a time.`
+        : 'Request an appointment online and our team will call you back to confirm a time.',
+    }
+  : {
+      eyebrow: 'Stay in the loop',
+      title: "Follow the Progress of Rehoboth's Newest Dental Office",
+      lede: 'Opening list subscribers hear the confirmed opening date, provider introductions, and early scheduling information first.',
+    }
+
 export function CtaBand({
-  eyebrow = 'Stay in the loop',
-  title = "Follow the Progress of Rehoboth's Newest Dental Office",
-  lede = 'Opening list subscribers hear the confirmed opening date, provider introductions, and early scheduling information first.',
+  eyebrow = ctaBandDefaults.eyebrow,
+  title = ctaBandDefaults.title,
+  lede = ctaBandDefaults.lede,
 }: {
   eyebrow?: string
   title?: string

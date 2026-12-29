@@ -7,6 +7,7 @@ import {
   address,
   directionsUrl,
   isAcceptingAppointments,
+  isOpen,
   practiceName,
   serviceArea,
 } from '@/config/practice'
@@ -62,7 +63,7 @@ export default function DirectionsPage() {
       <PageHero
         eyebrow="Find us"
         title="Directions to Our New Rehoboth Beach Office"
-        lede={`${practiceName} is being built at ${address.line1} in ${address.complex}, just off the Coastal Highway and Route 1 corridor.`}
+        lede={`${practiceName} is ${isOpen ? 'at' : 'being built at'} ${address.line1} in ${address.complex}, just off the Coastal Highway and Route 1 corridor.`}
         crumbs={crumbs}
       >
         <div className="btn-row" style={{ marginTop: 'var(--sp-6)' }}>
@@ -112,9 +113,10 @@ export default function DirectionsPage() {
             }}
           >
             These are general route descriptions. Please use a navigation app for turn-by-turn
-            directions, and allow extra time during the summer season. We will publish detailed
-            arrival instructions, including the building entrance and suite, once construction and
-            signage are complete.
+            directions, and allow extra time during the summer season.{' '}
+            {isOpen
+              ? `We are in ${address.line2 ?? address.complex}. If you would like help finding the door, call us before you set out.`
+              : 'We will publish detailed arrival instructions, including the building entrance and suite, once construction and signage are complete.'}
           </p>
         </div>
       </section>
@@ -125,7 +127,7 @@ export default function DirectionsPage() {
             <div>
               <SectionHead
                 eyebrow="Parking and access"
-                title="What We Can and Cannot Tell You Yet"
+                title={isOpen ? 'Parking and Getting In' : 'What We Can and Cannot Tell You Yet'}
                 as="h2"
               />
               <div className="stack">
@@ -173,12 +175,16 @@ export default function DirectionsPage() {
       <CtaBand
         eyebrow="Before you visit"
         title={
-          isAcceptingAppointments
+          isOpen
+            ? 'Request an Appointment Before You Set Out'
+            : isAcceptingAppointments
             ? 'We Are Not Open Yet, But We Are Booking Appointments'
             : 'We Are Not Open Yet, But You Can Be First in Line'
         }
         lede={
-          isAcceptingAppointments
+          isOpen
+            ? 'Request an appointment and our team will call you back to confirm the time and tell you exactly where to park and which door to use.'
+            : isAcceptingAppointments
             ? 'Request an appointment for after we open, and our team will call you back to confirm the time and tell you exactly where to park and which door to use.'
             : 'Request an appointment for the confirmed opening date, arrival details, and early scheduling information.'
         }

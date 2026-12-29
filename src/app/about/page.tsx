@@ -7,6 +7,7 @@ import { pageMetadata } from '@/lib/seo'
 import {
   address,
   affiliationLabel,
+  isOpen,
   parentOrganization,
   practiceName,
 } from '@/config/practice'
@@ -82,7 +83,8 @@ export default function AboutPage() {
                 What we have is a set of decisions, made deliberately, before the habits set in.
               </p>
               <p>
-                {practiceName} is being built for a specific place. Sussex County has grown, and it
+                {practiceName} {isOpen ? 'was built' : 'is being built'} for a specific place.
+                Sussex County has grown, and it
                 has grown in two directions at once: a substantial year-round population, including
                 many people who moved here on purpose to retire near the water, and a seasonal
                 population that swells every summer. A practice here has to work for both, and it
@@ -91,7 +93,8 @@ export default function AboutPage() {
               <p>
                 That shapes practical things. It is why the office is on Plantation Road, just off
                 the Route 1 corridor rather than in the middle of the downtown grid, so that a
-                cleaning in July does not require a traffic strategy. It is why the planned hours
+                cleaning in July does not require a traffic strategy. It is why the{' '}
+                {isOpen ? 'office' : 'planned'} hours
                 are Monday through Friday rather than built around visitor weekends. And it is why
                 the priority is comprehensive general dentistry rather than a narrow cosmetic focus.
               </p>
@@ -117,9 +120,19 @@ export default function AboutPage() {
                 insurance plan we have not verified.
               </p>
               <p>
-                Right now that means large parts of this website say &ldquo;planned&rdquo; and
-                &ldquo;to be confirmed.&rdquo; That is not an oversight. A practice that overstates
-                things before it opens will overstate things after it opens too.
+                {isOpen ? (
+                  <>
+                    That is why parts of this website still say &ldquo;to be confirmed.&rdquo; That
+                    is not an oversight. A practice that overstates things on its website will
+                    overstate things in the chair too.
+                  </>
+                ) : (
+                  <>
+                    Right now that means large parts of this website say &ldquo;planned&rdquo; and
+                    &ldquo;to be confirmed.&rdquo; That is not an oversight. A practice that
+                    overstates things before it opens will overstate things after it opens too.
+                  </>
+                )}
               </p>
             </div>
 
@@ -172,11 +185,20 @@ export default function AboutPage() {
         <div className="container container--narrow text-center">
           <SectionHead
             eyebrow="Meet the team"
-            title="Provider Introductions Are Coming"
+            title={isOpen ? 'Meet Your Dentist' : 'Provider Introductions Are Coming'}
             center
-            lede={`We will introduce every dentist and clinical team member with their credentials and background before we open. We are not going to publish placeholder biographies or stock headshots in the meantime.`}
+            lede={
+              isOpen
+                ? `Dr. Jonathon Cottone, DDS is the dentist at ${practiceName}. His training and background are on our Meet the Team page, and the rest of the team will be introduced there by name.`
+                : `We will introduce every dentist and clinical team member with their credentials and background before we open. We are not going to publish placeholder biographies or stock headshots in the meantime.`
+            }
           />
           <div className="btn-row" style={{ justifyContent: 'center' }}>
+            {isOpen ? (
+              <Button href="/team" variant="outline">
+                Meet the Team
+              </Button>
+            ) : null}
             <Button href="/request-appointment">Request an Appointment</Button>
           </div>
         </div>

@@ -8,6 +8,7 @@ import {
   address,
   email,
   isAcceptingAppointments,
+  isOpen,
   mailtoUrl,
   phoneNumber,
 } from '@/config/practice'
@@ -87,9 +88,11 @@ export default function ContactPage() {
               </div>
 
               <div className="card card--soft">
-                <h3>Want the opening date?</h3>
+                <h3>{isOpen ? 'Ready to book?' : 'Want the opening date?'}</h3>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
-                  {isAcceptingAppointments
+                  {isOpen
+                    ? `We are open and accepting new patients. Call ${phoneNumber ?? 'us'}, or request a time and our team will call you back to confirm it.`
+                    : isAcceptingAppointments
                     ? 'We are scheduling now. The opening list is how we share the confirmed opening date.'
                     : 'The opening list is the fastest way to hear when scheduling opens.'}
                 </p>

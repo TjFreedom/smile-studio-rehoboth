@@ -6,7 +6,7 @@ import { features } from '@/config/practice'
 
 const TITLE = 'Patient Forms'
 const DESCRIPTION =
-  'Patient intake forms for Smile Studio of Rehoboth will be available before the office opens in Rehoboth Beach, DE. Here is what they will cover.'
+  'Patient intake forms for Smile Studio of Rehoboth in Rehoboth Beach, DE: what they cover, and how you will complete them before your first visit.'
 const PATH = '/new-patients/patient-forms'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })

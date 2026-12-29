@@ -211,7 +211,8 @@ export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination
  * ------------------------------------------------------------------ */
 
 /**
- * OPEN. The practice began seeing patients on 2026-12-16.
+ * OPEN. The practice began seeing patients on the date in `exactOpeningDate`
+ * below, which is the only place that date is written.
  *
  * This single value turns off pre-opening behaviour across the site: hours stop
  * being labelled "Planned", openingHoursSpecification and openingDate are

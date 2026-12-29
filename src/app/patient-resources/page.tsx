@@ -4,7 +4,7 @@ import { JsonLd, PageHero, SectionHead, Callout } from '@/components/Ui'
 import { CtaBand } from '@/components/Blocks'
 import { webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
-import { externalLinks, features } from '@/config/practice'
+import { externalLinks, features, isPreOpening } from '@/config/practice'
 
 const TITLE = 'Patient Resources'
 const DESCRIPTION =
@@ -27,7 +27,7 @@ const resources = [
   },
   {
     h: 'Insurance and Payment Options',
-    p: 'How we will handle costs and estimates, and what is still being confirmed.',
+    p: 'How we handle costs and estimates, and what is still being confirmed.',
     href: '/new-patients/insurance-and-financing',
     available: true,
   },
@@ -51,7 +51,7 @@ const resources = [
   },
   {
     h: 'Patient Forms',
-    p: 'Intake paperwork. Not available until the practice opens.',
+    p: 'Intake paperwork, and how you will complete it before your first visit.',
     href: '/new-patients/patient-forms',
     available: true,
   },
@@ -97,25 +97,25 @@ export default function Page() {
         <div className="container">
           <SectionHead
             eyebrow="Not yet available"
-            title="Resources That Open With the Practice"
-            lede="These require systems that do not exist yet. Rather than publishing links that go nowhere, here is what each will be and when it arrives."
+            title="Resources Still Being Set Up"
+            lede="These depend on systems that are not live yet. Rather than publishing links that go nowhere, here is what each will be."
           />
 
           <div className="grid grid-3">
             {[
               {
                 h: 'Online Scheduling',
-                p: 'Book an appointment directly. Requires the scheduling system to be live, which will happen at opening.',
+                p: 'Book an appointment directly. Online booking is not live yet. Until it is, call us or request an appointment and our team will confirm a time with you.',
                 enabled: Boolean(externalLinks.onlineScheduling),
               },
               {
                 h: 'Pay Online',
-                p: 'Settle a balance from home. Requires the payment portal, which is set up once the practice is operating.',
+                p: 'Settle a balance from home. The payment portal is not live yet.',
                 enabled: Boolean(externalLinks.payOnline),
               },
               {
                 h: 'Notice of Privacy Practices',
-                p: 'The formal notice describing how your health information is used and protected. Published before we accept our first patient.',
+                p: 'The formal notice describing how your health information is used and protected. Not yet published on this website.',
                 enabled: Boolean(externalLinks.noticeOfPrivacyPractices),
               },
             ].map((r) => (
@@ -127,12 +127,14 @@ export default function Page() {
             ))}
           </div>
 
-          <Callout className="mt-0" variant="info">
-            <p style={{ fontSize: 'var(--fs-small)' }}>
-              Opening list subscribers hear when each of these goes live, along with the confirmed
-              opening date and early scheduling information.
-            </p>
-          </Callout>
+          {isPreOpening ? (
+            <Callout className="mt-0" variant="info">
+              <p style={{ fontSize: 'var(--fs-small)' }}>
+                Opening list subscribers hear when each of these goes live, along with the confirmed
+                opening date and early scheduling information.
+              </p>
+            </Callout>
+          ) : null}
         </div>
       </section>
 
