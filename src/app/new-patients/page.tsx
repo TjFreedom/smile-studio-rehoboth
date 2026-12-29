@@ -9,6 +9,7 @@ import {
   anticipatedOpening,
   email,
   isAcceptingAppointments,
+  isOpen,
   mailtoUrl,
   phoneNumber,
   practiceName,
@@ -34,7 +35,9 @@ const sections = [
   },
   {
     h: 'Patient Forms',
-    p: 'Intake paperwork is not available yet. Here is what will be required and how you will complete it.',
+    p: isOpen
+      ? 'Online forms are still being set up. Here is what the paperwork covers and how you will complete it.'
+      : 'Intake paperwork is not available yet. Here is what will be required and how you will complete it.',
     href: '/new-patients/patient-forms',
   },
   {
@@ -61,9 +64,11 @@ export default function Page() {
 
       <PageHero
         eyebrow="New patients"
-        title="Planning to Become a Patient"
+        title={isOpen ? 'Becoming a Patient' : 'Planning to Become a Patient'}
         lede={
-          isAcceptingAppointments
+          isOpen
+            ? `${practiceName} is open and accepting new patients. This is how to book your first visit, and what to expect when you do.`
+            : isAcceptingAppointments
             ? `${practiceName} is not open yet, but we are scheduling appointments for after we open. This is what we can tell you now, and how to book your first visit.`
             : `${practiceName} is not open yet, so we cannot register patients or schedule appointments. This is what we can tell you now, and how to be first in line when scheduling opens.`
         }
@@ -115,7 +120,7 @@ export default function Page() {
             <div>
               <SectionHead
                 eyebrow="Getting started"
-                title="How Becoming a Patient Will Work"
+                title={isOpen ? 'How Becoming a Patient Works' : 'How Becoming a Patient Will Work'}
                 as="h2"
               />
               <ol className="steps">
@@ -123,17 +128,19 @@ export default function Page() {
                   <div>
                     <h3>Request an appointment</h3>
                     <p style={{ fontSize: 'var(--fs-small)', marginTop: '0.3rem' }}>
-                      This is the only step available today. It takes about a minute and puts you
-                      ahead of public scheduling.
+                      {isOpen
+                        ? 'Call us, or send a request online. The form takes about a minute.'
+                        : 'This is the only step available today. It takes about a minute and puts you ahead of public scheduling.'}
                     </p>
                   </div>
                 </li>
                 <li>
                   <div>
-                    <h3>Receive early scheduling information</h3>
+                    <h3>{isOpen ? 'We call you back' : 'Receive early scheduling information'}</h3>
                     <p style={{ fontSize: 'var(--fs-small)', marginTop: '0.3rem' }}>
-                      Before appointments open publicly, subscribers get the confirmed opening date
-                      and instructions for booking.
+                      {isOpen
+                        ? 'A member of our team calls to agree a date and time, and to check how your insurance applies.'
+                        : 'Before appointments open publicly, subscribers get the confirmed opening date and instructions for booking.'}
                     </p>
                   </div>
                 </li>
@@ -141,8 +148,9 @@ export default function Page() {
                   <div>
                     <h3>Book your first visit</h3>
                     <p style={{ fontSize: 'var(--fs-small)', marginTop: '0.3rem' }}>
-                      Once scheduling is live, you will be able to book a comprehensive new patient
-                      examination.
+                      {isOpen
+                        ? 'A first visit is a comprehensive new patient examination.'
+                        : 'Once scheduling is live, you will be able to book a comprehensive new patient examination.'}
                     </p>
                   </div>
                 </li>
@@ -170,9 +178,9 @@ export default function Page() {
               <div className="card">
                 <h3>Transferring from another practice?</h3>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-3)' }}>
-                  You do not need to do anything yet. When the time comes, we can usually request
-                  your records and recent X-rays from your previous practice so images taken in the
-                  last year do not need to be repeated.
+                  {isOpen
+                    ? 'You do not need to do anything first. Tell us when you book, and we can usually request your records and recent X-rays from your previous practice so images taken in the last year do not need to be repeated.'
+                    : 'You do not need to do anything yet. When the time comes, we can usually request your records and recent X-rays from your previous practice so images taken in the last year do not need to be repeated.'}
                 </p>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-3)' }}>
                   You are not obliged to tell your current practice anything, and you do not need

@@ -10,6 +10,7 @@ import { getService, services, tierLabel } from '@/content/services'
 import {
   cta,
   isAcceptingAppointments,
+  isOpen,
   isPreOpening,
   practiceName,
 } from '@/config/practice'
@@ -206,7 +207,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <div className="card card--soft">
                 <h3>{isAcceptingAppointments ? 'Book this treatment' : 'Not open yet'}</h3>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
-                  {isAcceptingAppointments
+                  {isOpen
+                    ? 'Dr. Cottone provides this treatment at the Rehoboth Beach office. Call us, or request a time and our team will call you back to confirm the details.'
+                    : isAcceptingAppointments
                     ? 'Dr. Cottone provides this treatment, and we are scheduling now for appointments after we open. Request a time and our team will call you back to confirm the details.'
                     : 'Appointments cannot be scheduled while the office is under construction. Request an appointment and you will hear when this service is bookable.'}
                 </p>
@@ -219,7 +222,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
               {related.length ? (
                 <div className="card">
-                  <h3>Related planned care</h3>
+                  <h3>{isPreOpening ? 'Related planned care' : 'Related care'}</h3>
                   <ul
                     className="list-clean"
                     style={{ display: 'grid', gap: '0.7rem', marginTop: 'var(--sp-4)', fontSize: 'var(--fs-small)' }}
@@ -256,11 +259,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </section>
       ) : null}
 
-      <CtaBand
-        eyebrow="Stay informed"
-        title="Hear When This Service Is Confirmed"
-        lede="Opening list subscribers receive the confirmed service list, provider introductions, and early scheduling information first."
-      />
+      {isPreOpening ? (
+        <CtaBand
+          eyebrow="Stay informed"
+          title="Hear When This Service Is Confirmed"
+          lede="Opening list subscribers receive the confirmed service list, provider introductions, and early scheduling information first."
+        />
+      ) : (
+        <CtaBand />
+      )}
     </>
   )
 }

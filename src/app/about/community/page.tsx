@@ -6,7 +6,7 @@ import { serviceArea } from '@/config/practice'
 
 const TITLE = 'Community Involvement'
 const DESCRIPTION =
-  'Smile Studio of Rehoboth is being built for the people who live in coastal Sussex County year-round, and for visitors who need care while they are at the beach.'
+  'Smile Studio of Rehoboth was built for the people who live in coastal Sussex County year-round, and for visitors who need care while they are at the beach.'
 const PATH = '/about/community'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -24,7 +24,7 @@ const blocks: Block[] = [
   },
   {
     type: 'p',
-    text: `That is why the office is on Plantation Road rather than downtown, why the planned hours are weekdays, and why the priority is comprehensive general dentistry. We expect to serve ${serviceArea.slice(0, -1).join(', ')}, and ${serviceArea[serviceArea.length - 1]}, along with the surrounding coastal Sussex County communities.`,
+    text: `That is why the office is on Plantation Road rather than downtown, why the office hours are weekdays, and why the priority is comprehensive general dentistry. We expect to serve ${serviceArea.slice(0, -1).join(', ')}, and ${serviceArea[serviceArea.length - 1]}, along with the surrounding coastal Sussex County communities.`,
   },
 
   { type: 'h2', text: 'Visitors are welcome too' },

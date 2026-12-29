@@ -14,6 +14,8 @@
  * No stock imagery is used anywhere in this file, and none may be added.
  */
 
+import { openedOnLabel } from '@/config/practice'
+
 export type MilestoneStatus = 'complete' | 'current' | 'upcoming'
 
 export interface Milestone {
@@ -28,10 +30,15 @@ export interface Milestone {
  * Statuses through Interior Build-Out are set from the site photography in this
  * file and nothing else. The December photographs show cabinetry and quartz
  * installed, treatment room doors being hung, flooring down throughout and the
- * reception desk being built, so build-out is in its final stage rather than
- * its middle. Equipment and the opening date remain unverified because no
- * photograph or statement supports them yet: a sink is plumbing, not a dental
- * chair.
+ * reception desk being built, so build-out was in its final stage rather than
+ * its middle.
+ *
+ * Interior Build-Out, Equipment and the opening date were marked complete on
+ * 2026-12-29: the practice is seeing patients (see `exactOpeningDate` in
+ * src/config/practice.ts), which it could not do in an unfinished room or
+ * without a working chair, and the finished-office photographs in the last
+ * chapter of the story show the rooms equipped. The opening date is read from
+ * config rather than typed here, because it has already been corrected once.
  *
  * Provider Announcements and Early Scheduling are complete as a matter of
  * record rather than inference: Dr. Cottone is published on /team, and the
@@ -64,15 +71,15 @@ export const milestones: Milestone[] = [
   },
   {
     title: 'Interior Build-Out',
-    status: 'current',
+    status: 'complete',
     description:
-      'Nearly there. Flooring is down, walls are painted, cabinetry and quartz are installed in the sterilization area and the treatment rooms, the sliding doors are being hung, and the reception desk is being built. Ceilings and final fit-out are what is left.',
+      'Finished. Flooring, paint, cabinetry and quartz in the sterilization area and the treatment rooms, the sliding doors, and the reception desk are all in.',
   },
   {
     title: 'Equipment and Technology',
-    status: 'upcoming',
+    status: 'complete',
     description:
-      'Next. Dental chairs, imaging including the i-CAT CBCT, and the chairside systems installed, commissioned and tested once the rooms that hold them are finished.',
+      'Dental chairs and chairside systems are installed and in use for patient care.',
   },
   {
     title: 'Provider Announcements',
@@ -87,9 +94,9 @@ export const milestones: Milestone[] = [
       'Scheduling is open. You can call the office or request an appointment online, and our team will confirm a time with you.',
   },
   {
-    title: 'Confirmed Opening Date',
-    status: 'upcoming',
-    description: 'The exact opening date, published here and sent to the opening list first.',
+    title: 'Opening Day',
+    status: 'complete',
+    description: `We opened${openedOnLabel ? ` on ${openedOnLabel}` : ''}, and are accepting new patients.`,
   },
 ]
 
@@ -666,7 +673,7 @@ export const constructionUpdates: ConstructionUpdate[] = [
     body: [
       'Work has begun on Smile Studio of Rehoboth, a new dental practice taking shape at 19411 Plantation Road in Plantations Professional Park.',
       'The location was chosen for access. Plantation Road sits just off the Coastal Highway and Route 1 corridor, and it is reachable from Route 24 and Route 9 without driving into the summer traffic on Rehoboth Avenue. That matters for year-round residents in Lewes, Long Neck, Harbeson, Milton, and Millsboro as much as it does for anyone staying at the beach.',
-      'We opened on 16 December 2026.',
+      `We opened${openedOnLabel ? ` on ${openedOnLabel}` : ''}.`,
       'Between now and then we will use this page to share what is actually happening: build-out progress, the technology going into the operatories, and introductions to the providers and team who will be caring for patients here.',
     ],
     image: null,

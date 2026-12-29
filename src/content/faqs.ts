@@ -53,7 +53,7 @@ export const openingFaqs: Faq[] = [
   {
     question: 'Who are the providers?',
     answer:
-      'Dr. Jonathon Cottone, DDS is the dentist at Smile Studio of Rehoboth. You can read about his training and background on our Meet the Team page. Hygienists, assistants and front-office staff are being hired now and will be introduced there by name before we open.',
+      'Dr. Jonathon Cottone, DDS is the dentist at Smile Studio of Rehoboth. You can read about his training and background on our Meet the Team page. The rest of the team will be introduced there by name.',
   },
 ]
 
@@ -70,7 +70,7 @@ export const newPatientFaqs: Faq[] = [
   {
     question: 'What should I bring to a first visit?',
     answer:
-      'Once we open, plan to bring a photo ID, your dental insurance information if you have coverage, a list of any medications you take, and the name of your physician. If you have had X-rays taken elsewhere in the last year, we can often request them so they do not need to be repeated.',
+      'Bring a photo ID, your dental insurance information if you have coverage, a list of any medications you take, and the name of your physician. If you have had X-rays taken elsewhere in the last year, we can often request them so they do not need to be repeated.',
   },
   {
     question: 'How long is a first appointment?',
@@ -90,7 +90,7 @@ export const newPatientFaqs: Faq[] = [
   {
     question: 'What will treatment cost?',
     answer:
-      'We will give you written costs before treatment is scheduled. Fees have not been published because the practice is not open, and we will not quote a price we cannot honor.',
+      `We will give you written costs before treatment is scheduled. We have not published a fee schedule on this website, and we will not quote a price we cannot honor. Call ${phoneNumber} and our team will talk through the cost of your treatment before you commit to it.`,
   },
   {
     question: 'Do you offer payment plans?',

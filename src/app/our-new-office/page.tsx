@@ -9,6 +9,7 @@ import { formatDate } from '@/content/blog'
 import {
   address,
   hoursLabel,
+  isOpen,
   openingQualifier,
 } from '@/config/practice'
 
@@ -76,11 +77,24 @@ export default function Page() {
         <div className="container">
           <div className="split">
             <div>
-              <SectionHead eyebrow="Progress" title="Where Things Stand" as="h2" />
+              <SectionHead
+                eyebrow={isOpen ? 'The build' : 'Progress'}
+                title={isOpen ? 'How the Office Came Together' : 'Where Things Stand'}
+                as="h2"
+              />
               <Timeline />
               <p style={{ marginTop: 'var(--sp-6)', fontSize: 'var(--fs-caption)', color: 'var(--mist)' }}>
-                Only completed milestones are marked complete. We are not going to publish a
-                percentage or a milestone date we have not been given. {openingQualifier}
+                {isOpen ? (
+                  <>
+                    The build is finished and the office is open. The construction story shows how
+                    it came together, from the dirt floor up.
+                  </>
+                ) : (
+                  <>
+                    Only completed milestones are marked complete. We are not going to publish a
+                    percentage or a milestone date we have not been given. {openingQualifier}
+                  </>
+                )}
               </p>
 
             </div>
@@ -89,7 +103,7 @@ export default function Page() {
               {latest ? (
                 <article className="card">
                   <span className="eyebrow" style={{ marginBottom: 'var(--sp-2)' }}>
-                    Latest update
+                    {isOpen ? 'From the build' : 'Latest update'}
                   </span>
                   <h3>{latest.title}</h3>
                   <p style={{ fontSize: 'var(--fs-caption)', color: 'var(--mist)', marginTop: '0.35rem' }}>
@@ -112,10 +126,11 @@ export default function Page() {
               <div className="card card--soft">
                 <h3>{hoursLabel}</h3>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
-                  Monday through Friday, 8:00 a.m. to 5:00 p.m. Weekend hours have not been set.
+                  Monday through Friday, 8:00 a.m. to 5:00 p.m.{' '}
+                  {isOpen ? 'We are closed at weekends.' : 'Weekend hours have not been set.'}
                 </p>
                 <Link href="/our-new-office/planned-hours" className="link-arrow" style={{ marginTop: 'var(--sp-3)' }}>
-                  About the planned hours
+                  {isOpen ? 'About our hours' : 'About the planned hours'}
                 </Link>
               </div>
             </aside>

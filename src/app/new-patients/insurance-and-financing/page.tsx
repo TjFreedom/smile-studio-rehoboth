@@ -70,10 +70,10 @@ const blocks: Block[] = [
   },
   {
     type: 'p',
-    text: 'Our scheduling team can answer these for your specific situation when they call to confirm your appointment, and every one of them will be published here before we open.',
+    text: 'Our scheduling team can answer these for your specific situation when they call to confirm your appointment, and each will be published here as it is confirmed.',
   },
 
-  { type: 'h2', text: 'How we will handle costs' },
+  { type: 'h2', text: 'How we handle costs' },
   {
     type: 'p',
     text: 'You will have written costs before treatment is scheduled. Where insurance is involved, that estimate will show what we expect the plan to cover and what we expect to remain your responsibility.',
@@ -130,7 +130,7 @@ export default function Page() {
     <ProsePage
       eyebrow="New patients"
       title="Insurance and Financing"
-      lede="What we can tell you today, what is still being confirmed, and how we will handle costs once we open."
+      lede="What we can tell you today, what is still being confirmed, and how we handle costs."
       crumbs={[
         { name: 'Home', path: '/' },
         { name: 'New Patients', path: '/new-patients' },

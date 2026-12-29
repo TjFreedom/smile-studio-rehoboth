@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo'
 
 const TITLE = 'Office Features'
 const DESCRIPTION =
-  'What is being designed into the new Smile Studio of Rehoboth office in Rehoboth Beach, DE, and what has not been finalised yet.'
+  'What was designed into the new Smile Studio of Rehoboth office in Rehoboth Beach, DE, and the details still to be published.'
 const PATH = '/our-new-office/office-features'
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -24,7 +24,7 @@ const blocks: Block[] = [
   { type: 'h2', text: 'A purpose-built professional space' },
   {
     type: 'p',
-    text: 'The office is being built in Plantations Professional Park rather than converted from retail. That matters more than it sounds. A dental practice has particular requirements for plumbing, electrical supply, air handling, and sterilisation workflow, and a building designed for professional use accommodates them without awkward compromises.',
+    text: 'The office was built in Plantations Professional Park rather than converted from retail. That matters more than it sounds. A dental practice has particular requirements for plumbing, electrical supply, air handling, and sterilisation workflow, and a building designed for professional use accommodates them without awkward compromises.',
   },
   {
     type: 'p',
@@ -81,7 +81,7 @@ export default function Page() {
   return (
     <ProsePage
       eyebrow="Our new office"
-      title="What We Are Building Into the Space"
+      title="What We Built Into the Space"
       lede="Design intentions for the new office, and an honest list of what has not been decided yet."
       crumbs={[
         { name: 'Home', path: '/' },

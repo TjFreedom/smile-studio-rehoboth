@@ -5,6 +5,7 @@ import { webPageSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import {
   hoursLabel,
+  isOpen,
   plannedHours,
   practiceName,
 } from '@/config/practice'
@@ -60,7 +61,7 @@ export default function Page() {
                   <thead>
                     <tr>
                       <th scope="col">Day</th>
-                      <th scope="col">Planned hours</th>
+                      <th scope="col">{isOpen ? 'Hours' : 'Planned hours'}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -72,11 +73,15 @@ export default function Page() {
                     ))}
                     <tr>
                       <th scope="row">Saturday</th>
-                      <td style={{ color: 'var(--mist)' }}>Not yet determined</td>
+                      <td style={{ color: 'var(--mist)' }}>
+                        {isOpen ? 'Closed' : 'Not yet determined'}
+                      </td>
                     </tr>
                     <tr>
                       <th scope="row">Sunday</th>
-                      <td style={{ color: 'var(--mist)' }}>Not yet determined</td>
+                      <td style={{ color: 'var(--mist)' }}>
+                        {isOpen ? 'Closed' : 'Not yet determined'}
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -111,11 +116,11 @@ export default function Page() {
                   see the pattern rather than guess at it.
                 </p>
 
-                <h2>When hours become official</h2>
+                <h2>{isOpen ? 'If our hours change' : 'When hours become official'}</h2>
                 <p>
-                  Once the practice opens, this page will be relabelled Office Hours, the verified
-                  hours will be added to our search listing data, and any variation such as a lunch
-                  closure will be stated plainly rather than left for you to discover.
+                  {isOpen
+                    ? 'These are our current office hours. Any variation, such as a holiday closure, will be stated plainly on this page rather than left for you to discover.'
+                    : 'Once the practice opens, this page will be relabelled Office Hours, the verified hours will be added to our search listing data, and any variation such as a lunch closure will be stated plainly rather than left for you to discover.'}
                 </p>
               </div>
 
@@ -131,9 +136,11 @@ export default function Page() {
             <aside className="split__aside">
               <LocationDetails />
               <div className="card card--soft">
-                <h3>Hear the confirmed hours</h3>
+                <h3>{isOpen ? 'Book a visit' : 'Hear the confirmed hours'}</h3>
                 <p style={{ fontSize: 'var(--fs-small)', marginTop: 'var(--sp-2)' }}>
-                  Final hours go out to the opening list along with the confirmed opening date.
+                  {isOpen
+                    ? 'Call us during office hours, or request a time and our team will call you back to confirm it.'
+                    : 'Final hours go out to the opening list along with the confirmed opening date.'}
                 </p>
                 <div style={{ marginTop: 'var(--sp-4)' }}>
                   <Button href="/request-appointment" full>
