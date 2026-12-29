@@ -15,7 +15,7 @@ in production.
 | # | Item | Owner | Unblocks |
 |---|---|---|---|
 | 1 | ~~**Public phone number**~~ **RESOLVED 2026-10-21** | Operations | **(302) 715-0020**, confirmed by the practice's own FINAL postcard and coming-soon sign. Now live in `practice.ts`: header, footer, click-to-call, mobile Call action, and `telephone` in structured data. |
-| 2 | **Exact opening date** | Construction + Operations | "Now Open" mode, `openingDate` schema, Google Business Profile eligibility, opening-list announcement |
+| 2 | ~~**Exact opening date**~~ **RESOLVED 2026-12-29** — opened **2026-12-28**, the day the first patients were seen. The Certificate of Occupancy is dated 2026-12-23; the earlier '2026-12-16' was a misreading of a marketing audit and was wrong. | Construction + Operations | "Now Open" mode, `openingDate` schema, Google Business Profile eligibility, opening-list announcement |
 | 3 | **Provider roster** PARTLY RESOLVED 2026-10-21 | Clinical Lead | **Dr. Jonathon Cottone** confirmed as the practice's dentist, with biography sourced from Freedom Dental Health's own Provider Spotlight. `/team` is live with `Person` schema. **Still needed:** (a) the degree designation Maryland awarded, DDS or DMD, which is deliberately NOT stated anywhere on the site until confirmed; (b) his Delaware license number; (c) hygienists, assistants and front-office staff, who are described as being hired but not named. |
 | 4 | ~~**Confirmed service list**~~ **RESOLVED 2026-10-21** | Clinical Lead | Dr. Cottone provides all seven categories. All tiers flipped to `confirmed`, `Service` schema now emits on every category page, and booking CTAs are live. Specialty referrals remain separate, with periodontics now next door rather than a referral out. |
 | 5 | **Emergency procedures** | Clinical Lead + Compliance | Rewrite of the emergency page, `emergency-dentist` keyword activation |
@@ -38,8 +38,8 @@ in production.
 | 17 | Confirmed office hours, including any lunch closure | Operations | Weekend hours only if actually offered |
 | 18 | **Completed-office photography** | Marketing | See `docs/PHOTOGRAPHY-SHOT-LIST.md` §B. Construction photography now runs through drywall, data rough-in, floor tile, and the roadside sign. The concrete pour was never photographed and that opportunity has passed: the slab is down and tiled over. **Next priority: the operatories as cabinetry and chairs go in, shot from a repeatable position so the same frame can be taken again once the room is finished.** Then the full §B set when the office is complete. |
 | 19 | Provider headshots | Marketing | Brand Guide §5 standard |
-| 20 | Google Business Profile | Marketing | Only within Google's eligibility window |
-| 21 | Verified Google Maps pin | Marketing | Enables `geo` and `hasMap` in schema |
+| 20 | ~~Google Business Profile~~ **PUBLISHED**, confirmed 2026-12-29 (the counter review QR resolves to it). Still to set: `externalLinks.googleBusinessProfile` in `src/config/practice.ts`, which is null, so the site emits no `sameAs` link to it. | Marketing | Live |
+| 21 | Verified Google Maps pin | Marketing | Still open. Enables `geo` and `hasMap` in schema once `externalLinks.googleMaps` and `geoIsVerified` are set |
 | 22 | Social media profiles | Marketing | Enables `sameAs` and footer links |
 
 ## Priority 3 — Should be settled, not blocking
@@ -78,7 +78,13 @@ beyond the services page.
 
 ## Local listings — the address is settled
 
-**CONFIRMED 2026-10-21: `19411 Plantation Road` (plural), Suite 1.**
+**CONFIRMED: `19411 Plantation Road` (street SINGULAR), Suite 1, in
+`Plantations Professional Park` (park PLURAL).**
+
+Street number re-confirmed by the practice 2026-12-29. The Certificate of
+Occupancy reads "19407 PLANTATIONS ROAD" and is wrong on the number — do not
+syndicate it. The singular street was confirmed 2026-12-01, superseding an
+earlier call that the postcard was a misprint; it was not.
 
 Submit this string character for character to Google Business Profile, Apple
 Business Connect, Bing Places, and the data aggregators:

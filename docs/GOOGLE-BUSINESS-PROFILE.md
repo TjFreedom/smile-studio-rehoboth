@@ -6,20 +6,29 @@ copy to use.
 
 ---
 
-## 1. Eligibility, and the honest position
+## 1. Status: PUBLISHED
 
-Google requires a business to be **open, or opening within 90 days**, to create
-a profile, and staffed and able to receive customers at the address.
+The profile is live. Confirmed by the practice on 2026-12-29: the review QR code
+on the reception counter resolves to the Smile Studio of Rehoboth profile.
 
-Anticipated opening is late December 2026. **Do not create the
-profile before roughly late August or early September 2026**, and only once the
-opening window is firm enough to survive verification. Verification typically
-involves postcard, phone, video, or email, and a postcard needs someone able to
-receive mail at the address.
+The practice opened on 2026-12-28, so the eligibility question this section used
+to agonize over is closed. What remains is maintenance, not creation: the
+sections below are now a checklist for what the live profile should say, not a
+pre-launch gate.
 
-Creating it too early risks a suspension, and a suspended profile is materially
-harder to recover than a late one. **Final publication must follow Google's
-current eligibility rules at the time of submission.**
+**Still to do on the live profile** (none of it is website work):
+
+- Fill `externalLinks.googleBusinessProfile` and `googleMaps` in
+  `src/config/practice.ts`. Both are still null, so the website currently tells
+  Google nothing about the connection between itself and the profile. Setting
+  them populates `sameAs` and `hasMap` in structured data, which is how Google
+  is told the site and the profile are one business.
+- Reconcile the exterior directory, which reads "Freedom Dental" against Suite 1
+  while the profile and every patient-facing piece say Smile Studio of Rehoboth.
+  A mismatch between signage and profile name is a recognized suspension risk,
+  and it is now the only unresolved item from the original launch gate.
+- Upload photographs. Thirteen of the finished office were published to the
+  website on 2026-12-29 and are in `public/images/office/`.
 
 ## 2. NAP consistency
 
@@ -193,15 +202,19 @@ Communications.
 
 ## 11. Before publishing the profile, confirm
 
-- [ ] Opening is within Google's eligibility window and the date is firm
+- [x] Opening is within Google's eligibility window and the date is firm — **opened 2026-12-28**
 - [x] Public phone number assigned — **(302) 715-0020**. Still confirm it is active and answered during the hours the profile advertises, before the profile goes live.
-- [x] **Street name verified**: "Plantation Road", plural. Note the postcard misprint.
+- [x] **Street number and name verified**: **19411 Plantation Road**, street
+      SINGULAR, in **Plantations Professional Park**, park PLURAL. Confirmed by
+      the practice 2026-12-29. The Certificate of Occupancy reads "19407
+      PLANTATIONS ROAD" and is wrong on the number; do not syndicate it. The
+      postcard was right all along and is not a misprint.
 - [ ] **Name on the exterior signage reconciled** with the name being submitted
-- [ ] Suite number confirmed
-- [ ] Someone can receive verification at the address
+- [x] Suite number confirmed — **Suite 1**
+- [x] Someone can receive verification at the address — the office is staffed
 - [ ] Name, address, and website match the site character for character
 - [ ] Categories reflect only confirmed, credentialed services
-- [ ] At least eight approved photographs, none of them stock
+- [x] At least eight approved photographs, none of them stock — **13 of the finished office, supplied by the practice, in `public/images/office/`**
 - [ ] Description approved by Marketing
 - [ ] Hours verified
 - [ ] `externalLinks.googleBusinessProfile` and `googleMaps` set in `src/config/practice.ts` (this also populates `sameAs` and `hasMap` in structured data)

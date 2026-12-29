@@ -201,7 +201,7 @@ the site's single conversion is lost.
 
 ## 13. Do NOT do at launch
 
-- Do not create the Google Business Profile until the practice is within Google's eligibility window
+- ~~Do not create the Google Business Profile until the practice is within Google's eligibility window~~ **Profile is published**, confirmed 2026-12-29
 - Do not run paid search before there is something to convert on beyond the opening list
 - Do not solicit reviews
 - Do not announce on social until the profiles exist and are branded
