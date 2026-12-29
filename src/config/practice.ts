@@ -141,7 +141,20 @@ export const address = {
    * Note the asymmetry, which is what makes this easy to get wrong: the STREET
    * is singular, the PARK is plural. "19411 Plantation Road, Plantations
    * Professional Park" is correct, however odd it looks written down.
-   */
+     *
+     * THE NUMBER IS 19411, confirmed by the practice on 2026-12-29.
+     *
+     * This needs saying because the Certificate of Occupancy, dated 2026-12-23,
+     * reads "19407 PLANTATIONS ROAD" - a different number AND the plural
+     * street. It is the most official-looking document in the project and it
+     * disagrees with the practice on both counts. Do not "correct" this line to
+     * match it. The number was put to the practice directly and 19411 is right;
+     * the postcard, the sign and the practice all agree.
+     *
+     * The street spelling on that certificate was not separately re-confirmed
+     * on 2026-12-29. The 2026-12-01 correction above stands, and the singular
+     * is what every patient-facing piece carries, so the singular stays.
+     */
   line1: '19411 Plantation Road',
   /** Confirmed 2026-10-21 by the FINAL postcard: "19411 Plantation Road, Suite 1". */
   line2: 'Suite 1' as string | null,
