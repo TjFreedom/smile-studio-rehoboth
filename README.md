@@ -114,7 +114,8 @@ These are not editorial conventions; they are structural.
 ## Security
 
 - Strict CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`
-- The only external script origins are Google's tag host and Microsoft Clarity, each added to the CSP only when its ID is configured at build time
+- The only external script origins are Google's tag host, Microsoft Clarity and Opinly's pixel, each added to the CSP only when its ID is configured at build time
+- None of them is requested until the visitor accepts its category in the privacy choices banner. The banner is the group's shared module, `public/fdh-consent.js`, configured in `src/lib/consent.ts`; see `docs/ANALYTICS-PLAN.md` §1
 - Server-side validation on every submission; the client's validation is a convenience only
 - Honeypot + timing trap, both returning a generic success so bots learn nothing
 - Per-IP rate limiting
@@ -192,10 +193,10 @@ pinned to `noindex` in `netlify.toml`.
 | `CRM_LOCATION_ID` | Before launch | The CRM's numeric location id for this practice. Must come from the CRM administrator. |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set | `true` on the production context only, since 2026-09-17 |
 | `NEXT_PUBLIC_SHOW_PLACEHOLDERS` | Previews only | Shows the amber outstanding-content notes for reviewers. Pinned to preview and branch contexts in `netlify.toml`; never set it on production. |
-| `NEXT_PUBLIC_GA4_ID` | Set | `G-BMGTYZL0KJ` on the production context only, since 2026-09-17. Loads gtag.js directly. |
-| `NEXT_PUBLIC_GTM_ID` | Optional | If set, GTM loads instead of the direct GA4 tag and GA4 should be managed inside the container. |
-| `NEXT_PUBLIC_CLARITY_ID` | Set | `ypyhcnujep` on the production context only, since 2026-09-29. Microsoft Clarity session recordings. |
-| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Set | `AW-18529325871` on the production context only, since 2026-10-22. Powers the URL-based Google Ads conversion on `/visit/thank-you`. |
+| `NEXT_PUBLIC_GA4_ID` | Set | `G-BMGTYZL0KJ` on the production context only, since 2026-09-17. Loaded after a visitor accepts analytics. |
+| `NEXT_PUBLIC_GTM_ID` | Not used | No longer read (2026-12-29). A Tag Manager container cannot be held to the banner's categories from outside, so the Google tag is loaded directly. |
+| `NEXT_PUBLIC_CLARITY_ID` | Set | `ypyhcnujep` on the production context only, since 2026-09-29. Microsoft Clarity session recordings. Loaded after a visitor accepts analytics, and never for a browser sending Global Privacy Control. |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Set | `AW-18529325871` on the production context only, since 2026-10-22. Powers the URL-based Google Ads conversion on `/visit/thank-you`. Configured after a visitor accepts advertising. |
 
 ### Forms and the CRM
 

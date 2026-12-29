@@ -16,5 +16,8 @@ export default defineConfig([
     'next-env.d.ts',
     'marketing/**',
     'public/**',
+    // Unchanged copy of the group's shared consent record function. It is
+    // maintained in the master copy, not here (see docs/ANALYTICS-PLAN.md §1).
+    'netlify/functions/consent-log.mjs',
   ]),
 ])

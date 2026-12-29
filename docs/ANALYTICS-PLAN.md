@@ -1,64 +1,93 @@
 # Analytics, Tracking, and Consent Plan
 
-Implemented in `src/components/Analytics.tsx`. Nothing loads unless
-`NEXT_PUBLIC_GTM_ID` or `NEXT_PUBLIC_GA4_ID` is set. With only the GA4 ID set
-(the current production state), gtag.js loads directly and custom events go
-through `gtag('event', …)`. With a GTM ID set, GTM loads instead and events
-are pushed to the dataLayer for the container to route.
+Event tracking is in `src/components/Analytics.tsx`. The tools themselves are
+loaded by the consent module, `public/fdh-consent.js`, from the settings in
+`src/lib/consent.ts`. Nothing loads unless `NEXT_PUBLIC_GA4_ID`,
+`NEXT_PUBLIC_GOOGLE_ADS_ID`, `NEXT_PUBLIC_CLARITY_ID` or
+`NEXT_PUBLIC_OPINLY_PIXEL_KEY` is set, and nothing loads before the visitor
+accepts. gtag.js is loaded directly and custom events go through
+`gtag('event', …)`. `NEXT_PUBLIC_GTM_ID` is no longer read (see below).
 
 ---
 
 ## 1. Consent posture
 
-Google Consent Mode v2 initialises **before** GTM, in a denied state:
+**Changed 2026-12-29.** The site now follows the Freedom Dental Health group
+standard, the same on every practice site:
 
-```js
-gtag('consent', 'default', {
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  analytics_storage: 'denied',
-  functionality_storage: 'granted',
-  security_storage: 'granted',
-  wait_for_update: 500,
-});
-gtag('set', 'ads_data_redaction', true);
-gtag('set', 'url_passthrough', true);
-```
+- **Before a visitor chooses, nothing is requested** from Google, Microsoft
+  Clarity or Opinly, and none of them can set a cookie or write to browser
+  storage. This is Google Consent Mode v2 in *basic* mode: gtag.js itself is
+  not loaded until consent. There are no cookieless pings.
+- The banner offers **Accept all** and **Reject all** with identical styling,
+  and **Choose**, which opens the two categories separately:
+  - **Analytics**: Google Analytics (`NEXT_PUBLIC_GA4_ID`), Microsoft Clarity
+    (`NEXT_PUBLIC_CLARITY_ID`) and the Opinly pixel
+    (`NEXT_PUBLIC_OPINLY_PIXEL_KEY`).
+  - **Advertising**: the Google Ads tag (`NEXT_PUBLIC_GOOGLE_ADS_ID`).
+- **Global Privacy Control is an opt-out.** A browser that sends it cannot
+  switch advertising on, and Clarity never loads for it, even after
+  "Accept all".
+- **"Your Privacy Choices"** is in both footers and on `/visit/thank-you`, so
+  it is on every page. It reopens the preferences. Withdrawing clears the
+  tracking cookies, removes Opinly's and Clarity's identifiers from web storage,
+  and reloads the page so nothing that was already running carries on.
+- The choice is kept for 12 months in localStorage under `fdh_consent`. An
+  answer given to the earlier banner (`ssr-consent`) is not carried over: that
+  banner asked one combined question and did not mention session recording, so
+  every visitor is asked again.
+- Each choice is recorded by `netlify/functions/consent-log.mjs` in the
+  Netlify Blobs store `consent-log`: a random id kept in the visitor's own
+  browser, the choice, whether Global Privacy Control was on, the page, the
+  banner version and the time. No IP address and no name.
+- The banner and the footer control render only when one of the four ids
+  above is set, so previews without them never show either.
 
-**No advertising or analytics storage is written until the visitor accepts.**
-A visitor who declines, or who never answers, is measured with cookieless pings
-only, exactly as before.
+**The module is a copy.** `public/fdh-consent.js` and
+`netlify/functions/consent-log.mjs` are unchanged copies of the group's master
+files. Do not edit them here. A change is made in the master and re-copied to
+every site.
 
-**Consent banner (added 2026-11-30).** `src/components/ConsentBanner.tsx` asks
-once, at the bottom of the page, with Accept and Decline. It was added because
-the denied default with no way to change it meant Google Ads could not tie an
-appointment request to the ad click behind it: the Rehoboth campaign recorded
-540 clicks and one conversion in its first 40 days. With url_passthrough the
-click id reached the thank-you URL, but ads_data_redaction strips it from the
-ping while ad storage is denied, and the account is too small for Google to
-model the gap.
+**What this replaced.** From 2026-11-30 the site had its own banner
+(`ConsentBanner.tsx`, now removed) on top of Consent Mode in *advanced* mode:
+gtag.js, Clarity and the Opinly pixel loaded for every visitor, and Google was
+sent cookieless pings while consent was denied. That is what the group standard
+rules out.
 
-- **Accept** grants `ad_storage`, `ad_user_data` and `analytics_storage`.
-- **Decline** leaves everything denied.
-- `ad_personalization` is never granted. The site runs no remarketing.
-- The choice is stored in localStorage under `ssr-consent` and restored in the
-  first inline script in `Analytics.tsx`, before any Google tag loads.
-- "Cookie Settings" in both footers reopens the banner. Switching from Accept
-  to Decline also removes Google's first-party cookies.
-- A browser sending Global Privacy Control is treated as a decline and is not
-  shown the banner.
-- The banner renders only when a tag governed by Consent Mode is configured, so
-  previews without the analytics env vars never show it.
+**Remarketing stays off.** The module grants `ad_personalization` together
+with the other advertising signals. This site runs no remarketing, so
+`src/lib/consent.ts` configures the Ads tag with
+`allow_ad_personalization_signals: false`. If remarketing is ever wanted, that
+is a separate decision: remove that setting.
 
-The Privacy Policy already states that Google analytics and advertising storage
-"are only enabled with your consent", so the banner implements the approved
-wording. Whether a banner is legally *required* is still counsel's question
-(see the launch checklist); this one exists for measurement, not because of a
-ruling either way.
+**Events follow the analytics choice.** `trackEvent` holds an event in memory
+until analytics is accepted and sends it then, if that happens on the same
+page. Without analytics consent an event is never put on the dataLayer, so a
+visitor who accepts advertising only does not have site events sent to the
+Google Ads tag.
 
-Expect Google Ads to count conversions only for visitors who accept. The CRM
-and Netlify Forms remain the true lead count.
+**Why there is no Tag Manager option.** `NEXT_PUBLIC_GTM_ID` used to swap the
+direct Google tag for a GTM container. A container decides for itself what to
+load, and the banner cannot see into it, so the site could no longer promise
+that advertising tags stay off for a visitor who accepted analytics only. The
+variable is ignored. Adding GTM back means auditing the container against the
+two categories first.
+
+**A Content-Security-Policy fix found on the way.** When a visitor accepts
+advertising as well as analytics, Google Analytics reports to
+`analytics.google.com` and `stats.g.doubleclick.net` instead of
+`www.google-analytics.com`. Neither was in `connect-src`. In the 2026-12-29
+consent tests every Analytics hit after "Accept all" was blocked by the site's
+own policy. The first banner (2026-11-30) granted the same signals on Accept,
+so GA4 very likely lost those visitors on the live site too; that was not
+checked against production. Both hosts were added to `next.config.mjs` on
+2026-12-29.
+
+**What it costs in measurement.** Google Analytics, Clarity, Opinly and Google
+Ads now see only visitors who accept. Visitors who decline or never answer are
+not measured at all, where before they were counted without cookies. The CRM
+and Netlify Forms remain the true lead count, and the landing form still passes
+`gclid` and `utm_*` to the CRM whatever the visitor chose (see 1b).
 
 ## 1b. Paid-traffic landing page events
 
@@ -70,8 +99,8 @@ has a conversion action named **Landing page appointment request**, category
 Submit lead form, primary, counted once per click, data-driven attribution. It
 is URL-based: a page load whose URL starts with
 `www.rehobothsmiles.com/visit/thank-you`. The Google Ads tag `AW-18529325871`
-is loaded by `Analytics.tsx` from `NEXT_PUBLIC_GOOGLE_ADS_ID` (production only),
-alongside GA4 through the same gtag.js loader. The landing form redirects with a
+is loaded by the consent module from `NEXT_PUBLIC_GOOGLE_ADS_ID` (production only),
+through the same gtag.js loader as GA4, once a visitor accepts advertising. The landing form redirects with a
 full page load, not the client router, because URL-based conversions only count
 real page loads. The lead's `gclid` and `utm_*` values also reach the CRM, so
 offline conversion matching is possible later.
@@ -165,13 +194,13 @@ disagree, something is wrong with the event layer.
 
 | Platform | Status | Notes |
 |---|---|---|
-| Google Analytics 4 | **Live** | `G-BMGTYZL0KJ`, set as `NEXT_PUBLIC_GA4_ID` on the production context only (2026-09-17). Loaded directly via gtag.js. |
-| Google Tag Manager | Prepared | Set `NEXT_PUBLIC_GTM_ID`. If added later, GTM replaces the direct GA4 loader and GA4 should be configured inside the container. |
+| Google Analytics 4 | **Live** | `G-BMGTYZL0KJ`, set as `NEXT_PUBLIC_GA4_ID` on the production context only (2026-09-17). Loaded directly via gtag.js, after a visitor accepts analytics. |
+| Google Tag Manager | Not used | `NEXT_PUBLIC_GTM_ID` is no longer read (2026-12-29). See §1. |
 | Google Search Console | **Required at launch** | Verify the `www` property, submit the sitemap. |
-| Google Ads | **Live** | `AW-18529325871`, production only (2026-10-22). See 1b. Conversions are only attributed for visitors who accept cookies. |
+| Google Ads | **Live** | `AW-18529325871`, production only (2026-10-22). See 1b. Loaded only for visitors who accept advertising, so conversions are only counted for them. |
 | Meta Pixel | Not yet | Requires approval, and a consent decision. |
-| Microsoft Clarity | **Live** | Project `ypyhcnujep`, set as `NEXT_PUBLIC_CLARITY_ID` on the production context only (2026-09-29). Enable "Google Consent Mode" in the Clarity project settings so it honours the denied default. |
-| Consent Mode v2 | **Implemented** | Denied by default. Granted by the visitor through the consent banner (2026-11-30). |
+| Microsoft Clarity | **Live** | Project `ypyhcnujep`, set as `NEXT_PUBLIC_CLARITY_ID` on the production context only (2026-09-29). Loaded only after a visitor accepts analytics, and never for a browser sending Global Privacy Control. |
+| Consent Mode v2 | **Implemented** | Basic mode (2026-12-29): no Google tag loads until the visitor accepts in the privacy choices banner. See §1. |
 
 ## 7. UTM conventions
 
@@ -204,6 +233,7 @@ source. Supporting metrics:
 
 - No personal data in URL parameters or query strings.
 - Form submissions post to first-party API routes; nothing is sent to a third party from the browser.
+- No analytics, advertising or session-recording tool is requested before the visitor accepts it. See §1.
 - The mailer logs provider status codes only, never response bodies, because those can echo a visitor's contact details.
 - The interactive map loads only on an explicit click, so Google sets no cookies until the visitor asks for it.
 - IP addresses are used transiently for rate limiting and are not persisted.
