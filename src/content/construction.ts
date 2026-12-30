@@ -476,8 +476,9 @@ export const storyChapters: StoryChapter[] = [
     intro:
       'Our sign is up. The building, the parking, and the approach from Plantation Road are already finished and in use by the neighboring suites, and we are in Suite 1.',
     // Suite 1 confirmed 2026-10-21 by the practice's FINAL postcard.
-    // [TO CONFIRM] still: which name goes on the exterior directory. See the
-    // note on the directory photograph below.
+    // Exterior directory name: RESOLVED. It is Smile Studio of Rehoboth, and
+    // Operations confirmed on 2026-12-30 that the board is being changed. See
+    // the note on the directory photograph below.
     body: [
       'If you have driven past recently you may already have seen it. The sign at the road carries the practice name, the website, and the phone number, which makes it the first thing most people will meet us through.',
       'The parking sits directly in front of the building, on one level, a short and flat walk from the door. We will publish the confirmed accessibility details, including accessible spaces and step-free entry, once we can describe them from a completed site rather than from a plan.',
@@ -505,13 +506,19 @@ export const storyChapters: StoryChapter[] = [
         slug: '15-suite-directory-sign',
         alt: 'Building directory sign for building 4 at Plantations Professional Park listing three suites, with the grey shingled building behind it.',
         /**
-         * The suite number is now confirmed as Suite 1, but the name on this
-         * directory is NOT. It currently reads "Freedom Dental" against Suite 1
-         * while every patient-facing piece says Smile Studio of Rehoboth. The
-         * caption therefore points at the suite, which is true and useful for
-         * wayfinding, and makes no claim about the name on the board. Resolve
-         * the signage before this becomes the thing a patient sees after
-         * following a postcard. See docs/REQUIRED-BEFORE-OPENING.md.
+         * THIS PHOTOGRAPH IS OUT OF DATE, deliberately, for now.
+         *
+         * The board in it reads "Freedom Dental" against Suite 1, which is what
+         * was installed when it was taken. Operations confirmed on 2026-12-30 that
+         * the directory is being changed to Smile Studio of Rehoboth.
+         *
+         * The caption points at the suite number and makes no claim about the name
+         * on the board, so it stays accurate through the change, and the photograph
+         * remains a truthful record of the build.
+         *
+         * REPLACE IT once the new board is up: a patient following a postcard should
+         * not be matching the sign in front of them against a picture of a sign that
+         * is no longer there.
          */
         caption: 'The directory at the entrance to building 4. We are Suite 1.',
         ...P2,
