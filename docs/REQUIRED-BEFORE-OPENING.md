@@ -20,7 +20,7 @@ in production.
 | 4 | ~~**Confirmed service list**~~ **RESOLVED 2026-10-21** | Clinical Lead | Dr. Cottone provides all seven categories. All tiers flipped to `confirmed`, `Service` schema now emits on every category page, and booking CTAs are live. Specialty referrals remain separate, with periodontics now next door rather than a referral out. |
 | 5 | **Emergency procedures** | Clinical Lead + Compliance | Rewrite of the emergency page, `emergency-dentist` keyword activation |
 | 6 | **Scheduling workflow and URL** | Operations | **Partly resolved 2026-10-21.** The postcard advertises "CURRENTLY SCHEDULING APPOINTMENTS" by phone, so `openingStatus` is now `'scheduling'` and `/request-appointment` is live (phone first, request form second, team calls back to confirm). Still outstanding: a real online-booking URL for `externalLinks.onlineScheduling`, and who owns callbacks and how fast. |
-| 7 | **Legal review of all four policy pages** | Marketing + counsel | Launch |
+| 7 | ~~**Legal review of all four policy pages**~~ **RESOLVED** — counsel reviewed and approved all four. Deltas since then (the Opinly pixel, the Meta pixel, the consent banner) are marked `[PENDING COUNSEL RE-REVIEW]` in `src/app/privacy-policy/page.tsx` and should go to counsel as a diff, not a fresh review. | Marketing + counsel | Done |
 
 ## Priority 2 — Needed at opening
 
@@ -36,7 +36,7 @@ in production.
 | 15 | Parking details | Operations, by site walk | Space count, accessible spaces, distance to door |
 | 16 | Accessibility details | Operations, by site walk | Step-free entry, door widths, restroom, operatory access |
 | 17 | Confirmed office hours, including any lunch closure | Operations | Weekend hours only if actually offered |
-| 18 | **Completed-office photography** | Marketing | See `docs/PHOTOGRAPHY-SHOT-LIST.md` §B. Construction photography now runs through drywall, data rough-in, floor tile, and the roadside sign. The concrete pour was never photographed and that opportunity has passed: the slab is down and tiled over. **Next priority: the operatories as cabinetry and chairs go in, shot from a repeatable position so the same frame can be taken again once the room is finished.** Then the full §B set when the office is complete. |
+| 18 | ~~**Completed-office photography**~~ **RESOLVED 2026-12-29** — 13 photographs of the finished office supplied by the practice and published as the final chapter of the construction story. Files in `public/images/office/`. | Marketing | Done |
 | 19 | Provider headshots | Marketing | Brand Guide §5 standard |
 | 20 | ~~Google Business Profile~~ **PUBLISHED**, confirmed 2026-12-29 (the counter review QR resolves to it). Still to set: `externalLinks.googleBusinessProfile` in `src/config/practice.ts`, which is null, so the site emits no `sameAs` link to it. | Marketing | Live |
 | 21 | ~~Verified Google Maps pin~~ **RESOLVED 2026-12-29** — pin read from the live profile (CID 7259774855027371810); `geoIsVerified` true, `geo` and `hasMap` now emitted | Marketing | Done |
@@ -48,7 +48,7 @@ in production.
 |---|---|---|
 | 23 | Response-time standard for `info@rehobothsmiles.com` | Operations. **No promise appears on the site because none has been agreed.** |
 | 24 | Whether visiting specialists will hold sessions at Rehoboth | Clinical Lead |
-| 25 | Whether a cookie consent banner is legally required | Counsel |
+| 25 | Whether a cookie consent banner is legally required | Counsel | **A banner shipped 2026-12-29 regardless** (`public/fdh-consent.js`, the group's shared module): analytics and advertising default to denied and load only on consent, and Global Privacy Control is honored. The legal question is therefore no longer blocking; it only decides whether the banner could be simplified. |
 | 26 | Rate-limiter strategy, once the hosting model is fixed | Engineering |
 | 27 | Trademark filing status for the name and mark | Legal |
 | 28 | Careers: named roles, compensation bands, ATS link | HR |
