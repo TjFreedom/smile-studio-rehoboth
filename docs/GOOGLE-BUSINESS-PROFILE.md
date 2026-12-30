@@ -38,10 +38,10 @@ pre-launch gate.
   the canonical account-independent URL, and the site now emits `sameAs` and
   `hasMap`. `geoIsVerified` is also true, with the pin's own coordinates
   (38.7278083, -75.1485162), so `geo` is emitted too.
-- Reconcile the exterior directory, which reads "Freedom Dental" against Suite 1
-  while the profile and every patient-facing piece say Smile Studio of Rehoboth.
-  A mismatch between signage and profile name is a recognized suspension risk,
-  and it is now the only unresolved item from the original launch gate.
+- ~~Reconcile the exterior directory~~ **IN PROGRESS 2026-12-30.** It read
+  "Freedom Dental" against Suite 1 while the profile and every patient-facing
+  piece say Smile Studio of Rehoboth. Operations is updating it. This was the
+  last unresolved item from the original launch gate.
 - Upload photographs. Thirteen of the finished office were published to the
   website on 2026-12-29 and are in `public/images/office/`.
 
@@ -91,12 +91,17 @@ Dental Health central number instead.** A phone number in the profile becomes a
 citation that propagates across data aggregators, and changing it later degrades
 local ranking.
 
-**One further warning specific to this practice.** The exterior building
-directory photographed on site reads **"Freedom Dental"** under Suite 1, while
-every piece of marketing says **Smile Studio of Rehoboth**. Google's reviewers
-compare the name you submit against photographic and street-level evidence, and
-a mismatch is a common cause of verification failure and suspension. Decide
-which name goes on the door *before* submitting, not after.
+**One further warning specific to this practice — being resolved.** The
+exterior building directory read **"Freedom Dental"** under Suite 1, while every
+piece of marketing says **Smile Studio of Rehoboth**. Operations confirmed on
+2026-12-30 that the directory is being updated.
+
+The profile is already submitted, verified and live, so this is no longer a
+verification risk. It is a suspension risk on a live listing: Google re-checks
+published profiles against street-level and photographic evidence, and the
+listing is now accumulating reviews, which makes a suspension more costly to
+absorb than it would have been pre-launch. Completing the directory change
+closes it.
 
 ## 3. Categories
 

@@ -26,7 +26,7 @@ in production.
 
 | # | Item | Owner | Notes |
 |---|---|---|---|
-| 8 | **Suite number** RESOLVED; **exterior signage name** still open | Operations + Marketing | **Suite 1 confirmed 2026-10-21** by the FINAL postcard and set in `address.line2`. The signage conflict remains: the building directory photographed on site lists Suite 1 under the name **"Freedom Dental"**, while this website and the postcard are branded **Smile Studio of Rehoboth**. Two things to settle: (a) confirm the suite number so it can be set in `address.line2`, and (b) decide which name goes on the exterior sign and the directory. A patient who searches for Smile Studio of Rehoboth and arrives at a sign reading Freedom Dental will think they are in the wrong place. Affects NAP consistency, Google Business Profile, and wayfinding. |
+| 8 | **Suite number** RESOLVED; **exterior signage name** IN PROGRESS 2026-12-30 | Operations + Marketing | **Suite 1 confirmed 2026-10-21** by the FINAL postcard and set in `address.line2`. The signage conflict remains: the building directory photographed on site lists Suite 1 under the name **"Freedom Dental"**, while this website and the postcard are branded **Smile Studio of Rehoboth**. Two things to settle: (a) confirm the suite number so it can be set in `address.line2`, and (b) decide which name goes on the exterior sign and the directory. A patient who searches for Smile Studio of Rehoboth and arrives at a sign reading Freedom Dental will think they are in the wrong place. Affects NAP consistency, Google Business Profile, and wayfinding. |
 | 9 | **Insurance** UPDATED 2026-12-01 | Operations | **In network with MetLife Dental, Principal Dental and Benecare Dental** (confirmed in force 2026-12-01). Those patients pay their estimated share at the contracted fee and the practice bills the insurer. Every other plan stays out of network with courtesy billing: pay in full, insurer reimburses the patient. **Still open:** the exact network name on each contract (MetLife and Principal each run more than one), accepted payment methods, financing, and any membership plan. Never publish a plan name before its contract is in force. |
 | 10 | Financing options and any membership plan | Operations | |
 | 11 | Patient forms + intake system with a signed BAA | Operations + Compliance | |
@@ -118,11 +118,24 @@ https://www.rehobothsmiles.com
 > aggregators propagate whichever spelling they saw first across hundreds of
 > downstream sites, and a disagreement between them is slow to unwind.
 
-Still outstanding before submission: the exterior directory reads **"Freedom
-Dental"** against Suite 1 while every patient-facing piece says Smile Studio of
-Rehoboth. Google compares the submitted name against street-level and
-photographic evidence, and a mismatch is a common cause of verification failure
-or suspension. Settle the signage before submitting, not after.
+**IN PROGRESS 2026-12-30: the building directory is being updated.**
+
+The exterior directory read **"Freedom Dental"** against Suite 1 while every
+patient-facing piece says Smile Studio of Rehoboth. That is now being corrected
+by Operations.
+
+The advice this section used to give — settle the signage *before* submitting —
+has been overtaken: the profile was submitted, verified, and is live. The risk
+therefore changed shape rather than going away. It is no longer a verification
+risk at submission; it is a **suspension risk on a live profile that is already
+collecting reviews**, because Google re-checks listings against street-level and
+photographic evidence after publication, not only before it. Finishing the
+directory change closes it.
+
+Once the new directory is installed, replace the photograph of it in
+`src/content/construction.ts` (`15-suite-directory-sign`) and drop the caveat on
+its caption, which was written to point at the suite number and make no claim
+about the name on the board.
 
 ## Brand-level items to reconcile
 
